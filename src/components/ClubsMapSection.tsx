@@ -11,6 +11,8 @@ import {
   INDOOR_SKYDIVING,
   isDualFlyingClub,
   isIndoorSkydiving,
+  clubNotesLabels,
+  clubRatingText,
   uniqueClubs,
   type Club,
 } from "@/data/clubs";
@@ -76,7 +78,7 @@ export default function ClubsMapSection() {
     return bySport.filter((c) => {
       const sport = sports.find((s) => s.id === c.sportId);
       const hay = norm(
-        [c.name, c.town, c.region, sport?.name, sport?.mapLabel, c.subActivity?.replace(/-/g, " "), isIndoorSkydiving(c) ? `${INDOOR_SKYDIVING} indoor` : undefined, c.postcode, isDualFlyingClub(c) ? DUAL_FLYING_NOTE : undefined]
+        [c.name, c.town, c.region, sport?.name, sport?.mapLabel, c.subActivity?.replace(/-/g, " "), isIndoorSkydiving(c) ? `${INDOOR_SKYDIVING} indoor` : undefined, c.postcode, c.notes, clubRatingText(c), isDualFlyingClub(c) ? DUAL_FLYING_NOTE : undefined]
           .filter(Boolean)
           .join(" "),
       );
@@ -274,6 +276,14 @@ export default function ClubsMapSection() {
                         {c.region ? ` · ${c.region}` : ""}
                 {c.postcode ? ` ${c.postcode}` : ""}
                       </p>
+                      {clubNotesLabels(c).map((label) => (
+                        <p key={label} className="mt-0.5 inline-block rounded bg-[#1C1917]/5 px-1.5 py-0.5 text-[11px] font-semibold text-[#1C1917]/75">
+                          {label}
+                        </p>
+                      ))}
+                      {clubRatingText(c) ? (
+                        <p className="mt-0.5 text-[11px] text-[#1C1917]/60">{clubRatingText(c)}</p>
+                      ) : null}
                       <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
                         {c.url ? (
                           <a

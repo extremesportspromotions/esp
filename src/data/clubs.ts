@@ -14,7 +14,29 @@ export type Club = {
   /** Scout's activity tag within the widened sport, e.g. coasteering, bmx, wind-tunnel */
   subActivity?: string;
   postcode?: string;
+  /** Short public labels, e.g. "land kiting" or "improvers only, no beginners". */
+  notes?: string;
+  /** Only set when a sourced rating exists; never invented. */
+  rating?: number;
+  ratingSource?: string;
+  reviewCount?: string;
 };
+
+/** Labels from the notes field, split for display on the map and list. */
+export function clubNotesLabels(c: Club): string[] {
+  return (c.notes ?? "")
+    .split(";")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** Rating line shown only when a club has a sourced rating. */
+export function clubRatingText(c: Club): string | null {
+  if (c.rating == null) return null;
+  const source = c.ratingSource?.split("(")[0].trim();
+  const reviews = c.reviewCount ? `${c.reviewCount} reviews` : undefined;
+  return [String(c.rating), source, reviews].filter(Boolean).join(" · ");
+}
 
 /** Label shown on the club list and map pin for indoor wind-tunnel venues. */
 export const INDOOR_SKYDIVING = "Indoor skydiving (wind tunnel)";

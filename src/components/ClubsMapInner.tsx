@@ -9,7 +9,7 @@ import {
   useMap,
 } from "react-leaflet";
 import L from "leaflet";
-import { DUAL_FLYING_NOTE, INDOOR_SKYDIVING, isDualFlyingClub, isIndoorSkydiving, type Club } from "@/data/clubs";
+import { DUAL_FLYING_NOTE, INDOOR_SKYDIVING, clubNotesLabels, clubRatingText, isDualFlyingClub, isIndoorSkydiving, type Club } from "@/data/clubs";
 import { formatUkPhone, ukPhoneHref } from "@/lib/phone";
 import { sports } from "@/data/sports";
 import "leaflet/dist/leaflet.css";
@@ -87,6 +87,14 @@ export default function ClubsMapInner({ clubs }: { clubs: Club[] }) {
                 {c.region ? `, ${c.region}` : ""}
                 {c.postcode ? ` ${c.postcode}` : ""}
               </p>
+              {clubNotesLabels(c).map((label) => (
+                <p key={label} className="mt-0.5 text-[11px] font-semibold text-blue-800">
+                  {label}
+                </p>
+              ))}
+              {clubRatingText(c) ? (
+                <p className="mt-0.5 text-[11px] opacity-80">{clubRatingText(c)}</p>
+              ) : null}
               <div className="mt-1 flex flex-col gap-0.5">
                 {c.url ? (
                   <a
