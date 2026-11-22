@@ -4350,7 +4350,7 @@
     "region": "Scotland",
     "lat": 57.722192,
     "lng": -3.281592,
-    "url": "http://www.newwavesurf.com/",
+    "url": "https://www.newwavesurf.com",
     "phone": "07818 238 781",
     "subActivity": "surf-school"
   },
@@ -5342,5 +5342,72 @@
     "phone": "07809 710686",
     "subActivity": "kitesurf-school",
     "notes": "Mobile school"
+  },
+  {
+    "id": "scuba-diving-east-cornwall-divers-44732689",
+    "name": "East Cornwall Divers",
+    "sportId": "scuba-diving",
+    "town": "Torpoint",
+    "region": "England",
+    "lat": 50.376468,
+    "lng": -4.197227,
+    "url": "https://www.eastcornwalldivers.co.uk/",
+    "phone": "0845 475 6651",
+    "email": "dive@eastcornwalldivers.co.uk",
+    "subActivity": "bsac-club"
+  },
+  {
+    "id": "scuba-diving-in-deep-dive-centre-73925725",
+    "name": "In Deep Dive Centre",
+    "sportId": "scuba-diving",
+    "town": "Mount Batten",
+    "region": "England",
+    "lat": 50.359899,
+    "lng": -4.127442,
+    "url": "https://indeep.co.uk/",
+    "phone": "01752 405400",
+    "email": "info@indeep.co.uk",
+    "subActivity": "raid-centre",
+    "postcode": "PL9 9SJ"
+  },
+  {
+    "id": "scuba-diving-plymouth-sound-divers-60373133",
+    "name": "Plymouth Sound Divers",
+    "sportId": "scuba-diving",
+    "town": "Plymouth",
+    "region": "England",
+    "lat": 50.370015,
+    "lng": -4.142068,
+    "url": "https://www.plymouthdivers.org.uk/",
+    "email": "membership.plymouthdivers@gmail.com",
+    "subActivity": "bsac-club"
+  },
+  {
+    "id": "scuba-diving-sandford-and-down-diver-training-88390810",
+    "name": "Sandford & Down Diver Training",
+    "sportId": "scuba-diving",
+    "town": "Plymouth",
+    "region": "England",
+    "lat": 50.364081,
+    "lng": -4.148032,
+    "url": "https://sandfordanddowndivingplymouth.com/",
+    "phone": "01752 266248",
+    "email": "dive@sandfordanddown.co.uk",
+    "subActivity": "padi-centre",
+    "postcode": "PL1 3BT"
+  },
+  {
+    "id": "scuba-diving-sound-diving-99973861",
+    "name": "Sound Diving",
+    "sportId": "scuba-diving",
+    "town": "Plymouth",
+    "region": "England",
+    "lat": 50.363354,
+    "lng": -4.118991,
+    "url": "https://www.sounddiving.co.uk/",
+    "phone": "07883 170054",
+    "email": "info@sounddiving.co.uk",
+    "subActivity": "ssi-centre",
+    "postcode": "PL4 0RW"
   }
 ]
