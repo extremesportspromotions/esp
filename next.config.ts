@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     }));
   },
   images: {
+    loader: "custom",
+    loaderFile: "./src/imageLoader.ts",
     remotePatterns: [
       {
         protocol: "https",
