@@ -5,15 +5,7 @@ import { FormEvent, useEffect, useId, useMemo, useState } from "react";
 import { sports } from "@/data/sports";
 import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
 import { paymentStatusLabel, startPayment, REFUND_LINE, FEE_COVERS } from "@/lib/payment";
-import {
-  MATCH_FEE_PRICES,
-  MAX_CORPORATE_GROUPS,
-  corporateFeeKey,
-  corporateFeeSumLine,
-  groupsForPeople,
-  parseCorporateDays,
-  type CorporateBand,
-} from "@/lib/matchFees";
+import { MATCH_FEE_PRICES } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
 
 const TOTAL_STEPS = 6;
@@ -104,12 +96,8 @@ function parseGroupSize(raw: string): number {
 
 function resolvedFeeBand(values: QuizState, groupMode: boolean): string {
   if (!groupMode) return values.matchFee;
-  if (values.matchFee !== "corporate-teams" && values.matchFee !== "corporate-company") return "";
-  const people = parseGroupSize(values.groupSize);
-  if (!people) return "";
-  const groups = groupsForPeople(people);
-  if (groups < 1 || groups > MAX_CORPORATE_GROUPS) return "";
-  return corporateFeeKey(values.matchFee as CorporateBand, groups);
+  if (values.matchFee === "corporate-teams" || values.matchFee === "corporate-company") return values.matchFee;
+  return "";
 }
 
 function feeLabelFor(values: QuizState, groupMode: boolean): string {
@@ -117,10 +105,7 @@ function feeLabelFor(values: QuizState, groupMode: boolean): string {
     const band = resolvedFeeBand(values, false);
     return (band && MATCH_FEE_PRICES[band]?.name) || labelFor(PRIVATE_MATCH_FEES, values.matchFee);
   }
-  const who = labelFor(CORPORATE_MATCH_FEES, values.matchFee);
-  const sum = corporateFeeSumLine(parseGroupSize(values.groupSize), parseCorporateDays(values.days));
-  if (who && sum) return `${who}: ${sum}`;
-  return sum || who;
+  return MATCH_FEE_PRICES[values.matchFee]?.name || "£99 per group booking";
 }
 
 type QuizState = {
@@ -218,10 +203,6 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
   const sportName = sport ? (sport.mapLabel ?? sport.name) : values.sport;
   const pageUrl = typeof window === "undefined" ? "" : window.location.href;
   const under18 = values.ageBand === UNDER_18;
-  const people = parseGroupSize(values.groupSize);
-  const days = parseCorporateDays(values.days);
-  const groups = groupsForPeople(people);
-  const sum = groupMode ? corporateFeeSumLine(people, days) : "";
   const base = {
     _subject: (groupMode ? "[Group] " : "") + enquirySubject(values.sport),
     "Enquiry type": groupMode ? "Group" : "Individual",
@@ -261,9 +242,8 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     ...base,
     "Who's booking": labelFor(CORPORATE_MATCH_FEES, values.matchFee),
     "Organisation name": values.organisation.trim(),
-    "Number of groups": groups ? String(groups) : "",
-    "Number of days": days ? String(days) : values.days.trim(),
-    "Match fee": sum,
+    "Number of days": values.days.trim(),
+    "Match fee": "£99 per group booking",
   };
 }
 
@@ -296,7 +276,9 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
       if (groupMode) {
         return (
           Boolean(values.organisation.trim()) &&
-          Boolean(parseCorporateDays(values.days)) &&
+          Boolean(values.days) &&
+          DAY_OPTIONS.some((d) => d.value === values.days) &&
+          parseGroupSize(values.groupSize) >= 1 &&
           Boolean(resolvedFeeBand(values, true))
         );
       }
@@ -581,7 +563,6 @@ export default function ContactForm() {
           email: values.email,
           phone: values.phone,
           sport: picked ? (picked.mapLabel ?? picked.name) : "",
-          ...(groupMode ? { days: parseCorporateDays(values.days) } : {}),
         });
         setPayRedirect(redirecting);
       }
@@ -1008,7 +989,7 @@ export default function ContactForm() {
                           onChange={(v) => setField("matchFee", v)}
                         />
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                          The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, choose Group above. The fee is £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
+                          The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, choose Group above. The fee is £99 per group booking. Weekend bookings and longer packages are quoted on request. See{" "}
                           <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
                         </p>
                       </>
@@ -1051,11 +1032,6 @@ export default function ContactForm() {
                             onChange={(e) => setField("groupSize", e.target.value)}
                             className={fieldClass}
                           />
-                          {parseGroupSize(values.groupSize) > 0 && groupsForPeople(parseGroupSize(values.groupSize)) > MAX_CORPORATE_GROUPS ? (
-                            <p className="mt-2 text-sm text-[#1C1917]/80">
-                              For a group this size, please email us and we will confirm the fee.
-                            </p>
-                          ) : null}
                         </div>
                         <ChipGroup
                           legend="Number of days"
@@ -1066,19 +1042,14 @@ export default function ContactForm() {
                         />
                         <div>
                           <p className="text-sm font-semibold text-[#1C1917]">
-                            £99 per group of up to 5, per day
+                            £99 per group booking
                           </p>
-                          {corporateFeeSumLine(parseGroupSize(values.groupSize), parseCorporateDays(values.days)) ? (
-                            <p className="mt-1 text-sm text-[#1C1917]/80">
-                              {corporateFeeSumLine(parseGroupSize(values.groupSize), parseCorporateDays(values.days))}
-                            </p>
-                          ) : null}
                           <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/70">
                             You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.
                           </p>
                         </div>
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                          Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
+                          Weekend bookings and longer packages are quoted on request. See{" "}
                           <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
                         </p>
                       </>

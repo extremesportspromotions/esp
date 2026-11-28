@@ -1,4 +1,4 @@
-import { MATCH_FEE_PRICES, parseCorporateDays } from "@/lib/matchFees";
+import { MATCH_FEE_PRICES } from "@/lib/matchFees";
 
 /**
  * Creates a Stripe Checkout Session for the ESP match fee, after the enquiry
@@ -52,25 +52,9 @@ export async function POST(req: Request): Promise<Response> {
     return Response.json({ ok: false }, { status: 400 });
   }
 
-  const feeKey = textOf(body.fee, 40);
-  const fee = MATCH_FEE_PRICES[feeKey];
+  const fee = MATCH_FEE_PRICES[textOf(body.fee, 40)];
   const email = textOf(body.email, 254);
   if (!fee || !EMAIL_RE.test(email)) return Response.json({ ok: false }, { status: 400 });
-
-  // Corporate keys store a one-day amount. Multiply by 1–5 days when given.
-  // Days come from a validated integer, not a price typed by the browser.
-  const isCorporate = feeKey.startsWith("corporate-");
-  let days = 1;
-  if (isCorporate && body.days != null && body.days !== "") {
-    days = parseCorporateDays(body.days);
-    if (!days) return Response.json({ ok: false }, { status: 400 });
-  }
-  const pence = fee.pence * days;
-  const dayBit = days === 1 ? "1 day" : `${days} days`;
-  const productName =
-    isCorporate && days > 1
-      ? `${fee.name}, for ${dayBit} (£${pence / 100})`
-      : fee.name;
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (limited(`ip:${ip}`, 8, 10 * 60_000)) return Response.json({ ok: false }, { status: 429 });
@@ -85,8 +69,8 @@ export async function POST(req: Request): Promise<Response> {
     customer_email: email,
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "gbp",
-    "line_items[0][price_data][unit_amount]": String(pence),
-    "line_items[0][price_data][product_data][name]": `ESP match fee: ${productName}`,
+    "line_items[0][price_data][unit_amount]": String(fee.pence),
+    "line_items[0][price_data][product_data][name]": `ESP match fee: ${fee.name}`,
     "line_items[0][price_data][product_data][description]":
       "Finding and introducing your UK coach. Training is billed separately by the coach or club.",
     success_url: `${base}/enquiry/paid?session_id={CHECKOUT_SESSION_ID}`,
@@ -94,8 +78,8 @@ export async function POST(req: Request): Promise<Response> {
     "metadata[name]": name,
     "metadata[sport]": sport,
     "metadata[phone]": phone,
-    "metadata[fee]": productName,
-    "payment_intent_data[description]": `ESP match fee: ${productName}${sport ? ` (${sport})` : ""}${name ? ` for ${name}` : ""}`,
+    "metadata[fee]": fee.name,
+    "payment_intent_data[description]": `ESP match fee: ${fee.name}${sport ? ` (${sport})` : ""}${name ? ` for ${name}` : ""}`,
   });
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {

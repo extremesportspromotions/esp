@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Group bookings | Extreme Sports Promotions",
   description:
-    "Weekdays, away days and weekends in UK extreme sports with qualified, insured clubs and coaches. One match fee of £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are quoted on request. A private group of up to 5 uses the private group fees.",
+    "Weekdays, away days and weekends in UK extreme sports with qualified, insured clubs and coaches. One match fee of £99 per group booking. Weekend bookings and longer packages are quoted on request. A private group of up to 5 uses the private group fees.",
   alternates: { canonical: "/group-bookings" },
 };
 
@@ -38,26 +38,10 @@ export default function GroupBookingsPage() {
             <h2>Pricing</h2>
           </div>
           <div className="mt-4 rounded-2xl border border-accent/30 bg-white p-5 shadow-sm sm:p-6">
-            <p className="font-display text-xl font-bold text-[#1C1917]">£99 <span className="text-base font-semibold text-[#1C1917]/70">per group of up to 5 people, per day, for both teams and companies.</span></p>
-            <table className="mt-4 w-full border-collapse text-left text-sm text-[#1C1917]">
-              <thead>
-                <tr className="border-b border-[#1C1917]/20">
-                  <th className="py-2 pr-3 font-semibold">Days</th>
-                  <th className="py-2 font-semibold">ESP fee, per group of 5</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">1 day</td><td className="py-2">£99</td></tr>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">2 days</td><td className="py-2">£198</td></tr>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">3 days</td><td className="py-2">£297</td></tr>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">4 days</td><td className="py-2">£396</td></tr>
-                <tr><td className="py-2 pr-3">5 days</td><td className="py-2">£495</td></tr>
-              </tbody>
-            </table>
-            <p className="mt-4 text-[#1C1917]/80">The fee is £99 a day for each group of up to 5. Weekend bookings and packages longer than 5 days are priced higher and quoted on request.</p>
+            <p className="font-display text-xl font-bold text-[#1C1917]">£99 <span className="text-base font-semibold text-[#1C1917]/70">per group booking.</span></p>
+            <p className="mt-4 text-[#1C1917]/80">Weekend bookings and longer packages are quoted on request.</p>
             <p className="mt-3 text-[#1C1917]/80">This one rate applies to groups of 6 or more, and to all company, team-building and corporate bookings, including sports teams and clubs. Company bookings can have one named contact and an invoice for your accounts, at the same rate. You pay the ESP match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.</p>
             <p className="mt-3 text-[#1C1917]/80">A private group of up to 5 people, including a private stag or hen party of that size, uses the private group match fees instead: £49 for a taster day, or £99 to become qualified. Those fees are listed on the homepage and in our Terms.</p>
-            <p className="mt-3 text-[#1C1917]/80">Bigger team? The fee is for each group of up to 5, so for a team of 10 the match fee is £198 per day. You book and pay the club directly for the activity.</p>
             <h3 className="font-display mt-6 text-lg font-bold text-[#1C1917]">What our match fee covers</h3>
             <ul className="mt-4 list-disc space-y-1 pl-5 text-[#1C1917]/80">
               <li>Finding and checking the right club for your group and sport</li>
@@ -81,16 +65,16 @@ export default function GroupBookingsPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">ESP match fee (1 group of up to 5, one day)</td><td className="py-2 pr-3">ESP</td><td className="py-2">£99</td></tr>
+                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">ESP match fee</td><td className="py-2 pr-3">ESP</td><td className="py-2">£99</td></tr>
                 <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">Club activity</td><td className="py-2 pr-3">The club, directly</td><td className="py-2">£1,000</td></tr>
                 <tr><td className="py-2 pr-3">Hotel, if you stay over, 5 rooms at £80–£110 per room per night</td><td className="py-2 pr-3">The hotel or booking site, directly</td><td className="py-2">£800–£1,100</td></tr>
               </tbody>
             </table>
           </div>
           <div className="guide-prose prose mt-4">
-            <p>The ESP match fee in this example is £99 for one day, whether the booking is for a team or a company.</p>
+            <p>The ESP match fee in this example is £99, whether the booking is for a team or a company.</p>
             <p>The club and hotel figures are only a guide, and you pay those directly to the club and the hotel.</p>
-            <p>A private stag or hen party of 8 uses the same £99 per group of up to 5, per day rate, so the ESP match fee would be £198 per day (two groups of up to 5), not the private-group fee.</p>
+            <p>A private stag or hen party of 8 uses the Group bookings fee of £99 per group booking, not the private-group fee.</p>
             <p>Your hotel is booked separately by you, at the hotel&apos;s normal price. We don&apos;t sell activities and accommodation together as one package.</p>
 
             <h2>Optional extras</h2>
