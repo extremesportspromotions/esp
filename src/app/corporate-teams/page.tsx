@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Corporate and Teams Programmes | Extreme Sports Promotions",
   description:
-    "Weekdays, away days and weekends in UK extreme sports with qualified, insured clubs and coaches. Larger groups, teams and companies: match fees from £99 per group of up to 5. A private group of up to 5 uses the private group fees.",
+    "Weekdays, away days and weekends in UK extreme sports with qualified, insured clubs and coaches. One match fee of £99 per group of up to 5, for both teams and companies. Weekend bookings and longer package deals are quoted on request. A private group of up to 5 uses the private group fees.",
   alternates: { canonical: "/corporate-teams" },
 };
 
@@ -26,10 +26,10 @@ export default function CorporateTeamsPage() {
 
             <h2>Who it&apos;s for</h2>
             <ul>
-              <li><strong>Companies:</strong> team building, away days, rewards and client days. Company bookings use the company match fee, whatever the group size.</li>
-              <li><strong>Sports teams:</strong> pre-season bonding and something different from the usual training. These use the teams, clubs and groups rate.</li>
-              <li><strong>Stag and hen groups of 6 or more:</strong> a weekend people will actually talk about. These use the teams, clubs and groups rate. A private stag or hen party of up to 5 people uses the private group fees instead (£49 for a taster day, or £99 to become qualified).</li>
-              <li><strong>Charities:</strong> challenge events and supporter days. Get in touch and we will tell you which fee applies.</li>
+              <li><strong>Companies:</strong> team building, away days, rewards and client days. Company bookings use the same £99 match fee, whatever the group size, and can have one named contact and an invoice for your accounts.</li>
+              <li><strong>Sports teams:</strong> pre-season bonding and something different from the usual training. These use the same £99 rate.</li>
+              <li><strong>Stag and hen groups of 6 or more:</strong> a trip people will actually talk about. Weekday bookings use the same £99 rate. Weekend bookings and longer package deals are priced higher and quoted on request. A private stag or hen party of up to 5 people uses the private group fees instead (£49 for a taster day, or £99 to become qualified).</li>
+              <li><strong>Charities:</strong> challenge events and supporter days. Get in touch and we will talk you through it.</li>
             </ul>
 
             <h2>Why it works</h2>
@@ -46,11 +46,11 @@ export default function CorporateTeamsPage() {
             <h2>What our match fee covers</h2>
           </div>
           <div className="mt-4 rounded-2xl border border-accent/30 bg-white p-5 shadow-sm sm:p-6">
-            <p className="font-display text-xl font-bold text-[#1C1917]">Teams, clubs and groups: £99 <span className="text-base font-semibold text-[#1C1917]/70">per group of up to 5 people</span></p>
-            <p className="font-display mt-2 text-xl font-bold text-[#1C1917]">Companies: £199 <span className="text-base font-semibold text-[#1C1917]/70">per group of up to 5 people, with one named contact and an invoice for your accounts.</span></p>
-            <p className="mt-3 text-[#1C1917]/80">These Corporate and Teams fees apply to groups of 6 or more, and to all company, team-building and corporate bookings, including sports teams and clubs. ESP arranges weekdays, away days and weekends.</p>
+            <p className="font-display text-xl font-bold text-[#1C1917]">£99 <span className="text-base font-semibold text-[#1C1917]/70">per group of up to 5 people, for both teams and companies.</span></p>
+            <p className="mt-3 text-[#1C1917]/80">This one rate applies to groups of 6 or more, and to all company, team-building and corporate bookings, including sports teams and clubs. Company bookings can have one named contact and an invoice for your accounts, at the same rate. You pay the ESP match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.</p>
+            <p className="mt-3 text-[#1C1917]/80">Weekend bookings and longer package deals are priced higher and quoted on request.</p>
             <p className="mt-3 text-[#1C1917]/80">A private group of up to 5 people, including a private stag or hen party of that size, uses the private group match fees instead: £49 for a taster day, or £99 to become qualified. Those fees are listed on the homepage and in our Terms.</p>
-            <p className="mt-3 text-[#1C1917]/80">Bigger team? The fee is for each group of up to 5, so for a team of 10 the match fee is £198 for a team, club or group, or £398 for a company. You book and pay the club directly for the activity.</p>
+            <p className="mt-3 text-[#1C1917]/80">Bigger team? The fee is for each group of up to 5, so for a team of 10 the match fee is £198. You book and pay the club directly for the activity.</p>
             <ul className="mt-4 list-disc space-y-1 pl-5 text-[#1C1917]/80">
               <li>Finding and checking the right club for your group and sport</li>
               <li>Checking the club&apos;s and coaches&apos; qualifications, insurance and references before we introduce you, and confirming the right coach-to-participant ratios</li>
@@ -62,7 +62,7 @@ export default function CorporateTeamsPage() {
           </div>
 
           <div className="guide-prose prose mt-10">
-            <h2>Example: a weekend for a team of 5</h2>
+            <h2>Example: a weekday away day for a team of 5</h2>
             <p><em>This is an illustrative example only. Real prices depend on the sport, the club, the location and the dates.</em></p>
           </div>
           <div className="mt-4 overflow-x-auto">
@@ -73,16 +73,16 @@ export default function CorporateTeamsPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">ESP match fee (1 group of up to 5, teams, clubs and groups rate)</td><td className="py-2 pr-3">ESP</td><td className="py-2">£99</td></tr>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">Club activity, two days</td><td className="py-2 pr-3">The club, directly</td><td className="py-2">£1,000</td></tr>
-                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">Hotel, 5 rooms x 2 nights at £80–£110 per room per night</td><td className="py-2 pr-3">The hotel or booking site, directly</td><td className="py-2">£800–£1,100</td></tr>
-                <tr><td className="py-2 pr-3 font-bold">Example total</td><td className="py-2 pr-3">ESP, the club and the hotel</td><td className="py-2 font-bold">£1,899–£2,199</td></tr>
+                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">ESP match fee (1 group of up to 5)</td><td className="py-2 pr-3">ESP</td><td className="py-2">£99</td></tr>
+                <tr className="border-b border-[#1C1917]/10"><td className="py-2 pr-3">Club activity</td><td className="py-2 pr-3">The club, directly</td><td className="py-2">£1,000</td></tr>
+                <tr><td className="py-2 pr-3">Hotel, if you stay over, 5 rooms at £80–£110 per room per night</td><td className="py-2 pr-3">The hotel or booking site, directly</td><td className="py-2">£800–£1,100</td></tr>
               </tbody>
             </table>
           </div>
           <div className="guide-prose prose mt-4">
-            <p>For a company, the ESP match fee in this example is £199, making the example total £1,999–£2,299.</p>
-            <p>A private stag or hen party of 8 would use this same teams, clubs and groups rate, so the ESP match fee in this style of weekend would be £198 (two groups of up to 5), not the £49 or £99 private-group fee.</p>
+            <p>The ESP match fee in this example is £99, whether the booking is for a team or a company.</p>
+            <p>The club and hotel figures are only a guide, and you pay those directly to the club and the hotel.</p>
+            <p>A private stag or hen party of 8 uses the same £99 per group of up to 5 rate, so the ESP match fee would be £198 (two groups of up to 5), not the private-group fee.</p>
             <p>Your hotel is booked separately by you, at the hotel&apos;s normal price. We don&apos;t sell activities and accommodation together as one package.</p>
 
             <h2>Optional extras</h2>

@@ -213,5 +213,5 @@ export const sports: Sport[] = [
   },
 ];
 
-/** The homepage carousel's sports (exactly 15). BMX and any other carousel: false sport are left out. */
+/** The homepage carousel's sports (15 clips). BMX is still a covered sport on the map, guides and enquiry form, and is left off the carousel only. There are 16 sports in the live list. */
 export const carouselSports: Sport[] = sports.filter((s) => s.carousel !== false);

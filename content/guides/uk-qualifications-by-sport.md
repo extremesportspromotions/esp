@@ -1,7 +1,7 @@
 ---
 title: "UK qualifications by sport"
 slug: uk-qualifications-by-sport
-description: "Stage-by-stage UK qualification routes for all 15 sports we cover, from your first taster to leader, instructor and coach awards."
+description: "Stage-by-stage UK qualification routes for all 16 sports we cover, from your first taster to leader, instructor and coach awards."
 sport: general
 category: "Getting started"
 author: "ESP Editorial"

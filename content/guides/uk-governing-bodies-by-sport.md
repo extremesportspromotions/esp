@@ -1,7 +1,7 @@
 ---
 title: "UK governing bodies by sport"
 slug: uk-governing-bodies-by-sport
-description: "The official UK governing body for each of the 15 sports we cover, with a link to each website for rules, safety and training awards."
+description: "The official UK governing body for each of the 16 sports we cover, with a link to each website for rules, safety and training awards."
 sport: general
 category: "Getting started"
 author: "ESP Editorial"
@@ -12,7 +12,7 @@ featured: false
 draft: false
 ---
 
-Each sport we cover has an official body that sets its standards, training awards and safety rules. This page lists them for all 15 sports, with a link to each website. Some sports also use well-known international agencies alongside the UK body.
+Each sport we cover has an official body that sets its standards, training awards and safety rules. This page lists them for all 16 sports, with a link to each website. Some sports also use well-known international agencies alongside the UK body.
 
 > [!SAFETY]
 > The governing body's website is the place to find the latest safety rules, training stages and age limits for your sport. Rules change, so read the current version before you start a course.

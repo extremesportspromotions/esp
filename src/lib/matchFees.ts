@@ -7,9 +7,8 @@ const PRIVATE_MATCH_FEE_PRICES: Record<string, { name: string; pence: number }> 
   "group-qualification": { name: "Group qualification (a private group of up to 5, become qualified)", pence: 9900 },
 };
 
-/** Corporate rates: £99 / £199 per group of up to 5, stored for 1 to 10 groups. */
+/** Corporate and Teams rate: £99 per group of up to 5, for both teams and companies. Stored for 1 to 10 groups. */
 export const CORPORATE_TEAMS_PENCE = 9900;
-export const CORPORATE_COMPANY_PENCE = 19900;
 export const MAX_CORPORATE_GROUPS = 10;
 
 export type CorporateBand = "corporate-teams" | "corporate-company";
@@ -26,18 +25,17 @@ export function corporateFeeKey(band: CorporateBand, groups: number): string {
 function corporatePrices(): Record<string, { name: string; pence: number }> {
   const out: Record<string, { name: string; pence: number }> = {};
   for (let groups = 1; groups <= MAX_CORPORATE_GROUPS; groups++) {
-    const teamPence = CORPORATE_TEAMS_PENCE * groups;
-    const companyPence = CORPORATE_COMPANY_PENCE * groups;
+    const pence = CORPORATE_TEAMS_PENCE * groups;
     const teamLabel =
       groups === 1
         ? "Teams, clubs and groups (£99 per group of up to 5)"
-        : `Teams, clubs and groups (£${teamPence / 100} for ${groups} groups of up to 5)`;
+        : `Teams, clubs and groups (£${pence / 100} for ${groups} groups of up to 5)`;
     const companyLabel =
       groups === 1
-        ? "Companies (£199 per group of up to 5, with one named contact and an invoice for your accounts)"
-        : `Companies (£${companyPence / 100} for ${groups} groups of up to 5, with one named contact and an invoice for your accounts)`;
-    out[corporateFeeKey("corporate-teams", groups)] = { name: teamLabel, pence: teamPence };
-    out[corporateFeeKey("corporate-company", groups)] = { name: companyLabel, pence: companyPence };
+        ? "Companies (£99 per group of up to 5, with one named contact and an invoice for your accounts)"
+        : `Companies (£${pence / 100} for ${groups} groups of up to 5, with one named contact and an invoice for your accounts)`;
+    out[corporateFeeKey("corporate-teams", groups)] = { name: teamLabel, pence };
+    out[corporateFeeKey("corporate-company", groups)] = { name: companyLabel, pence };
   }
   return out;
 }

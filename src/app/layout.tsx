@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Extreme Sports Promotions | Get trained by a pro",
   description:
-    "Get trained by a pro. We find you the right UK coach across 15 extreme sports, from skydiving to surfing.",
+    "Get trained by a pro. We find you the right UK coach across 16 extreme sports, from skydiving to surfing.",
   icons: {
     icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Extreme Sports Promotions",
     description:
-      "Get trained by a pro. We find you the right UK coach across 15 extreme sports, from skydiving to surfing.",
+      "Get trained by a pro. We find you the right UK coach across 16 extreme sports, from skydiving to surfing.",
     type: "website",
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Extreme Sports Promotions stag logo" }],
   },

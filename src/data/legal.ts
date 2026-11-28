@@ -1,6 +1,7 @@
 /**
- * Draft legal pages (Terms, Privacy, Refunds). Plain text so the same words
- * can be saved for checking. Square-bracket [placeholders] must be filled in by Matthew.
+ * Legal pages (Terms, Privacy, Refunds). Plain text so the same words
+ * can be saved for checking. Details only Matthew can supply are left off the page
+ * (business address, ICO number, complaint reply times) rather than shown as placeholders.
  * Items: a string is a paragraph; a string[] is a bullet list.
  */
 export type LegalSection = { h: string; id?: string; body: (string | string[])[] };
@@ -8,16 +9,16 @@ export type LegalDoc = { slug: string; title: string; eyebrow: string; intro: st
 
 const EMAIL = "enquiries@extremesportspromotions.com";
 const WHO =
-  "Extreme Sports Promotions (\"ESP\", \"we\", \"us\") is run by Matthew Thornton, trading as Extreme Sports Promotions (sole trader). Our address is [business address – a business address service will be used; no home address]. You can contact us at " +
+  "Extreme Sports Promotions (\"ESP\", \"we\", \"us\") is run by Matthew Thornton, trading as Extreme Sports Promotions (sole trader). You can contact us at " +
   EMAIL +
   ".";
 
 export const TERMS: LegalDoc = {
   slug: "terms",
   title: "Terms",
-  eyebrow: "Draft terms",
+  eyebrow: "Our terms",
   intro:
-    "These terms explain how Extreme Sports Promotions works: our coach matching service, the match fee, and buying Devonshire clothing from our shop. Please read them before you pay. Last updated: 12 November 2026.",
+    "These terms explain how Extreme Sports Promotions works: our coach matching service, the match fee, and buying Devonshire clothing from our shop. Please read them before you pay. Last updated: 28 November 2026.",
   sections: [
     { h: "Who we are", body: [WHO] },
     {
@@ -38,12 +39,11 @@ export const TERMS: LegalDoc = {
           "Group qualification (a private group of up to 5, become qualified): £99",
         ],
         "The group experience day and group qualification fees are for private groups of up to 5 people, including a private stag or hen party of that size.",
-        "Groups of 6 or more, and all company, team-building and corporate bookings, use our Corporate and Teams fees:",
+        "Groups of 6 or more, and all company, team-building and corporate bookings, use our Corporate and Teams fee:",
         [
-          "Teams, clubs and groups: £99 per group of up to 5 people",
-          "Companies: £199 per group of up to 5 people, with one named contact and an invoice for your accounts",
+          "Teams and companies: £99 per group of up to 5 people",
         ],
-        "The Corporate and Teams fee is for each group of up to 5, so for 10 people the match fee is £198 for a team, club or group, or £398 for a company. ESP arranges weekdays, away days and weekends. More detail is on our Corporate and Teams page.",
+        "Company bookings can have one named contact and an invoice for your accounts, at the same rate. The fee is for each group of up to 5, so for 10 people the match fee is £198. Weekend bookings and longer package deals are priced higher and quoted on request. More detail is on our Corporate and Teams page.",
         "Your training is a separate agreement between you and the coach or club, on their terms, and they bill you for it directly. The match fee is paid to ESP on top of that.",
         "ESP is not VAT registered, so prices do not include VAT.",
         "Card payments are taken by Stripe, our payment provider. We never see or store your full card details.",
@@ -92,7 +92,7 @@ export const TERMS: LegalDoc = {
     {
       h: "Problems and complaints",
       body: [
-        "If you are unhappy with anything, email " + EMAIL + " and we will try to put it right. We aim to reply within [number] working days.",
+        "If you are unhappy with anything, email " + EMAIL + " and we will try to put it right.",
       ],
     },
     {
@@ -108,8 +108,8 @@ export const TERMS: LegalDoc = {
 export const REFUNDS: LegalDoc = {
   slug: "refunds",
   title: "Refund policy",
-  eyebrow: "Draft refund policy",
-  intro: "How refunds work for the match fee and for Devonshire shop orders. Last updated: 12 November 2026.",
+  eyebrow: "Our refund policy",
+  intro: "How refunds work for the match fee and for Devonshire shop orders. Last updated: 28 November 2026.",
   sections: [
     {
       h: "Match fee: our 14-day promise",
@@ -156,11 +156,11 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy notice",
   eyebrow: "Your privacy",
   intro:
-    "This notice explains what personal details ESP collects, why, who we share them with, how long we keep them and your rights under UK data protection law (the UK GDPR and the Data Protection Act 2018). Last updated: 12 November 2026.",
+    "This notice explains what personal details ESP collects, why, who we share them with, how long we keep them and your rights under UK data protection law (the UK GDPR and the Data Protection Act 2018). Last updated: 28 November 2026.",
   sections: [
     {
       h: "Who we are",
-      body: [WHO + " We are the controller of the personal details described here. [ICO registration number, if registered.]"],
+      body: [WHO + " We are the controller of the personal details described here."],
     },
     {
       h: "What we collect",

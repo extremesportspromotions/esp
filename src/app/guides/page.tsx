@@ -5,14 +5,14 @@ import Footer from "@/components/Footer";
 import GuidesHeader from "@/components/guides/GuidesHeader";
 import GuidesBrowser, { GuidesBrowserView } from "@/components/guides/GuidesBrowser";
 import { getAllGuides, getFeaturedGuide } from "@/lib/guides";
-import { carouselSports as sports } from "@/data/sports";
+import { sports } from "@/data/sports";
 import HubTiles from "@/components/guides/HubTiles";
 import { getHubSummaries, COURSE_PRICES_SLUG } from "@/lib/hubs";
 import PricesGuideCard from "@/components/guides/PricesGuideCard";
 
 const title = "ESP Guides — learn extreme sports the right way";
 const description =
-  "Practical how-tos, safety advice and first-timer guides for 15 extreme sports in the UK, from skydiving and paragliding to scuba diving and surfing.";
+  "Practical how-tos, safety advice and first-timer guides for 16 extreme sports in the UK, from skydiving and paragliding to scuba diving and surfing.";
 
 export const metadata: Metadata = {
   title: `${title} | Extreme Sports Promotions`,

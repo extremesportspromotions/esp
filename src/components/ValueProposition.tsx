@@ -53,7 +53,7 @@ export default function ValueProposition() {
               body: "Built around learners who want structured progress—not guesswork.",
             },
             {
-              title: "15+ disciplines",
+              title: "16 sports",
               body: "From mountaineering to hang gliding, find the right coach for you.",
             },
           ].map((card) => (

@@ -37,7 +37,7 @@ ESP match fee:
 - Group experience day - a private group of up to 5, one taster day: **£49**
 - Group qualification - a private group of up to 5, become qualified: **£99**
 
-The group fees above are for private groups of up to 5 people, including a private stag or hen party of that size. Groups of 6 or more, and all company, team-building and corporate bookings, use our [Corporate and Teams](/corporate-teams) fees: £99 per group of up to 5 for teams, clubs and groups, or £199 per group of up to 5 for companies. ESP arranges weekdays, away days and weekends.
+The group fees above are for private groups of up to 5 people, including a private stag or hen party of that size. Groups of 6 or more, and all company, team-building and corporate bookings, use our [Corporate and Teams](/corporate-teams) fee: £99 per group of up to 5, for both teams and companies. Weekend bookings and longer package deals are priced higher and quoted on request.
 
 If we cannot find you a coach within 14 days of your payment, we refund the fee in full. We also refund it if your health means you cannot train.
 

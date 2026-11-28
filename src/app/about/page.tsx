@@ -21,8 +21,7 @@ export default function AboutPage() {
           <div className="guide-prose prose mt-8">
             <h2>Who runs ESP</h2>
             <p style={{ fontSize: "1em", lineHeight: "inherit", color: "inherit" }}>
-              Extreme Sports Promotions is run by Matthew Thornton. ESP matches people across the UK with qualified coaches in 15 extreme sports, from skydiving and paragliding to surfing and scuba diving.{" "}
-              <mark className="rounded bg-amber-100 px-1">[A sentence or two from Matthew about his background and why he started ESP]</mark>
+              Extreme Sports Promotions is run by Matthew Thornton. ESP matches people across the UK with qualified coaches in 16 extreme sports, from skydiving and paragliding to surfing and scuba diving.
             </p>
             <h2>Qualified coaches only</h2>
             <p>We only introduce you to coaches who hold the right qualifications for their sport. If a coach doesn&apos;t meet that standard, we don&apos;t put them forward.</p>

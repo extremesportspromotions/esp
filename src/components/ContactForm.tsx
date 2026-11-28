@@ -74,7 +74,7 @@ const PRIVATE_MATCH_FEES = [
 
 const CORPORATE_MATCH_FEES = [
   { value: "corporate-teams", label: "Teams, clubs and groups - £99 per group of up to 5" },
-  { value: "corporate-company", label: "Companies - £199 per group of up to 5, with one named contact and an invoice for your accounts" },
+  { value: "corporate-company", label: "Companies - £99 per group of up to 5, with one named contact and an invoice for your accounts" },
 ] as const;
 
 const PRIVATE_FEE_VALUES = new Set<string>(PRIVATE_MATCH_FEES.map((f) => f.value));
@@ -620,7 +620,8 @@ export default function ContactForm() {
                   Your enquiry has been sent
                   {values.name.trim() ? `, ${values.name.trim()}` : ""}. We&apos;ll
                   email you a secure payment link for your match fee. We start
-                  finding your coach as soon as it&apos;s paid.
+                  finding your coach as soon as it&apos;s paid. Full refund if we
+                  can&apos;t match you within 14 days.
                 </p>
               )}
               <button
@@ -947,13 +948,13 @@ export default function ContactForm() {
                     />
                     {!corporate && (
                     <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                      The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, please use our Corporate and Teams fees instead: £99 per group of up to 5 for teams, clubs and groups, or £199 per group of up to 5 for companies. See{" "}
+                      The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, please use our Corporate and Teams fee instead: £99 per group of up to 5, for both teams and companies. Weekend bookings and longer package deals are priced higher and quoted on request. See{" "}
                       <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
                     </p>
                     )}
                     {corporate && (
                     <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                      These are the Corporate and Teams fees: £99 per group of up to 5 for teams, clubs and groups, or £199 per group of up to 5 for companies. The fee is for each group of up to 5. See{" "}
+                      This is the Corporate and Teams fee: £99 per group of up to 5, for both teams and companies. The fee is for each group of up to 5. Weekend bookings and longer package deals are priced higher and quoted on request. See{" "}
                       <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
                     </p>
                     )}

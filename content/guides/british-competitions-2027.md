@@ -1,7 +1,7 @@
 ---
 title: "British Competitions 2027"
 slug: british-competitions-2027
-description: "What's on in 2027 across our 15 sports: British championships, national series and world events in the UK, with dates where they're published."
+description: "What's on in 2027 across our 16 sports: British championships, national series and world events in the UK, with dates where they're published."
 sport: general
 category: "News"
 author: "Matthew Thornton"
