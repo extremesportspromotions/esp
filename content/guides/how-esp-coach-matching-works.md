@@ -32,12 +32,11 @@ You pay the match fee up front, when you enquire. The coach or club then bills t
 
 ESP match fee:
 
-- Experience day - one person, one day: **£19**
-- Become qualified - one person, one club, full course: **£49**
-- Group experience day - a private group of up to 5, one taster day: **£49**
-- Group qualification - a private group of up to 5, become qualified: **£99**
+- Experience day, one person, one day: **£19**
+- Training, one person, one course: **£49**
+- Group booking, up to 5 people: **£99**
 
-The group fees above are for private groups of up to 5 people, including a private stag or hen party of that size. Groups of 6 or more, and all company, team-building and corporate bookings, use our [Group bookings](/group-bookings) fee: £99 per group booking. Weekend bookings and longer packages are quoted on request.
+The group fee is for a [Group booking](/group-bookings) of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request.
 
 If we cannot find you a coach within 14 days of your payment, we refund the fee in full. We also refund it if your health means you cannot train.
 

@@ -33,17 +33,11 @@ export const TERMS: LegalDoc = {
       body: [
         "You pay a one-off match fee when you send your enquiry. The fee depends on what you are looking for:",
         [
-          "Experience day (one person, one day): £19",
-          "Become qualified (one person, one club, full course): £49",
-          "Group experience day (a private group of up to 5, one taster day): £49",
-          "Group qualification (a private group of up to 5, become qualified): £99",
+          "Experience day, one person, one day: £19",
+          "Training, one person, one course: £49",
+          "Group booking, up to 5 people: £99",
         ],
-        "The group experience day and group qualification fees are for private groups of up to 5 people, including a private stag or hen party of that size.",
-        "Groups of 6 or more, and all company, team-building and corporate bookings, use our Group bookings fee:",
-        [
-          "Teams and companies: £99 per group booking",
-        ],
-        "Company bookings can have one named contact and an invoice for your accounts, at the same rate. Weekend bookings and longer packages are quoted on request. More detail is on our Group bookings page.",
+        "Company bookings can have one named contact and an invoice for your accounts, at the same rate. Weekend bookings, longer packages and groups of more than 5 are quoted on request. More detail is on our Group bookings page.",
         "Your training is a separate agreement between you and the coach or club, on their terms, and they bill you for it directly. The match fee is paid to ESP on top of that.",
         "ESP is not VAT registered, so prices do not include VAT.",
         "Card payments are taken by Stripe, our payment provider. We never see or store your full card details.",

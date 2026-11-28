@@ -60,10 +60,8 @@ function normaliseUkPhone(raw: string): string | null {
 const isUkPhone = (raw: string) => normaliseUkPhone(raw) !== null;
 
 const PRIVATE_MATCH_FEES = [
-  { value: "experience-day", label: "Experience day - one person, one day - £19" },
-  { value: "become-qualified", label: "Become qualified - one person, one club, full course - £49" },
-  { value: "group-experience-day", label: "Group experience day - a private group of up to 5, one taster day - £49" },
-  { value: "group-qualification", label: "Group qualification - a private group of up to 5, become qualified - £99" },
+  { value: "experience-day", label: "Experience day, one person, one day - £19" },
+  { value: "become-qualified", label: "Training, one person, one course - £49" },
 ] as const;
 
 const CORPORATE_MATCH_FEES = [
@@ -105,7 +103,8 @@ function feeLabelFor(values: QuizState, groupMode: boolean): string {
     const band = resolvedFeeBand(values, false);
     return (band && MATCH_FEE_PRICES[band]?.name) || labelFor(PRIVATE_MATCH_FEES, values.matchFee);
   }
-  return MATCH_FEE_PRICES[values.matchFee]?.name || "£99 per group booking";
+  if (parseGroupSize(values.groupSize) > 5) return "Quoted on request";
+  return MATCH_FEE_PRICES[values.matchFee]?.name || "Group booking, up to 5 people: £99";
 }
 
 type QuizState = {
@@ -233,7 +232,10 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     "How far they will travel": labelFor(TRAVEL_OPTIONS, values.travel),
     "Match fee band": feeLabelFor(values, groupMode),
     "Group size": groupMode && values.groupSize.trim() ? values.groupSize.trim() : "",
-    Payment: paymentStatusLabel(),
+    Payment:
+      groupMode && parseGroupSize(values.groupSize) > 5
+        ? "Not paid yet — quote on request for groups of more than 5"
+        : paymentStatusLabel(),
     "Understands the risks": values.riskAck ? "Yes" : "No",
     "Sent from": pageUrl,
   };
@@ -243,7 +245,7 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     "Who's booking": labelFor(CORPORATE_MATCH_FEES, values.matchFee),
     "Organisation name": values.organisation.trim(),
     "Number of days": values.days.trim(),
-    "Match fee": "£99 per group booking",
+    "Match fee": parseGroupSize(values.groupSize) > 5 ? "Quoted on request" : "Group booking, up to 5 people: £99",
   };
 }
 
@@ -557,13 +559,17 @@ export default function ContactForm() {
       }
       if (delivered) {
         // Send the student to Stripe Checkout; if that isn't possible, we email a payment link.
+        // Groups of more than 5 are quoted on request, so we do not charge the £99 fee.
+        const quoteOnly = groupMode && parseGroupSize(values.groupSize) > 5;
         const picked = sports.find((s) => s.id === values.sport);
-        const redirecting = await startPayment(resolvedFeeBand(values, groupMode) || values.matchFee, {
-          name: values.name,
-          email: values.email,
-          phone: values.phone,
-          sport: picked ? (picked.mapLabel ?? picked.name) : "",
-        });
+        const redirecting = quoteOnly
+          ? false
+          : await startPayment(resolvedFeeBand(values, groupMode) || values.matchFee, {
+              name: values.name,
+              email: values.email,
+              phone: values.phone,
+              sport: picked ? (picked.mapLabel ?? picked.name) : "",
+            });
         setPayRedirect(redirecting);
       }
       setStatus(delivered ? "success" : "error");
@@ -629,7 +635,7 @@ export default function ContactForm() {
             You pay the match fee up front, when you enquire.
           </p>
           <p className="text-sm leading-relaxed text-[#1C1917]/70">
-            You choose the exact match fee later in this form. Individual and private-group fees are listed in How it works above. Larger groups and company bookings use{" "}
+            You choose the exact match fee later in this form. Individual fees are listed in How it works above. Group bookings of up to 5 use{" "}
             <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>{" "}
             fees.
           </p>
@@ -989,7 +995,7 @@ export default function ContactForm() {
                           onChange={(v) => setField("matchFee", v)}
                         />
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                          The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, choose Group above. The fee is £99 per group booking. Weekend bookings and longer packages are quoted on request. See{" "}
+                          For a group of up to 5, or a company or team booking, choose Group above. The fee is £99 for a group booking of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
                         </p>
                       </>
@@ -1042,14 +1048,16 @@ export default function ContactForm() {
                         />
                         <div>
                           <p className="text-sm font-semibold text-[#1C1917]">
-                            £99 per group booking
+                            {parseGroupSize(values.groupSize) > 5
+                              ? "Quoted on request"
+                              : "Group booking, up to 5 people: £99"}
                           </p>
                           <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/70">
                             You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.
                           </p>
                         </div>
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                          Weekend bookings and longer packages are quoted on request. See{" "}
+                          Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
                         </p>
                       </>
