@@ -24,14 +24,6 @@ export default function GroupBookingsPage() {
           <div className="guide-prose prose mt-8">
             <p>Take your team off the spreadsheet and onto the water, the mountain or the trail. Extreme Sports Promotions sets up single weekdays, team away days and weekends in UK extreme sports with qualified, insured clubs and coaches. You turn up, the club gets you going, and everyone goes home with a story.</p>
 
-            <h2>Who it&apos;s for</h2>
-            <ul>
-              <li><strong>Companies:</strong> team building, away days, rewards and client days. Company bookings use the same £99 per group of up to 5, per day, and can have one named contact and an invoice for your accounts.</li>
-              <li><strong>Sports teams:</strong> pre-season bonding and something different from the usual training. These use the same £99 per group of up to 5, per day.</li>
-              <li><strong>Stag and hen groups of 6 or more:</strong> a trip people will actually talk about. Weekday bookings use the same £99 per group of up to 5, per day. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. A private stag or hen party of up to 5 people uses the private group fees instead (£49 for a taster day, or £99 to become qualified).</li>
-              <li><strong>Charities:</strong> challenge events and supporter days. Get in touch and we will talk you through it.</li>
-            </ul>
-
             <h2>Why it works</h2>
             <p>There&apos;s nothing like watching your finance lead drop into a wave for the first time, or cheering your goalkeeper down a fast descent. Shared nerves, shared laughs, shared wins. Teams come back closer, braver and full of stories for months. We handle the organising, so all you have to do is show up and go for it.</p>
 
