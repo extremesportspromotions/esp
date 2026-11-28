@@ -4,22 +4,22 @@ import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Corporate and Teams Programmes | Extreme Sports Promotions",
+  title: "Group bookings | Extreme Sports Promotions",
   description:
     "Weekdays, away days and weekends in UK extreme sports with qualified, insured clubs and coaches. One match fee of £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are quoted on request. A private group of up to 5 uses the private group fees.",
-  alternates: { canonical: "/corporate-teams" },
+  alternates: { canonical: "/group-bookings" },
 };
 
-const ENQUIRE = "/?type=team#enquire";
+const ENQUIRE = "/?type=group#enquire";
 
-export default function CorporateTeamsPage() {
+export default function GroupBookingsPage() {
   return (
     <>
-      <TopBar active="corporate-teams" />
+      <TopBar active="group-bookings" />
       <main id="main" className="flex-1 bg-[#F6EFE3]">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Corporate and Teams</p>
-          <h1 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">Corporate and Teams Programmes</h1>
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Group bookings</p>
+          <h1 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">Group bookings</h1>
           <p className="mt-4 text-lg font-semibold text-[#1C1917]">We organise. The club delivers.</p>
           <div className="guide-prose prose mt-8">
             <p>Take your team off the spreadsheet and onto the water, the mountain or the trail. Extreme Sports Promotions sets up single weekdays, team away days and weekends in UK extreme sports with qualified, insured clubs and coaches. You turn up, the club gets you going, and everyone goes home with a story.</p>

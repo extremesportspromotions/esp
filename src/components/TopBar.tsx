@@ -36,7 +36,7 @@ const pageLinks = [
   // "Enquire" opens How it works, which sits just above the enquiry form on the homepage.
   { label: "Enquire", href: "/#how-it-works", key: "enquire" },
   { label: "Guides", href: "/guides", key: "guides" },
-  { label: "Corporate & Teams", href: "/corporate-teams", key: "corporate-teams" },
+  { label: "Group bookings", href: "/group-bookings", key: "group-bookings" },
   { label: "Shop", href: "/shop", key: "shop" },
   { label: "Promotions", href: "/promotions", key: "promotions" },
   { label: "Find a club", href: "/#find-a-club", key: "find-a-club" },

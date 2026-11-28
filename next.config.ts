@@ -16,6 +16,12 @@ if (hide.status !== 0) {
 
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/corporate-teams", destination: "/group-bookings", permanent: true },
+      { source: "/corporate-teams/", destination: "/group-bookings", permanent: true },
+    ];
+  },
   async headers() {
     // Long-lived cache for static media. Any changed file must get a new filename.
     const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];

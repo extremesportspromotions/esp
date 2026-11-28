@@ -7,7 +7,7 @@ const PRIVATE_MATCH_FEE_PRICES: Record<string, { name: string; pence: number }> 
   "group-qualification": { name: "Group qualification (a private group of up to 5, become qualified)", pence: 9900 },
 };
 
-/** Corporate and Teams rate: £99 per group of up to 5, per day, for both teams and companies. Stored for 1 to 10 groups (one-day amounts). */
+/** Group bookings rate: £99 per group of up to 5, per day, for both teams and companies. Stored for 1 to 10 groups (one-day amounts). */
 export const CORPORATE_TEAMS_PENCE = 9900;
 export const MAX_CORPORATE_GROUPS = 10;
 
@@ -22,7 +22,7 @@ export function corporateFeeKey(band: CorporateBand, groups: number): string {
   return `${band}-${groups}`;
 }
 
-/** Day packages on the Corporate and Teams page and team booking form run from 1 to 5 days. */
+/** Day packages on the Group bookings page run from 1 to 5 days. */
 export const MAX_CORPORATE_DAYS = 5;
 
 export function parseCorporateDays(value: unknown): number {

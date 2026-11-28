@@ -9,12 +9,12 @@ import {
   MATCH_FEE_PRICES,
   MAX_CORPORATE_GROUPS,
   corporateFeeKey,
+  corporateFeeSumLine,
   groupsForPeople,
+  parseCorporateDays,
   type CorporateBand,
 } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
-import TeamBookingForm from "@/components/TeamBookingForm";
-import { isTeamEnquiryType } from "@/lib/teamBooking";
 
 const TOTAL_STEPS = 6;
 
@@ -75,9 +75,25 @@ const PRIVATE_MATCH_FEES = [
 ] as const;
 
 const CORPORATE_MATCH_FEES = [
-  { value: "corporate-teams", label: "Teams, clubs and groups - £99 per group of up to 5, per day" },
-  { value: "corporate-company", label: "Companies - £99 per group of up to 5, per day, with one named contact and an invoice for your accounts" },
+  { value: "corporate-teams", label: "Team or club" },
+  { value: "corporate-company", label: "Company" },
 ] as const;
+
+const SOLO_GROUP_OPTIONS = [
+  { value: "solo", label: "Solo" },
+  { value: "group", label: "Group" },
+] as const;
+
+const DAY_OPTIONS = [
+  { value: "1", label: "1" },
+  { value: "2", label: "2" },
+  { value: "3", label: "3" },
+  { value: "4", label: "4" },
+  { value: "5", label: "5" },
+] as const;
+
+/** /?type=group#enquire, plus aliases from the Group bookings page and older links. */
+const GROUP_ENQUIRY_TYPES = new Set(["group", "team", "company", "corporate"]);
 
 const PRIVATE_FEE_VALUES = new Set<string>(PRIVATE_MATCH_FEES.map((f) => f.value));
 
@@ -86,8 +102,8 @@ function parseGroupSize(raw: string): number {
   return Number.isInteger(n) && n >= 1 && n <= 50 ? n : 0;
 }
 
-function resolvedFeeBand(values: QuizState, corporate: boolean): string {
-  if (!corporate) return values.matchFee;
+function resolvedFeeBand(values: QuizState, groupMode: boolean): string {
+  if (!groupMode) return values.matchFee;
   if (values.matchFee !== "corporate-teams" && values.matchFee !== "corporate-company") return "";
   const people = parseGroupSize(values.groupSize);
   if (!people) return "";
@@ -96,17 +112,15 @@ function resolvedFeeBand(values: QuizState, corporate: boolean): string {
   return corporateFeeKey(values.matchFee as CorporateBand, groups);
 }
 
-function feeLabelFor(values: QuizState, corporate: boolean): string {
-  const band = resolvedFeeBand(values, corporate);
-  const priced = band ? MATCH_FEE_PRICES[band]?.name : "";
-  if (priced) {
-    const people = corporate ? parseGroupSize(values.groupSize) : 0;
-    if (people) return `${priced}, for ${people} people`;
-    return priced;
+function feeLabelFor(values: QuizState, groupMode: boolean): string {
+  if (!groupMode) {
+    const band = resolvedFeeBand(values, false);
+    return (band && MATCH_FEE_PRICES[band]?.name) || labelFor(PRIVATE_MATCH_FEES, values.matchFee);
   }
-  return corporate
-    ? labelFor(CORPORATE_MATCH_FEES, values.matchFee)
-    : labelFor(PRIVATE_MATCH_FEES, values.matchFee);
+  const who = labelFor(CORPORATE_MATCH_FEES, values.matchFee);
+  const sum = corporateFeeSumLine(parseGroupSize(values.groupSize), parseCorporateDays(values.days));
+  if (who && sum) return `${who}: ${sum}`;
+  return sum || who;
 }
 
 type QuizState = {
@@ -119,6 +133,8 @@ type QuizState = {
   travel: string;
   matchFee: string;
   groupSize: string;
+  organisation: string;
+  days: string;
   riskAck: boolean;
   guardianConsent: boolean;
   guardianName: string;
@@ -139,6 +155,8 @@ const initial: QuizState = {
   travel: "anywhere-uk",
   matchFee: "",
   groupSize: "",
+  organisation: "",
+  days: "",
   riskAck: false,
   guardianConsent: false,
   guardianName: "",
@@ -195,18 +213,18 @@ function labelFor(
  */
 const NOT_APPLICABLE = "Not applicable (18 or over)";
 
-function buildPayload(values: QuizState, honey: string) {
+function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
   const sport = sports.find((s) => s.id === values.sport);
   const sportName = sport ? (sport.mapLabel ?? sport.name) : values.sport;
   const pageUrl = typeof window === "undefined" ? "" : window.location.href;
   const under18 = values.ageBand === UNDER_18;
-  // /?type=corporate#enquire or /?type=team#enquire (Corporate and Teams page) marks the enquiry.
-  const corporate =
-    typeof window !== "undefined" &&
-    isTeamEnquiryType(new URLSearchParams(window.location.search).get("type"));
-  return {
-    _subject: (corporate ? "[Group / corporate] " : "") + enquirySubject(values.sport),
-    "Enquiry type": corporate ? "Group / corporate" : "Individual",
+  const people = parseGroupSize(values.groupSize);
+  const days = parseCorporateDays(values.days);
+  const groups = groupsForPeople(people);
+  const sum = groupMode ? corporateFeeSumLine(people, days) : "";
+  const base = {
+    _subject: (groupMode ? "[Group] " : "") + enquirySubject(values.sport),
+    "Enquiry type": groupMode ? "Group" : "Individual",
     _replyto: values.email.trim(),
     _template: "table",
     _captcha: "false",
@@ -232,11 +250,20 @@ function buildPayload(values: QuizState, honey: string) {
     "Injuries or conditions": values.healthNote.trim() || "—",
     "Town / city": values.location.trim(),
     "How far they will travel": labelFor(TRAVEL_OPTIONS, values.travel),
-    "Match fee band": feeLabelFor(values, corporate),
-    "Group size": corporate && values.groupSize.trim() ? values.groupSize.trim() : "",
+    "Match fee band": feeLabelFor(values, groupMode),
+    "Group size": groupMode && values.groupSize.trim() ? values.groupSize.trim() : "",
     Payment: paymentStatusLabel(),
     "Understands the risks": values.riskAck ? "Yes" : "No",
     "Sent from": pageUrl,
+  };
+  if (!groupMode) return base;
+  return {
+    ...base,
+    "Who's booking": labelFor(CORPORATE_MATCH_FEES, values.matchFee),
+    "Organisation name": values.organisation.trim(),
+    "Number of groups": groups ? String(groups) : "",
+    "Number of days": days ? String(days) : values.days.trim(),
+    "Match fee": sum,
   };
 }
 
@@ -249,7 +276,7 @@ const chipBase =
 const chipIdle = "border-[#1C1917]/20 bg-[#1C1917]/5 text-[#1C1917] hover:border-accent/60 hover:text-accent";
 const chipActive = "border-accent bg-accent text-white shadow-md shadow-accent/20";
 
-function isStepValid(step: number, values: QuizState): boolean {
+function isStepValid(step: number, values: QuizState, groupMode: boolean): boolean {
   switch (step) {
     case 1:
       return Boolean(values.sport);
@@ -266,8 +293,12 @@ function isStepValid(step: number, values: QuizState): boolean {
     case 4:
       return Boolean(values.location.trim() && values.travel);
     case 5:
-      if (values.matchFee === "corporate-teams" || values.matchFee === "corporate-company") {
-        return Boolean(resolvedFeeBand(values, true));
+      if (groupMode) {
+        return (
+          Boolean(values.organisation.trim()) &&
+          Boolean(parseCorporateDays(values.days)) &&
+          Boolean(resolvedFeeBand(values, true))
+        );
       }
       return Boolean(values.matchFee) && PRIVATE_FEE_VALUES.has(values.matchFee);
     case 6:
@@ -404,14 +435,20 @@ export default function ContactForm() {
       setValues((v) => (v.sport ? v : { ...v, sport: requested }));
     }
   }, []);
-  // /?type=corporate#enquire or /?type=team#enquire (Corporate and Teams page) shows the team form.
-  const [corporate, setCorporate] = useState(false);
+  // /?type=group#enquire (Group bookings page) preselects Group. Older
+  // ?type=team, ?type=company and ?type=corporate links do the same.
+  const [groupMode, setGroupMode] = useState(false);
   useEffect(() => {
-    if (isTeamEnquiryType(new URLSearchParams(window.location.search).get("type"))) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCorporate(true);
-      setValues((v) => (PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "" } : v));
-    }
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (!GROUP_ENQUIRY_TYPES.has(type ?? "")) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setGroupMode(true);
+    setValues((v) => {
+      const cleared = PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "" } : v;
+      if (type === "company") return { ...cleared, matchFee: "corporate-company" };
+      if (type === "team") return { ...cleared, matchFee: "corporate-teams" };
+      return cleared;
+    });
   }, []);
   const [status, setStatus] = useState<SendStatus>("idle");
   // True once the browser is on its way to Stripe Checkout.
@@ -429,7 +466,20 @@ export default function ContactForm() {
     [step],
   );
 
-  const canContinue = isStepValid(step, values);
+  const canContinue = isStepValid(step, values, groupMode);
+
+  const setEnquiryMode = (nextGroup: boolean) => {
+    setGroupMode(nextGroup);
+    setValues((v) => {
+      if (nextGroup) {
+        return PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "" } : v;
+      }
+      if (v.matchFee === "corporate-teams" || v.matchFee === "corporate-company") {
+        return { ...v, matchFee: "", groupSize: "", organisation: "", days: "" };
+      }
+      return v;
+    });
+  };
   const emailInvalid =
     emailTouched &&
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim());
@@ -457,7 +507,7 @@ export default function ContactForm() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (sending) return;
-    if (!isStepValid(3, values) || !isStepValid(6, values)) {
+    if (!isStepValid(3, values, groupMode) || !isStepValid(5, values, groupMode) || !isStepValid(6, values, groupMode)) {
       setEmailTouched(true);
       setTouched((t) => ({ ...t, name: true, phone: true }));
       return;
@@ -479,7 +529,7 @@ export default function ContactForm() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(buildPayload(values, honey)),
+        body: JSON.stringify(buildPayload(values, honey, groupMode)),
         signal: controller.signal,
       });
       const data: unknown = await res.json().catch(() => null);
@@ -510,10 +560,14 @@ export default function ContactForm() {
             sport: sportName,
             location: values.location,
             travel: labelFor(TRAVEL_OPTIONS, values.travel),
-            matchFee: feeLabelFor(values, corporate),
+            matchFee: feeLabelFor(values, groupMode),
             age: labelFor(AGE_BANDS, values.ageBand),
             guardianName: under18 ? values.guardianName : "",
             guardianPhone: under18 ? values.guardianPhone : "",
+            booker: groupMode ? labelFor(CORPORATE_MATCH_FEES, values.matchFee) : "",
+            organisation: groupMode ? values.organisation.trim() : "",
+            groupSize: groupMode ? values.groupSize.trim() : "",
+            days: groupMode ? values.days.trim() : "",
             _honey: honey,
           }),
           keepalive: true,
@@ -522,11 +576,12 @@ export default function ContactForm() {
       if (delivered) {
         // Send the student to Stripe Checkout; if that isn't possible, we email a payment link.
         const picked = sports.find((s) => s.id === values.sport);
-        const redirecting = await startPayment(resolvedFeeBand(values, corporate) || values.matchFee, {
+        const redirecting = await startPayment(resolvedFeeBand(values, groupMode) || values.matchFee, {
           name: values.name,
           email: values.email,
           phone: values.phone,
           sport: picked ? (picked.mapLabel ?? picked.name) : "",
+          ...(groupMode ? { days: parseCorporateDays(values.days) } : {}),
         });
         setPayRedirect(redirecting);
       }
@@ -556,17 +611,11 @@ export default function ContactForm() {
             Enquire
           </p>
           <h2 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">
-            {corporate ? "Tell us about your team" : "Ready to train with a pro?"}
+            Ready to train with a pro?
           </h2>
-          {corporate && (
-            <p className="mt-3 inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent">
-              Enquiry type: Team or company
-            </p>
-          )}
           <p className="mt-4 text-base leading-relaxed text-[#1C1917]/75">
-            {corporate
-              ? "Tell us who is booking, the sport or sports, and the dates. We'll show the ESP match fee as you go. Takes about a minute."
-              : "Answer a few quick questions so we can match you with the right coach. Takes about a minute."}
+            Answer a few quick questions so we can match you with the right
+            coach. Takes about a minute.
           </p>
           <p data-qualified className="mt-3 text-sm font-semibold text-[#1C1917]">
             Qualified coaches only. We check every coach&apos;s qualifications, insurance and references before we introduce you.
@@ -598,20 +647,11 @@ export default function ContactForm() {
           <p className="text-base leading-relaxed text-[#1C1917]/75">
             You pay the match fee up front, when you enquire.
           </p>
-          {corporate ? (
-            <p className="text-sm leading-relaxed text-[#1C1917]/70">
-              The ESP match fee is £99 per group of up to 5, per day, for both teams and companies. The form shows the total as you fill it in. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
-              <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
-            </p>
-          ) : (
-            <p className="text-sm leading-relaxed text-[#1C1917]/70">
-              You choose the exact match fee later in this form. Individual and private-group fees are listed in How it works above. Larger groups and company bookings use{" "}
-              <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>{" "}
-              fees. Booking for a team or company?{" "}
-              <Link href="/?type=team#enquire" className="font-semibold text-accent underline-offset-2 hover:underline">Use the team enquiry form</Link>.
-            </p>
-          )}
-          {corporate ? <TeamBookingForm /> : (
+          <p className="text-sm leading-relaxed text-[#1C1917]/70">
+            You choose the exact match fee later in this form. Individual and private-group fees are listed in How it works above. Larger groups and company bookings use{" "}
+            <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>{" "}
+            fees.
+          </p>
           <div className="rounded-2xl border border-[#1C1917]/10 bg-white p-6 shadow-xl shadow-black/30 backdrop-blur sm:p-8">
           {submitted ? (
             <div
@@ -668,6 +708,13 @@ export default function ContactForm() {
                   onChange={(e) => setHoney(e.target.value)}
                 />
               </div>
+              <ChipGroup
+                legend="Solo or group"
+                name="enquiryMode"
+                options={SOLO_GROUP_OPTIONS}
+                value={groupMode ? "group" : "solo"}
+                onChange={(v) => setEnquiryMode(v === "group")}
+              />
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <p
@@ -951,52 +998,90 @@ export default function ContactForm() {
                         up front when you enquire. It isn&apos;t the training fee.
                       </p>
                     </div>
-                    <ChipGroup
-                      legend="What are you looking for?"
-                      name="matchFee"
-                      options={corporate ? CORPORATE_MATCH_FEES : PRIVATE_MATCH_FEES}
-                      value={values.matchFee}
-                      onChange={(v) => setField("matchFee", v)}
-                    />
-                    {!corporate && (
-                    <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                      The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, please use our Corporate and Teams fee instead: £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
-                      <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
-                    </p>
-                    )}
-                    {corporate && (
-                    <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                      This is the Corporate and Teams fee: £99 per group of up to 5, per day, for both teams and companies. The fee is for each group of up to 5. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
-                      <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
-                    </p>
-                    )}
-                    {corporate && (
-                      <div>
-                        <label htmlFor="groupSize" className="mb-1 block text-sm font-semibold text-[#1C1917]">
-                          How many people?
-                        </label>
-                        <input
-                          id="groupSize"
-                          name="groupSize"
-                          type="number"
-                          inputMode="numeric"
-                          min={1}
-                          max={50}
-                          value={values.groupSize}
-                          onChange={(e) => setField("groupSize", e.target.value)}
-                          className={fieldClass}
+                    {!groupMode && (
+                      <>
+                        <ChipGroup
+                          legend="What are you looking for?"
+                          name="matchFee"
+                          options={PRIVATE_MATCH_FEES}
+                          value={values.matchFee}
+                          onChange={(v) => setField("matchFee", v)}
                         />
-                        {parseGroupSize(values.groupSize) > 0 && values.matchFee && resolvedFeeBand(values, true) ? (
-                          <p className="mt-2 text-sm text-[#1C1917]/80">
-                            For {parseGroupSize(values.groupSize)} people that is {groupsForPeople(parseGroupSize(values.groupSize))} group{groupsForPeople(parseGroupSize(values.groupSize)) === 1 ? "" : "s"} of up to 5, so the ESP match fee is £{(MATCH_FEE_PRICES[resolvedFeeBand(values, true)].pence / 100)} per day.
+                        <p className="text-sm leading-relaxed text-[#1C1917]/70">
+                          The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, choose Group above. The fee is £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
+                          <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
+                        </p>
+                      </>
+                    )}
+                    {groupMode && (
+                      <>
+                        <ChipGroup
+                          legend="Team or company"
+                          name="matchFee"
+                          options={CORPORATE_MATCH_FEES}
+                          value={values.matchFee}
+                          onChange={(v) => setField("matchFee", v)}
+                        />
+                        <div>
+                          <label htmlFor="organisation" className="mb-1 block text-sm font-semibold text-[#1C1917]">
+                            Organisation name
+                          </label>
+                          <input
+                            id="organisation"
+                            name="organisation"
+                            type="text"
+                            autoComplete="organization"
+                            value={values.organisation}
+                            onChange={(e) => setField("organisation", e.target.value)}
+                            className={fieldClass}
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="groupSize" className="mb-1 block text-sm font-semibold text-[#1C1917]">
+                            Group size
+                          </label>
+                          <input
+                            id="groupSize"
+                            name="groupSize"
+                            type="number"
+                            inputMode="numeric"
+                            min={1}
+                            max={50}
+                            value={values.groupSize}
+                            onChange={(e) => setField("groupSize", e.target.value)}
+                            className={fieldClass}
+                          />
+                          {parseGroupSize(values.groupSize) > 0 && groupsForPeople(parseGroupSize(values.groupSize)) > MAX_CORPORATE_GROUPS ? (
+                            <p className="mt-2 text-sm text-[#1C1917]/80">
+                              For a group this size, please email us and we will confirm the fee.
+                            </p>
+                          ) : null}
+                        </div>
+                        <ChipGroup
+                          legend="Number of days"
+                          name="days"
+                          options={DAY_OPTIONS}
+                          value={values.days}
+                          onChange={(v) => setField("days", v)}
+                        />
+                        <div>
+                          <p className="text-sm font-semibold text-[#1C1917]">
+                            £99 per group of up to 5, per day
                           </p>
-                        ) : null}
-                        {parseGroupSize(values.groupSize) > 0 && groupsForPeople(parseGroupSize(values.groupSize)) > MAX_CORPORATE_GROUPS ? (
-                          <p className="mt-2 text-sm text-[#1C1917]/80">
-                            For a group this size, please email us and we will confirm the fee.
+                          {corporateFeeSumLine(parseGroupSize(values.groupSize), parseCorporateDays(values.days)) ? (
+                            <p className="mt-1 text-sm text-[#1C1917]/80">
+                              {corporateFeeSumLine(parseGroupSize(values.groupSize), parseCorporateDays(values.days))}
+                            </p>
+                          ) : null}
+                          <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/70">
+                            You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.
                           </p>
-                        ) : null}
-                      </div>
+                        </div>
+                        <p className="text-sm leading-relaxed text-[#1C1917]/70">
+                          Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
+                          <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
+                        </p>
+                      </>
                     )}
                     <p className="text-xs leading-relaxed text-[#1C1917]/55">
                       The coach or club bills you separately for the training.
@@ -1137,7 +1222,7 @@ export default function ContactForm() {
                       </select>
                     </div>
 
-                    <PaymentStep feeLabel={feeLabelFor(values, corporate)} />
+                    <PaymentStep feeLabel={feeLabelFor(values, groupMode)} />
 
                     <div id="fee-note" className="space-y-2 text-sm text-[#1C1917]/55">
                       <p>All our coaches are UK-based.</p>
@@ -1231,7 +1316,6 @@ export default function ContactForm() {
             </form>
           )}
           </div>
-          )}
         </div>
       </div>
     </section>

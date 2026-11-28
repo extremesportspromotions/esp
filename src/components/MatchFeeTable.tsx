@@ -26,7 +26,7 @@ export default function MatchFeeTable() {
       </ul>
       <p className="mt-3 text-sm leading-relaxed text-[#1C1917]/80">
         The group fees above are for private groups of up to 5 people, including a private stag or hen party of that size. Groups of 6 or more, and all company, team-building and corporate bookings, use our{" "}
-        <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>{" "}
+        <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>{" "}
         fee: £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are priced higher and quoted on request.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/80">

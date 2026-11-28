@@ -23,10 +23,10 @@ export default function Footer() {
               Guides
             </Link>
             <Link
-              href="/corporate-teams"
+              href="/group-bookings"
               className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Corporate and Teams
+              Group bookings
             </Link>
             <Link
               href="/#find-a-club"
