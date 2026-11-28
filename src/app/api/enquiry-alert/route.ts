@@ -56,7 +56,11 @@ export async function POST(req: Request): Promise<Response> {
   const name = textOf(body.name, 100);
   const email = textOf(body.email, 200);
   const sport = textOf(body.sport, 60);
-  const knownSport = sports.some((s) => s.name === sport || s.mapLabel === sport);
+  const sportsList = textOf(body.sports, 300);
+  const sportNames = [sport, ...sportsList.split(/,/)].map((s) => s.trim()).filter(Boolean);
+  const knownSport = sportNames.some((s) =>
+    sports.some((sp) => sp.name === s || sp.mapLabel === s || sp.id === s),
+  );
   if (!name || !EMAIL_RE.test(email) || !knownSport) {
     return Response.json({ ok: false }, { status: 400 });
   }
@@ -68,10 +72,17 @@ export async function POST(req: Request): Promise<Response> {
     ["Name", textOf(body.name, 100)],
     ["Phone", textOf(body.phone, 40)],
     ["Email", textOf(body.email, 200)],
-    ["Sport", textOf(body.sport, 60)],
+    ["Sport", sportsList || textOf(body.sport, 60)],
+    ["Who's booking", textOf(body.booker, 40)],
+    ["Organisation", textOf(body.organisation, 120)],
+    ["Group size", textOf(body.groupSize, 20)],
+    ["Days", textOf(body.days, 10)],
+    ["Preferred dates", textOf(body.dates, 200)],
     ["Area", textOf(body.location, 100)],
     ["Travel", textOf(body.travel, 60)],
-    ["Match fee", textOf(body.matchFee, 120)],
+    ["Level", textOf(body.level, 40)],
+    ["Anything else", textOf(body.notes, 400)],
+    ["Match fee", textOf(body.matchFee, 160)],
     ["Age", textOf(body.age, 40)],
     ["Guardian", textOf(body.guardianName, 100)],
     ["Guardian phone", textOf(body.guardianPhone, 40)],

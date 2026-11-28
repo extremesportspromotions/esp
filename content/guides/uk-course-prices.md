@@ -121,7 +121,7 @@ You pay these prices to the club or coach. Our match fee is separate and paid on
 - Group experience day (a private group of up to 5, one taster day): **£49**
 - Group qualification (a private group of up to 5, become qualified): **£99**
 
-The group fees above are for private groups of up to 5 people, including a private stag or hen party of that size. Groups of 6 or more, and all company, team-building and corporate bookings, use our [Corporate and Teams](/corporate-teams) fee: £99 per group of up to 5, for both teams and companies. Weekend bookings and longer package deals are priced higher and quoted on request.
+The group fees above are for private groups of up to 5 people, including a private stag or hen party of that size. Groups of 6 or more, and all company, team-building and corporate bookings, use our [Corporate and Teams](/corporate-teams) fee: £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are priced higher and quoted on request.
 
 You pay the match fee when you enquire. Full refund if we can't find you a coach within 14 days, or if your health stops you training. We check every coach's qualifications, insurance and references.
 

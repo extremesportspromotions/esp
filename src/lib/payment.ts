@@ -36,7 +36,7 @@ export function paymentStatusLabel(): string {
     : "Sent to Stripe Checkout — check Stripe for the payment";
 }
 
-export type PaymentDetails = { name: string; email: string; phone: string; sport: string };
+export type PaymentDetails = { name: string; email: string; phone: string; sport: string; days?: number };
 
 /**
  * Called after the enquiry has been sent. Returns true when the browser is

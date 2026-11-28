@@ -13,6 +13,8 @@ import {
   type CorporateBand,
 } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
+import TeamBookingForm from "@/components/TeamBookingForm";
+import { isTeamEnquiryType } from "@/lib/teamBooking";
 
 const TOTAL_STEPS = 6;
 
@@ -73,8 +75,8 @@ const PRIVATE_MATCH_FEES = [
 ] as const;
 
 const CORPORATE_MATCH_FEES = [
-  { value: "corporate-teams", label: "Teams, clubs and groups - £99 per group of up to 5" },
-  { value: "corporate-company", label: "Companies - £99 per group of up to 5, with one named contact and an invoice for your accounts" },
+  { value: "corporate-teams", label: "Teams, clubs and groups - £99 per group of up to 5, per day" },
+  { value: "corporate-company", label: "Companies - £99 per group of up to 5, per day, with one named contact and an invoice for your accounts" },
 ] as const;
 
 const PRIVATE_FEE_VALUES = new Set<string>(PRIVATE_MATCH_FEES.map((f) => f.value));
@@ -198,10 +200,10 @@ function buildPayload(values: QuizState, honey: string) {
   const sportName = sport ? (sport.mapLabel ?? sport.name) : values.sport;
   const pageUrl = typeof window === "undefined" ? "" : window.location.href;
   const under18 = values.ageBand === UNDER_18;
-  // /?type=corporate#enquire (from the Corporate and Teams page) marks the enquiry.
+  // /?type=corporate#enquire or /?type=team#enquire (Corporate and Teams page) marks the enquiry.
   const corporate =
     typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("type") === "corporate";
+    isTeamEnquiryType(new URLSearchParams(window.location.search).get("type"));
   return {
     _subject: (corporate ? "[Group / corporate] " : "") + enquirySubject(values.sport),
     "Enquiry type": corporate ? "Group / corporate" : "Individual",
@@ -402,10 +404,10 @@ export default function ContactForm() {
       setValues((v) => (v.sport ? v : { ...v, sport: requested }));
     }
   }, []);
-  // /?type=corporate#enquire (Corporate and Teams page) shows a group heading.
+  // /?type=corporate#enquire or /?type=team#enquire (Corporate and Teams page) shows the team form.
   const [corporate, setCorporate] = useState(false);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("type") === "corporate") {
+    if (isTeamEnquiryType(new URLSearchParams(window.location.search).get("type"))) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCorporate(true);
       setValues((v) => (PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "" } : v));
@@ -558,12 +560,13 @@ export default function ContactForm() {
           </h2>
           {corporate && (
             <p className="mt-3 inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent">
-              Enquiry type: Group / corporate
+              Enquiry type: Team or company
             </p>
           )}
           <p className="mt-4 text-base leading-relaxed text-[#1C1917]/75">
-            Answer a few quick questions so we can match you with the right
-            coach. Takes about a minute.
+            {corporate
+              ? "Tell us who is booking, the sport or sports, and the dates. We'll show the ESP match fee as you go. Takes about a minute."
+              : "Answer a few quick questions so we can match you with the right coach. Takes about a minute."}
           </p>
           <p data-qualified className="mt-3 text-sm font-semibold text-[#1C1917]">
             Qualified coaches only. We check every coach&apos;s qualifications, insurance and references before we introduce you.
@@ -595,11 +598,20 @@ export default function ContactForm() {
           <p className="text-base leading-relaxed text-[#1C1917]/75">
             You pay the match fee up front, when you enquire.
           </p>
-          <p className="text-sm leading-relaxed text-[#1C1917]/70">
-            You choose the exact match fee later in this form. Individual and private-group fees are listed in How it works above. Larger groups and company bookings use{" "}
-            <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>{" "}
-            fees.
-          </p>
+          {corporate ? (
+            <p className="text-sm leading-relaxed text-[#1C1917]/70">
+              The ESP match fee is £99 per group of up to 5, per day, for both teams and companies. The form shows the total as you fill it in. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
+              <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
+            </p>
+          ) : (
+            <p className="text-sm leading-relaxed text-[#1C1917]/70">
+              You choose the exact match fee later in this form. Individual and private-group fees are listed in How it works above. Larger groups and company bookings use{" "}
+              <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>{" "}
+              fees. Booking for a team or company?{" "}
+              <Link href="/?type=team#enquire" className="font-semibold text-accent underline-offset-2 hover:underline">Use the team enquiry form</Link>.
+            </p>
+          )}
+          {corporate ? <TeamBookingForm /> : (
           <div className="rounded-2xl border border-[#1C1917]/10 bg-white p-6 shadow-xl shadow-black/30 backdrop-blur sm:p-8">
           {submitted ? (
             <div
@@ -948,13 +960,13 @@ export default function ContactForm() {
                     />
                     {!corporate && (
                     <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                      The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, please use our Corporate and Teams fee instead: £99 per group of up to 5, for both teams and companies. Weekend bookings and longer package deals are priced higher and quoted on request. See{" "}
+                      The group fees are for a private group of up to 5 people, including a private stag or hen party of that size. If your group is larger than 5, or this is a company, team-building or corporate booking, please use our Corporate and Teams fee instead: £99 per group of up to 5, per day, for both teams and companies. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
                       <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
                     </p>
                     )}
                     {corporate && (
                     <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                      This is the Corporate and Teams fee: £99 per group of up to 5, for both teams and companies. The fee is for each group of up to 5. Weekend bookings and longer package deals are priced higher and quoted on request. See{" "}
+                      This is the Corporate and Teams fee: £99 per group of up to 5, per day, for both teams and companies. The fee is for each group of up to 5. Weekend bookings and packages longer than 5 days are priced higher and quoted on request. See{" "}
                       <Link href="/corporate-teams" className="font-semibold text-accent underline-offset-2 hover:underline">Corporate and Teams</Link>.
                     </p>
                     )}
@@ -976,7 +988,7 @@ export default function ContactForm() {
                         />
                         {parseGroupSize(values.groupSize) > 0 && values.matchFee && resolvedFeeBand(values, true) ? (
                           <p className="mt-2 text-sm text-[#1C1917]/80">
-                            For {parseGroupSize(values.groupSize)} people that is {groupsForPeople(parseGroupSize(values.groupSize))} group{groupsForPeople(parseGroupSize(values.groupSize)) === 1 ? "" : "s"} of up to 5, so the ESP match fee is £{(MATCH_FEE_PRICES[resolvedFeeBand(values, true)].pence / 100)}.
+                            For {parseGroupSize(values.groupSize)} people that is {groupsForPeople(parseGroupSize(values.groupSize))} group{groupsForPeople(parseGroupSize(values.groupSize)) === 1 ? "" : "s"} of up to 5, so the ESP match fee is £{(MATCH_FEE_PRICES[resolvedFeeBand(values, true)].pence / 100)} per day.
                           </p>
                         ) : null}
                         {parseGroupSize(values.groupSize) > 0 && groupsForPeople(parseGroupSize(values.groupSize)) > MAX_CORPORATE_GROUPS ? (
@@ -1219,6 +1231,7 @@ export default function ContactForm() {
             </form>
           )}
           </div>
+          )}
         </div>
       </div>
     </section>
