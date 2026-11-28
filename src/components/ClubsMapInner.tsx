@@ -68,7 +68,7 @@ export default function ClubsMapInner({ clubs }: { clubs: Club[] }) {
       style={{ background: "#070b14" }}
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <FitClubs clubs={clubs} />

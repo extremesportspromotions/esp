@@ -120,17 +120,6 @@ export default function ClubsMapSection() {
             website. Filter by sport to focus the
             map, then open a pin for the website, phone, or email.
           </p>
-          <p className="mt-3 rounded-lg border border-[#1C1917]/10 bg-white px-4 py-3 text-sm text-[#1C1917]/65">
-            Browse clubs, centres and schools. Open a pin for the website or
-            phone number. ESP does not book the session. Want a coach instead?{" "}
-            <a
-              href="#enquire"
-              className="font-semibold text-accent underline-offset-2 hover:underline"
-            >
-              Send an enquiry
-            </a>
-            .
-          </p>
           <ClubRequest />
         </div>
 
@@ -333,24 +322,6 @@ export default function ClubsMapSection() {
             </ul>
           </div>
           )}
-        </div>
-
-        <div className="mt-4 space-y-2 text-xs leading-relaxed text-[#1C1917]/40">
-          <p>
-            Club locations are compiled from OpenStreetMap (Overpass), BHPA training-school
-            listings, British Skydiving drop-zone directories, public wake-park
-            guides, and other publicly listed centres. The map only shows venues
-            that offer coaching or lessons and publish contact details. Shops and
-            venues without a working website are left out. Last checked October
-            2026. Coordinates are approximate. Always confirm details with the
-            club before travelling.
-          </p>
-          <p>
-            The map is a directory of publicly listed venues, not a list of checked partners. We have not checked the venues on the map in the same way we check a coach before an introduction. A venue having a website is not the same as the qualification, insurance and reference checks we do for a match. If you want a coach we have checked for you, send an enquiry.
-          </p>
-          <p>
-            There are no BASE jumping venues on the map. There is no official UK BASE qualification, and BASE courses are typically held abroad. See our BASE guides for the skydiving route and for the UK law and safety position.
-          </p>
         </div>
       </div>
     </section>
