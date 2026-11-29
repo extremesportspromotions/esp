@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideCard from "@/components/guides/GuideCard";
+import GuideCardsCarousel from "@/components/guides/GuideCardsCarousel";
 import { getAllGuides } from "@/lib/guides";
 
 /** Small homepage strip showing the three newest guides. Renders nothing if there are none. */
@@ -26,13 +27,13 @@ export default function LatestGuides() {
             All guides →
           </Link>
         </div>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <GuideCardsCarousel>
           {guides.map((g) => (
-            <li key={g.slug}>
+            <li key={g.slug} className="w-[85%] shrink-0 snap-start sm:w-[58%] lg:w-[38%]">
               <GuideCard guide={g} />
             </li>
           ))}
-        </ul>
+        </GuideCardsCarousel>
       </div>
     </section>
   );
