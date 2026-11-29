@@ -1,10 +1,15 @@
 import { sports } from "@/data/sports";
 import { autoreplyEmail } from "@/lib/autoreplyMail";
+import { guideEmail, resolveEnquiryGuideSet } from "@/lib/guideEmail";
 
 /**
  * Sends the student an instant confirmation email via Resend after the
  * enquiry form has been delivered (FormSubmit can't autorespond to AJAX forms).
  * Content is fixed; only a first name and a known sport name are filled in.
+ * After that email is attempted, a second email with the sport's full guide
+ * set (hub plus every published guide, in hub order) is sent when the chosen
+ * sport is one we list in sports.ts and there is a hub or at least one published guide.
+ * A failure of the second email does not change this route's response.
  */
 export const runtime = "nodejs";
 
@@ -30,6 +35,24 @@ function limited(key: string, max: number, windowMs: number): boolean {
   recent.push(now);
   hits.set(key, recent);
   return false;
+}
+
+async function sendResend(
+  key: string,
+  msg: { to: string; subject: string; text: string; html: string },
+): Promise<Response> {
+  return fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: FROM,
+      to: [msg.to],
+      reply_to: REPLY_TO,
+      subject: msg.subject,
+      text: msg.text,
+      html: msg.html,
+    }),
+  });
 }
 
 export async function POST(req: Request): Promise<Response> {
@@ -65,21 +88,25 @@ export async function POST(req: Request): Promise<Response> {
   const sportName = match ? (match.mapLabel ?? match.name) : "";
   const { subject, text, html } = autoreplyEmail(firstName, sportName);
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: FROM,
-      to: [email],
-      reply_to: REPLY_TO,
-      subject,
-      text,
-      html,
-    }),
-  });
+  const res = await sendResend(key, { to: email, subject, text, html });
   if (!res.ok) {
     console.error("Resend error", res.status, await res.text().catch(() => ""));
-    return Response.json({ ok: false }, { status: 502 });
   }
+
+  const guideSet = resolveEnquiryGuideSet(body.sport);
+  if (guideSet) {
+    try {
+      const guide = guideEmail(firstName, guideSet);
+      const res2 = await sendResend(key, { to: email, ...guide });
+      if (!res2.ok) {
+        console.error("Guide email failed", res2.status);
+        await res2.text().catch(() => "");
+      }
+    } catch {
+      console.error("Guide email failed");
+    }
+  }
+
+  if (!res.ok) return Response.json({ ok: false }, { status: 502 });
   return Response.json({ ok: true });
 }

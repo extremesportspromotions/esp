@@ -34,6 +34,13 @@ export function emailPara(html: string, extra = ""): string {
   return `<p style="margin:0 0 14px;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.ink};word-break:break-word;overflow-wrap:anywhere;${extra}">${html}</p>`;
 }
 
+/** Solid navy call-to-action button. `href` and `label` are plain text (escaped here). */
+export function emailButton(href: string, label: string): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 18px"><tr><td align="left" bgcolor="${C.navy}" style="background:${C.navy};border-radius:999px">
+<a href="${emailEsc(href)}" style="display:inline-block;padding:12px 22px;font-family:${SANS};font-size:15px;line-height:1.2;font-weight:bold;color:#ffffff;text-decoration:none">${emailEsc(label)}</a>
+</td></tr></table>`;
+}
+
 /** Section heading in serif navy with a gold rule underneath. `text` is plain text. */
 export function emailHeading(text: string): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 12px"><tr><td style="padding:0 0 6px;border-bottom:1px solid ${C.gold};font-family:${SERIF};font-size:19px;line-height:1.3;font-weight:bold;color:${C.navy}">${emailEsc(text)}</td></tr></table>`;
