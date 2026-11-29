@@ -15,6 +15,10 @@ export const runtime = "nodejs";
 
 const FROM = "Extreme Sports Promotions <enquiries@extremesportspromotions.com>";
 const REPLY_TO = "enquiries@extremesportspromotions.com";
+// Blind copy of both student emails into the ESP Gmail inbox. Students do not see this address.
+// Override with ENQUIRY_EMAIL_BCC if the inbox changes; leave empty to disable.
+const DEFAULT_ENQUIRY_BCC = "extremesportspromotionsuk@gmail.com";
+const ENQUIRY_BCC = (process.env.ENQUIRY_EMAIL_BCC ?? DEFAULT_ENQUIRY_BCC).trim();
 const ALLOWED_HOSTS = new Set([
   "www.extremesportspromotions.com",
   "extremesportspromotions.com",
@@ -47,6 +51,7 @@ async function sendResend(
     body: JSON.stringify({
       from: FROM,
       to: [msg.to],
+      ...(ENQUIRY_BCC ? { bcc: [ENQUIRY_BCC] } : {}),
       reply_to: REPLY_TO,
       subject: msg.subject,
       text: msg.text,
