@@ -9,7 +9,7 @@ export default function LatestGuides() {
   if (guides.length === 0) return null;
   return (
     <section aria-labelledby="latest-guides-heading" className="bg-[#F6EFE3]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 lg:px-8 lg:pt-20 lg:pb-16">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-accent">ESP Guides</p>

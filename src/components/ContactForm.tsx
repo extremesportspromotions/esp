@@ -592,7 +592,7 @@ export default function ContactForm() {
 
   return (
     <section id="enquire" className="bg-gradient-to-b from-[#F6EFE3] to-[#EDE4D3]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">
             Enquire
