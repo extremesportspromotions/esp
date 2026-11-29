@@ -1,11 +1,41 @@
 import Link from "next/link";
 import GuideCard from "@/components/guides/GuideCard";
 import GuideCardsCarousel from "@/components/guides/GuideCardsCarousel";
+import { GENERAL_SPORT, getSport, type GuideSummary } from "@/data/guides-meta";
 import { getAllGuides } from "@/lib/guides";
 
-/** Small homepage strip showing the eight newest guides. Renders nothing if there are none. */
+const HOME_GUIDE_COUNT = 8;
+
+/** Prefer the official beginner guide for a sport, else a Getting started guide, else featured/newest. */
+function pickGuideForSport(sport: string, all: GuideSummary[]): GuideSummary | undefined {
+  const ofSport = all.filter((g) => g.sport === sport);
+  if (ofSport.length === 0) return undefined;
+  const officialSlug = getSport(sport)?.guide.replace(/^\/guides\//, "");
+  const official = officialSlug ? ofSport.find((g) => g.slug === officialSlug) : undefined;
+  if (official) return official;
+  const starter = ofSport.find((g) => g.category === "Getting started");
+  if (starter) return starter;
+  return ofSport.find((g) => g.featured) ?? ofSport[0];
+}
+
+/** One published guide per distinct sport, up to `limit`, in newest-sport order. */
+function getHomepageGuides(limit = HOME_GUIDE_COUNT): GuideSummary[] {
+  const all = getAllGuides();
+  const picked: GuideSummary[] = [];
+  const seen = new Set<string>();
+  for (const g of all) {
+    if (picked.length >= limit) break;
+    if (g.sport === GENERAL_SPORT || seen.has(g.sport)) continue;
+    seen.add(g.sport);
+    const chosen = pickGuideForSport(g.sport, all);
+    if (chosen) picked.push(chosen);
+  }
+  return picked;
+}
+
+/** Small homepage strip showing eight guides, each from a different sport. Renders nothing if there are none. */
 export default function LatestGuides() {
-  const guides = getAllGuides().slice(0, 8);
+  const guides = getHomepageGuides();
   if (guides.length === 0) return null;
   return (
     <section aria-labelledby="latest-guides-heading" className="bg-[#F6EFE3]">
