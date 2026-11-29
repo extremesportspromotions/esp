@@ -39,7 +39,6 @@ const pageLinks = [
   { label: "Group bookings", href: "/group-bookings", key: "group-bookings" },
   { label: "Shop", href: "/shop", key: "shop" },
   { label: "Promotions", href: "/promotions", key: "promotions" },
-  { label: "Find a club", href: "/#find-a-club", key: "find-a-club" },
   { label: "Health", href: "/health", key: "health" },
 ] as const;
 
