@@ -3,9 +3,9 @@ import GuideCard from "@/components/guides/GuideCard";
 import GuideCardsCarousel from "@/components/guides/GuideCardsCarousel";
 import { getAllGuides } from "@/lib/guides";
 
-/** Small homepage strip showing the three newest guides. Renders nothing if there are none. */
+/** Small homepage strip showing the eight newest guides. Renders nothing if there are none. */
 export default function LatestGuides() {
-  const guides = getAllGuides().slice(0, 3);
+  const guides = getAllGuides().slice(0, 8);
   if (guides.length === 0) return null;
   return (
     <section aria-labelledby="latest-guides-heading" className="bg-[#F6EFE3]">
