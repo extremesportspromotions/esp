@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/corporate-teams", destination: "/group-bookings", permanent: true },
       { source: "/corporate-teams/", destination: "/group-bookings", permanent: true },
+      { source: "/shop/smart-casual", destination: "/shop/smartcasual", permanent: true },
+      { source: "/shop/smart-casual/", destination: "/shop/smartcasual", permanent: true },
     ];
   },
   async headers() {
