@@ -6,6 +6,7 @@ sport: paragliding
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/elementary-club-pilot-paragliding-uk-hero.jpg"
 heroAlt: "A smiling student pilot in helmet and harness on a grassy launch hill with an instructor"
@@ -56,7 +57,7 @@ No. The BHPA says hang gliding, paragliding and parascending are distinct, and r
 > [!SAFETY]
 > Emergency on a hill? Dial 999 or 112, ask for the Police, then Mountain Rescue. On the coast, ask for the Coastguard. That's from the [BHPA's emergency sheet](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf).
 
-Source: [Pilot Rating Scheme](https://www.bhpa.co.uk/safety/prs), [Learn to Fly](https://www.bhpa.co.uk/sport/learn_to_fly), [Registered Schools](https://www.bhpa.co.uk/schools), [BHPA Fees](https://www.bhpa.co.uk/fees) and [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), BHPA, checked October 2026.
+Source: [Pilot Rating Scheme](https://www.bhpa.co.uk/safety/prs), [Learn to Fly](https://www.bhpa.co.uk/sport/learn_to_fly), [Registered Schools](https://www.bhpa.co.uk/schools), [BHPA Fees](https://www.bhpa.co.uk/fees) and [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), BHPA, checked December 2026.
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for paragliding, so it's the official place to find out more.
 

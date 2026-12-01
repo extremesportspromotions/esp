@@ -6,6 +6,7 @@ sport: paragliding
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/bhpa-paragliding-instructor-uk-hero.jpg"
 heroAlt: "Pilots laying out a red paraglider wing on a hilltop before launch"
@@ -63,7 +64,7 @@ Licences are renewed every year with your membership. Your CFI checks that you h
 > [!SAFETY]
 > Emergency on a hill? Dial 999 or 112, ask for the Police, then Mountain Rescue. On the coast, ask for the Coastguard. That's from the [BHPA's emergency sheet](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf).
 
-Source: [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), [BHPA Fees](https://www.bhpa.co.uk/fees) and [In an Emergency](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf), BHPA, checked October 2026.
+Source: [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), [BHPA Fees](https://www.bhpa.co.uk/fees) and [In an Emergency](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf), BHPA, checked December 2026.
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for paragliding, so it's the official place to find out more.
 

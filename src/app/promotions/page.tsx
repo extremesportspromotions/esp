@@ -175,12 +175,12 @@ export default function PromotionsPage() {
 
         <section className={section}>
           <div className={wrap}>
-            <h2 className={h2}>The 2028 season plan</h2>
-            <p className={p}>From 2028 we&apos;ll make at least 15 episodes a year across our sports.</p>
+            <h2 className={h2}>The 2027 season plan</h2>
+            <p className={p}>From April 2027 we&apos;ll make at least 15 episodes a year across our sports.</p>
             <div className={grid}>
               <Card
-                heading="2027 is our groundwork year."
-                body="I'll visit and review clubs across the UK, meet coaches and learn how each venue runs. That way the 2028 episodes are properly planned, not rushed. If your club would like to make a short video with us before then, get in touch."
+                heading="Visits, then filming."
+                body="I'll visit and review clubs across the UK, meet coaches and learn how each venue runs, and film the first episodes from April 2027. If your club would like to take part, get in touch."
               />
               <Card
                 heading="One headquarters per sport."

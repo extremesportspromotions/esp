@@ -6,6 +6,7 @@ sport: paragliding
 category: Safety
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/paragliding-costs-safety-uk-hero.jpg"
 heroAlt: "A paraglider under a red and blue wing in a clear blue sky"
@@ -35,7 +36,8 @@ BHPA fees (from 1 April 2026):
 
 ## Who runs what
 
-- **BHPA:** oversees pilot and instructor training standards, supports the UK's clubs and registered schools, and provides airworthiness standards and coaching courses for hang gliding and paragliding.
+- **BHPA:** the governing body for England, Wales and the UK. It oversees pilot and instructor training standards, supports the UK's clubs and registered schools, and provides airworthiness standards and coaching courses for hang gliding and paragliding.
+- **Scotland and Northern Ireland:** the sports councils also recognise the Scottish Hang Gliding and Paragliding Association and the Ulster Hang Gliding and Paragliding Club.
 - **BHPA registered schools:** where all initial training must happen. They're monitored for safety, training quality and equipment, and their instructors are licensed by the BHPA.
 - **Clubs:** look after flying sites, and many offer club coaching.
 - **FAI and CIVL:** the international level. The IPPI card comes from the FAI, and you get it through the BHPA office.
@@ -51,7 +53,7 @@ BHPA fees (from 1 April 2026):
 > [!SAFETY]
 > Emergency on a hill? Dial 999 or 112, ask for the Police, then Mountain Rescue. On the coast, ask for the Coastguard. That's from the [BHPA's emergency sheet](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf).
 
-Source: [BHPA home](https://www.bhpa.co.uk/), [Registered Schools](https://www.bhpa.co.uk/schools), [Learn to Fly](https://www.bhpa.co.uk/sport/learn_to_fly), [BHPA Fees](https://www.bhpa.co.uk/fees), [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), [Who can fly cross-country?](https://www.bhpa.co.uk/documents/index.php?doc=Who_Can_Fly_XC.pdf) and [In an Emergency](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf), BHPA, checked October 2026.
+Source: [BHPA home](https://www.bhpa.co.uk/), [Registered Schools](https://www.bhpa.co.uk/schools), [Learn to Fly](https://www.bhpa.co.uk/sport/learn_to_fly), [BHPA Fees](https://www.bhpa.co.uk/fees), [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), [Who can fly cross-country?](https://www.bhpa.co.uk/documents/index.php?doc=Who_Can_Fly_XC.pdf) and [In an Emergency](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf), BHPA; [Sports Councils' recognition list, October 2026](https://www.sportni.net/site/wp-content/uploads/2026/11/Master-Recognition-List-October-2026.pdf), Sport NI; checked December 2026.
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for paragliding, so it's the official place to find out more.
 

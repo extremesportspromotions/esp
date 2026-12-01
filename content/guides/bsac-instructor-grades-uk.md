@@ -6,20 +6,21 @@ sport: scuba-diving
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/bsac-instructor-grades-uk-hero.jpg"
 heroAlt: "Scuba diver in perfect trim above a coral reef"
 draft: false
 ---
 
-- **What it is:** BSAC's volunteer instructor ladder, from your first one-day course to National Instructor.
+- **What it is:** BSAC's volunteer instructor ladder, from your first short course to National Instructor.
 - **What you need first:** Sports Diver (or equivalent) and age 16 or over.
 - **What you'll learn:** Teaching theory and open-water lessons, then dive management and training other instructors.
 - **What's next:** Your diver grade sets how high you can go, so [Dive Leader](https://www.extremesportspromotions.com/guides/bsac-dive-leader-advanced-diver-uk) and [First Class Diver](https://www.extremesportspromotions.com/guides/bsac-first-class-diver-uk) unlock the top steps.
 
 ## The ladder
 
-1. **Assistant Diving Instructor:** the one-day Instructor Foundation Course (IFC). Sports Diver, 16+.
+1. **Assistant Diving Instructor:** the Instructor Foundation Course (IFC), a short course to get you started. Sports Diver, 16+.
 2. **Theory Instructor:** a ten-minute classroom lesson plus a 60-question paper. IFC, Dive Leader, 18+.
 3. **Assistant Open Water Instructor:** the one-day Open Water Instructor Course. IFC, Dive Leader, 16+.
 4. **Practical Instructor:** a 45-minute open-water lesson plus a rescue drill. Dive Leader, IFC, Open Water Instructor Course, 18+.
@@ -38,7 +39,7 @@ When divers pay for training, the HSE says the Diving at Work Regulations 1997 a
 > [!SAFETY]
 > Suspect decompression illness or a lung injury? At sea, call the Coastguard on VHF DSC or Channel 16, or dial 999. Inland in England, Wales or Northern Ireland, call the BHA/RN Diver helpline on 07831 151523 (24 hours). Inland in Scotland, call Aberdeen Royal Infirmary on 0345 408 6008 (24 hours). That's from [BSAC's incident guidance](https://www.bsac.com/safety/diving-incidents/in-the-event-of-a-diving-incident/).
 
-Source: [All scuba instructor training courses](https://www.bsac.com/training/instructor-courses/scuba-instruction/), [IFC](https://www.bsac.com/training/instructor-courses/scuba-instruction/instructor-foundation-course-ifc/), [Theory Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/theory-instructor/), [Practical Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/practical-instructor/), [OWI](https://www.bsac.com/training/instructor-courses/scuba-instruction/open-water-instructor-owi/), [Advanced Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/advanced-instructor/), [National Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/national-instructor/) and [Instructor Crossover](https://www.bsac.com/training/instructor-courses/scuba-instruction/instructor-crossover-course/), BSAC, checked October 2026; [Recreational divers paying for an instructor](https://www.hse.gov.uk/diving/recreational-divers-infosheet.htm), HSE, checked October 2026.
+Source: [All scuba instructor training courses](https://www.bsac.com/training/instructor-courses/scuba-instruction/), [IFC](https://www.bsac.com/training/instructor-courses/scuba-instruction/instructor-foundation-course-ifc/), [Theory Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/theory-instructor/), [Practical Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/practical-instructor/), [OWI](https://www.bsac.com/training/instructor-courses/scuba-instruction/open-water-instructor-owi/), [Advanced Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/advanced-instructor/), [National Instructor](https://www.bsac.com/training/instructor-courses/scuba-instruction/national-instructor/) and [Instructor Crossover](https://www.bsac.com/training/instructor-courses/scuba-instruction/instructor-crossover-course/) and [Volunteer with BSAC](https://www.bsac.com/learn-to-dive/volunteer/), BSAC, checked December 2026; [Recreational divers paying for an instructor](https://www.hse.gov.uk/diving/recreational-divers-infosheet.htm), HSE, checked December 2026.
 
 Governing body: [British Sub-Aqua Club (BSAC)](https://www.bsac.com). It sets the UK safety standards and training awards for scuba diving, so it's the official place to find out more. [PADI](https://www.padi.com) and SSI run their own courses too.
 

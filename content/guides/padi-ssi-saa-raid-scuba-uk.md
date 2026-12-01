@@ -6,6 +6,7 @@ sport: scuba-diving
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/padi-ssi-saa-raid-scuba-uk-hero.jpg"
 heroAlt: "Scuba diver swimming with a fish in bright blue water"
@@ -19,7 +20,7 @@ draft: false
 
 ## Who the HSE approves
 
-For divers working on recreational diving projects, the HSE's approved list (January 2026) includes BSAC, PADI, the Sub-Aqua Association (SAA), SCUBA Schools International UK (SSI), the Rebreather Association of International Divers (RAID AB) and the Scottish Sub-Aqua Club.
+For divers working on recreational diving projects, the HSE's approved list (January 2026) includes BSAC, PADI, the Sub-Aqua Association (SAA), SCUBA Schools International UK (SSI), SCUBA Diving International (SDI), the Rebreather Association of International Divers (RAID AB) and the Scottish Sub-Aqua Club.
 
 ## PADI
 
@@ -33,6 +34,8 @@ The SAA calls itself the CMAS issuing authority in the UK, run by its members as
 
 ## How grades line up with BSAC
 
+Good news: you don't need a BSAC grade to dive with a BSAC club. Your card already counts.
+
 - **Ocean Diver:** PADI, SSI and RAID Open Water (or Advanced Open Water), and SAA Open Water.
 - **Sports Diver:** PADI and RAID Rescue Diver, SAA Club Diver, and SSI Advanced Open Water with "Stress & Rescue".
 - **Dive Leader:** PADI and RAID Divemaster, SAA Dive Leader and SSI Dive Control Specialist, each with an oxygen administration qualification.
@@ -44,7 +47,7 @@ If you pay an instructor or guide, the Diving at Work Regulations 1997 apply. Th
 > [!SAFETY]
 > Suspect decompression illness or a lung injury? At sea, call the Coastguard on VHF DSC or Channel 16, or dial 999. Inland in England, Wales or Northern Ireland, call the BHA/RN Diver helpline on 07831 151523 (24 hours). Inland in Scotland, call Aberdeen Royal Infirmary on 0345 408 6008 (24 hours). That's from [BSAC's incident guidance](https://www.bsac.com/safety/diving-incidents/in-the-event-of-a-diving-incident/).
 
-Source: [Approved diving qualifications list (January 2026)](https://www.hse.gov.uk/diving/assets/docs/approved-list.pdf), [Recreational divers paying for an instructor](https://www.hse.gov.uk/diving/recreational-divers-infosheet.htm) and [Diving FAQs](https://www.hse.gov.uk/diving/faqs.htm), HSE; [Open Water Diver](https://www.padi.com/courses/open-water-diver), [Divemaster](https://www.padi.com/courses/divemaster) and [Open Water Scuba Instructor](https://www.padi.com/courses/open-water-scuba-instructor), PADI; [SAA home page](https://www.saa.org.uk/); [UKDMC home page](https://www.ukdmc.org/); [BSAC equivalent qualifications](https://www.bsac.com/already-a-diver/equivalent-bsac-qualifications/); all checked October 2026.
+Source: [Approved diving qualifications list (January 2026)](https://www.hse.gov.uk/diving/assets/docs/approved-list.pdf), [Recreational divers paying for an instructor](https://www.hse.gov.uk/diving/recreational-divers-infosheet.htm) and [Diving FAQs](https://www.hse.gov.uk/diving/faqs.htm), HSE; [Open Water Diver](https://www.padi.com/courses/open-water-diver), [Divemaster](https://www.padi.com/courses/divemaster) and [Open Water Scuba Instructor](https://www.padi.com/courses/open-water-scuba-instructor), PADI; [SAA home page](https://www.saa.org.uk/); [UKDMC home page](https://www.ukdmc.org/); [BSAC equivalent qualifications](https://www.bsac.com/already-a-diver/equivalent-bsac-qualifications/); all checked December 2026.
 
 Governing body: [British Sub-Aqua Club (BSAC)](https://www.bsac.com). It sets the UK safety standards and training awards for scuba diving, so it's the official place to find out more. [PADI](https://www.padi.com) and SSI run their own courses too.
 

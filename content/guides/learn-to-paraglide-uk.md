@@ -6,6 +6,7 @@ sport: paragliding
 category: Getting started
 author: ESP Editorial
 date: 2026-09-25
+updated: 2026-12-01
 heroImage: "/guides/learn-to-paraglide-uk-hero.jpg"
 heroAlt: "A paraglider under a red wing flying over a coastal hillside and bay at sunset"
 heroPosition: "29% 0%"
@@ -64,7 +65,7 @@ By law, you must be at least 14 before you can attempt solo flight, and BHPA sch
 
 ## Insurance and membership
 
-The BHPA says students under instruction at a registered school carry £5 million third-party insurance, included in BHPA membership (as of September 2026). If you want personal or travel insurance, get it from an independent insurance broker.
+The BHPA says students under instruction at a registered school carry £5 million third-party insurance, included in BHPA membership (checked December 2026). If you want personal or travel insurance, get it from an independent insurance broker.
 
 ## Kit and clothing
 

@@ -6,6 +6,7 @@ sport: paragliding
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/pilot-rating-paragliding-uk-hero.jpg"
 heroAlt: "A paraglider under a red wing soaring high above rolling green countryside"
@@ -46,6 +47,7 @@ Tow pilots have their own list, starting with at least 75 flights. The BHPA says
 - **Online:** five shorter papers (meteorology, air law, principles of flight, human factors and airmanship, and navigation). You can sit them over several sessions, and you need 75% on each.
 - **On paper:** one sitting of 1 hour 45 minutes, with 70% needed in every section.
 - Paraglider pilots without a motor sit the Generic Pilot paper. The BHPA's no-cost online mock exams show you the level.
+- To revise, the BHPA points you to its Pilot Handbook, the CAA's Skyway Code and NATS air charts, so you know exactly where controlled airspace sits.
 
 ## Start with the Foundation Syllabus
 
@@ -60,7 +62,7 @@ The optional Pilot Foundation Syllabus covers your first ten hours as a CP, whil
 > [!SAFETY]
 > Emergency on a hill? Dial 999 or 112, ask for the Police, then Mountain Rescue. On the coast, ask for the Coastguard. That's from the [BHPA's emergency sheet](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf).
 
-Source: [Pilot Task Book (Pilot Stage)](https://www.bhpa.co.uk/documents/index.php?doc=Pilot_Tasks.pdf), [Pilot Exam Notes](https://www.bhpa.co.uk/documents/index.php?doc=Pilot_Syllabus.pdf), [Mock Pilot Rating Exams](https://www.bhpa.co.uk/safety/mock_exams), [Pilot Development](https://www.bhpa.co.uk/safety/new_pilots), [Who can fly cross-country?](https://www.bhpa.co.uk/documents/index.php?doc=Who_Can_Fly_XC.pdf), [BHPA Fees](https://www.bhpa.co.uk/fees) and [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), BHPA, checked October 2026.
+Source: [Pilot Task Book (Pilot Stage)](https://www.bhpa.co.uk/documents/index.php?doc=Pilot_Tasks.pdf), [Pilot Exam Notes](https://www.bhpa.co.uk/documents/index.php?doc=Pilot_Syllabus.pdf), [Mock Pilot Rating Exams](https://www.bhpa.co.uk/safety/mock_exams), [Pilot Development](https://www.bhpa.co.uk/safety/new_pilots), [Who can fly cross-country?](https://www.bhpa.co.uk/documents/index.php?doc=Who_Can_Fly_XC.pdf), [BHPA Fees](https://www.bhpa.co.uk/fees) and [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), BHPA, checked December 2026.
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for paragliding, so it's the official place to find out more.
 

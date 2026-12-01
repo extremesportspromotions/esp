@@ -6,6 +6,7 @@ sport: scuba-diving
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/bsac-first-class-diver-uk-hero.jpg"
 heroAlt: "Two scuba divers exploring a shipwreck on the seabed"
@@ -51,7 +52,7 @@ A BSAC self-declaration medical form, done when you join and every year after. A
 > [!SAFETY]
 > Suspect decompression illness or a lung injury? At sea, call the Coastguard on VHF DSC or Channel 16, or dial 999. Inland in England, Wales or Northern Ireland, call the BHA/RN Diver helpline on 07831 151523 (24 hours). Inland in Scotland, call Aberdeen Royal Infirmary on 0345 408 6008 (24 hours). That's from [BSAC's incident guidance](https://www.bsac.com/safety/diving-incidents/in-the-event-of-a-diving-incident/).
 
-Source: [First Class Diver](https://www.bsac.com/training/diver-grade-courses/first-class-diver/), [Advanced Diver](https://www.bsac.com/training/diver-grade-courses/advanced-diver/) and [Diving fitness and medical forms](https://www.bsac.com/safety/medical-matters-and-medical-forms/diving-fitness-and-medical-information/), BSAC, checked October 2026.
+Source: [First Class Diver](https://www.bsac.com/training/diver-grade-courses/first-class-diver/), [Advanced Diver](https://www.bsac.com/training/diver-grade-courses/advanced-diver/) and [Diving fitness and medical forms](https://www.bsac.com/safety/medical-matters-and-medical-forms/diving-fitness-and-medical-information/), BSAC, checked December 2026.
 
 Governing body: [British Sub-Aqua Club (BSAC)](https://www.bsac.com). It sets the UK safety standards and training awards for scuba diving, so it's the official place to find out more. [PADI](https://www.padi.com) and SSI run their own courses too.
 

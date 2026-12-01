@@ -6,6 +6,7 @@ sport: scuba-diving
 category: Getting started
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/scuba-medical-costs-safety-uk-hero.jpg"
 heroAlt: "Group of scuba divers descending together beside a shotline"
@@ -39,7 +40,7 @@ draft: false
 > [!SAFETY]
 > Suspect decompression illness or a lung injury? At sea, call the Coastguard on VHF DSC or Channel 16, or dial 999. Inland in England, Wales or Northern Ireland, call the BHA/RN Diver helpline on 07831 151523 (24 hours). Inland in Scotland, call Aberdeen Royal Infirmary on 0345 408 6008 (24 hours). That's from [BSAC's incident guidance](https://www.bsac.com/safety/diving-incidents/in-the-event-of-a-diving-incident/).
 
-Source: [This is BSAC](https://www.bsac.com/this-is-bsac/), [Medical matters and medical forms](https://www.bsac.com/safety/medical-matters-and-medical-forms/), [Diving fitness and medical forms](https://www.bsac.com/safety/medical-matters-and-medical-forms/diving-fitness-and-medical-information/), [DCI helpline](https://www.bsac.com/safety/dci-helpline-national-decompression-illness-helpline/), BSAC; [National governing bodies](https://www.sportengland.org/guidance-and-support/national-governing-bodies), Sport England; [Recognised sports](https://sport.wales/partners/recognised-sports), Sport Wales; [Recognition master list, September 2025](https://www.sportni.net/wp-content/uploads/2025/09/Recognition-Master-List-September-2025.pdf), Sport NI; [Diving FAQs](https://www.hse.gov.uk/diving/faqs.htm), HSE; all checked October 2026.
+Source: [This is BSAC](https://www.bsac.com/this-is-bsac/), [Medical matters and medical forms](https://www.bsac.com/safety/medical-matters-and-medical-forms/), [Diving fitness and medical forms](https://www.bsac.com/safety/medical-matters-and-medical-forms/diving-fitness-and-medical-information/), [DCI helpline](https://www.bsac.com/safety/dci-helpline-national-decompression-illness-helpline/), BSAC; [National governing bodies](https://www.sportengland.org/guidance-and-support/national-governing-bodies), Sport England; [Recognised sports](https://sport.wales/partners/recognised-sports), Sport Wales; [Sports Councils' recognition list, October 2026](https://www.sportni.net/site/wp-content/uploads/2026/11/Master-Recognition-List-October-2026.pdf), Sport NI; [Diving FAQs](https://www.hse.gov.uk/diving/faqs.htm), HSE; all checked December 2026.
 
 Governing body: [British Sub-Aqua Club (BSAC)](https://www.bsac.com). It sets the UK safety standards and training awards for scuba diving, so it's the official place to find out more. [PADI](https://www.padi.com) and SSI run their own courses too.
 

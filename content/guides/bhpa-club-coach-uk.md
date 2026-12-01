@@ -6,6 +6,7 @@ sport: paragliding
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/bhpa-club-coach-uk-hero.jpg"
 heroAlt: "A paraglider launching above pine trees with snowy peaks behind"
@@ -34,7 +35,7 @@ Love your club and want to give back? Club coaches help newly qualified pilots b
 - Successfully attend a Club Coach course.
 - Be recommended by your club (Chief Coach and Chair sign).
 
-Club Coach courses are hosted by clubs around the country. For current dates and contact details, see the [BHPA Courses](https://www.bhpa.co.uk/safety/courses) page. Further ahead, its list includes:
+Club Coach courses are hosted by clubs around the country. For current dates and contact details, see the [BHPA Courses](https://www.bhpa.co.uk/safety/courses) page. Coming up, its list includes:
 
 - 16–17 January 2027: Devon & Somerset.
 - 27–28 February 2027: Dales HG & PG.
@@ -56,9 +57,12 @@ A Senior Coach also helps the Chief Coach organise club coaching, build the coac
 
 - Coach licences are renewed every year when you renew your membership.
 - For Club and Senior Coaches, your Chief Coach signs a declaration of support.
-- The BHPA recommends re-attending a coach course at least every five years.
+- The BHPA's Flying Safety Committee recommends re-attending a coach course at least every five years.
 
-Source: [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), [BHPA Courses](https://www.bhpa.co.uk/safety/courses), [BHPA Fees](https://www.bhpa.co.uk/fees), [Coach Revalidation](https://www.bhpa.co.uk/news/notices/coach_revalidation.php) and [Pilot Development](https://www.bhpa.co.uk/safety/new_pilots), BHPA, checked October 2026.
+> [!SAFETY]
+> Emergency on a hill? Dial 999 or 112, ask for the Police, then Mountain Rescue. On the coast, ask for the Coastguard. That's from the [BHPA's emergency sheet](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf).
+
+Source: [Technical Manual (Amendment 24)](https://www.bhpa.co.uk/documents/index.php?doc=BHPA_Tech_Manual_24.pdf), [BHPA Courses](https://www.bhpa.co.uk/safety/courses), [BHPA Fees](https://www.bhpa.co.uk/fees), [Pilot Development](https://www.bhpa.co.uk/safety/new_pilots) and [In an Emergency](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf), BHPA, checked December 2026.
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for paragliding, so it's the official place to find out more.
 

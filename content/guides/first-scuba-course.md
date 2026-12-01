@@ -6,6 +6,7 @@ sport: scuba-diving
 category: Getting started
 author: ESP Editorial
 date: 2026-09-25
+updated: 2026-12-01
 heroImage: /guides/first-scuba-course-hero.jpg
 heroAlt: "Two sea lions swimming above a sandy seabed alongside a group of four scuba divers"
 featured: false
@@ -24,8 +25,8 @@ It's a low-commitment way to find out whether you enjoy it before paying for a f
 
 There are several training organisations, known as agencies. The ones you're most likely to meet in the UK are:
 
-- **PADI Open Water Diver.** The minimum age is 10, and divers certified at 10–14 earn a Junior Open Water Diver certification. You'll study the theory (often as eLearning), then complete five confined-water dives and four open water training dives with your instructor. Once qualified, you can dive to 18 metres.
-- **BSAC Ocean Diver.** The British Sub-Aqua Club's entry-level course is open to anyone from 12. It includes six theory modules, at least five pool or sheltered-water sessions and at least four open water dives, and qualifies you to dive to a maximum of 20 metres. It also introduces rescue skills and Nitrox (enriched air) from the start. From age 10, BSAC also offers a Discovery Diver course, with a 12-metre limit.
+- **PADI Open Water Diver.** The minimum age is 10, and divers certified at 10–14 earn a Junior Open Water Diver certification. You'll study the theory (often as eLearning), then learn the basics in confined water and make four open water training dives with your instructor, usually over two days. Once qualified, you can dive to 18 metres.
+- **BSAC Ocean Diver.** The British Sub-Aqua Club's entry-level course is open to anyone from 12. It includes six theory modules, at least five pool or sheltered-water sessions and at least four open water dives, and qualifies you to dive to a maximum of 20 metres. It also introduces rescue skills and Nitrox (enriched air) from the start. From age 10, BSAC also offers a Discovery Diver course, with a 12-metre limit, always under the direct supervision of a Dive Leader or above.
 - **SSI Open Water Diver.** Scuba Schools International's course has a minimum age of 10, with six academic sessions, six pool or confined-water sessions, four open water sessions and a maximum training depth of 18 metres.
 
 All three are recognised internationally. BSAC says its course teaches you to use basic dive gear, control your buoyancy, understand basic safety skills and plan your diving.
@@ -53,13 +54,13 @@ In the UK, you'll usually choose between a dive centre and a club.
 
 **Dive centres** are businesses that run courses to a schedule. BSAC says you can learn at one of its training centres in around five days.
 
-**Clubs**, such as BSAC clubs, usually spread training over weeks or months. BSAC's instructors are volunteers. Once you qualify, you can join in regular club dives.
+**Clubs**, such as BSAC clubs, usually spread training over weeks or months, taught by volunteer instructors. You learn with the people you'll then go diving with.
 
 Neither is better. It depends on your schedule, your budget and whether you want a community to dive with afterwards.
 
 ## Learning in the UK or abroad?
 
-BSAC's Ocean Diver qualification is designed for diving both in the UK and abroad. Plenty of people learn in the UK; others start at home and finish somewhere warmer. With a PADI Open Water Diver referral, you complete the theory and pool training locally, then take your referral form to any PADI dive centre in the world within 12 months to do your open water dives. Ask your instructor what exposure suit (wetsuit or drysuit) you'll need for where you plan to dive.
+BSAC's Ocean Diver qualification is designed for diving both in the UK and abroad. Plenty of people learn in the UK; others start at home and finish somewhere warmer. With a PADI open water referral, you do the eLearning and part of the course close to home, then finish the rest while you travel: ask your local PADI dive shop. And ask your instructor what exposure suit (wetsuit or drysuit) you'll need for where you plan to dive.
 
 ## How to choose a course
 

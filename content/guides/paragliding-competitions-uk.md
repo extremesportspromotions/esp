@@ -6,6 +6,7 @@ sport: paragliding
 category: How-to
 author: ESP Editorial
 date: 2026-10-18
+updated: 2026-12-01
 featured: false
 heroImage: "/guides/paragliding-competitions-uk-hero.jpg"
 heroAlt: "A formation of colourful paragliders trailing smoke across a blue sky"
@@ -29,8 +30,9 @@ The BHPA Competitions Committee supports free flight competitions. Its paraglidi
 
 ## 2027 dates
 
-- **22 February to 2 March 2027:** 8th British Winter Open, Panchgani, India. It's open to all classes of wing.
+- **22 February to 2 March 2027:** 8th British Winter Open, Panchgani, India. It's open to all classes of wing, and it follows the Paragliding World Cup there (14 to 21 February).
 - **6 to 9 May 2027:** BP Cup Dales round, Yorkshire Dales, with registration on the evening of Wednesday 5 May.
+- **2027, date to be announced:** 7th British & Irish Sports Trophy.
 
 See the [2027 British competitions guide](https://www.extremesportspromotions.com/guides/british-competitions-2027) for every sport's events in one place.
 
@@ -45,7 +47,7 @@ You need the Pilot rating to fly cross-country. The one competition exception is
 > [!SAFETY]
 > Emergency on a hill? Dial 999 or 112, ask for the Police, then Mountain Rescue. On the coast, ask for the Coastguard. That's from the [BHPA's emergency sheet](https://www.bhpa.co.uk/documents/index.php?doc=In_an_Emergency.pdf).
 
-Source: [BHPA Competitions Committee](https://www.bhpa.co.uk/sport/competitions) and [Who can fly cross-country?](https://www.bhpa.co.uk/documents/index.php?doc=Who_Can_Fly_XC.pdf), BHPA; [British Paragliding Cup](https://www.bpcup.co.uk/); [British Paragliding Competitions](https://pgcomps.org.uk) and its [British Winter Open 2027 notice](https://pgcomps.org.uk/news/british-winter-open-2027/), checked October 2026.
+Source: [BHPA Competitions Committee](https://www.bhpa.co.uk/sport/competitions) and [Who can fly cross-country?](https://www.bhpa.co.uk/documents/index.php?doc=Who_Can_Fly_XC.pdf), BHPA; [British Paragliding Cup](https://www.bpcup.co.uk/); [British Paragliding Competitions](https://pgcomps.org.uk) and its [British Winter Open 2027 notice](https://pgcomps.org.uk/news/british-winter-open-2027/) and [2027 dates](https://pgcomps.org.uk/timeline/), checked December 2026.
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for paragliding, so it's the official place to find out more.
 
