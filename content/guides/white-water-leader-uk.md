@@ -15,7 +15,7 @@ draft: false
 
 - **What it is:** The award for leading groups of white water boats on grade 2(3) rivers.
 - **What you need first:** Membership, a 2-day first aid award, safeguarding training, and a white water safety award. Minimum age 16.
-- **How long it takes:** Optional training (normally 2 to 5 days), then a 1 to 2 day assessment.
+- **How long it takes:** Optional training (normally 2 to 5 days), then a 1 to 2-day assessment.
 - **Cost:** Training plus assessment can reach about £500.
 - **What's next:** Leading track: Advanced White Water Leader (18 or over, with Advanced White Water Safety). Coaching track: [Coach Award](https://www.extremesportspromotions.com/guides/coach-award-paddlesport-uk).
 

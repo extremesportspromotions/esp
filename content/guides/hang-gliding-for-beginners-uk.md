@@ -26,7 +26,7 @@ The first flights are in a straight line, only a few feet above the ground. If y
 
 Before that short flight, the instructor shows you how to rig the glider, which means setting it up, and how to inspect it. The flight is down a gentle slope. For the first day or two the ropes stay on, while you learn to steer and to control your speed through the air by moving your weight.
 
-If you are not sure about a full course, most schools offer a one day taster.
+If you are not sure about a full course, most schools offer a one-day taster.
 
 Sport England names the British Hang Gliding and Paragliding Association for hang gliding and paragliding.
 

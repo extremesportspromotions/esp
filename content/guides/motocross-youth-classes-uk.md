@@ -32,7 +32,7 @@ There are other forms too. Mini bike racing starts at 6, QuadCross youth events 
 
 ## The AMCA
 
-The Amateur Motor Cycle Association accepts motocross riders from 7. Its Inter Junior classes start with 65cc two-strokes for 7 to 9 year olds, then small-wheel and big-wheel 85s. Riders 13 and over can race MX2, and 15 and over MX1. You must join an AMCA motocross club, and your licence isn't activated until the club confirms you.
+The Amateur Motor Cycle Association accepts motocross riders from 7. Its Inter Junior classes start with 65cc two-strokes for 7 to 9-year-olds, then small-wheel and big-wheel 85s. Riders 13 and over can race MX2, and 15 and over MX1. You must join an AMCA motocross club, and your licence isn't activated until the club confirms you.
 
 ## Scotland, the YMSA and other associations
 

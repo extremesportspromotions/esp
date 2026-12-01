@@ -79,7 +79,7 @@ Governing body: BHPA (British Hang Gliding and Paragliding Association).
 - **Pilot (P).** Fully qualified. The BHPA says to hold it before flying cross-country.
 - **Advanced Pilot (AP).** For highly experienced pilots.
 
-**Typical student route:** EP course → Club Pilot course → join a BHPA club and work with club coaches toward Pilot.
+**Typical student route:** EP course → Club Pilot course → join a BHPA club and work with club coaches towards Pilot.
 
 ## [4. Mountain biking](https://www.extremesportspromotions.com/guides/learn-to-mountain-bike-uk)
 
@@ -131,7 +131,7 @@ Governing body: British Skydiving. Indoor wind tunnel time can help your trainin
 - **Discipline stickers.** For example FS1 (formation), FF1 (freefly), TR1 (tracking) and WS1 (wingsuit). Most come after the A Licence. WS1 needs a C Licence.
 - **Instructor ratings** (much more experience). Tandem Instructor, AFF Instructor and others.
 
-**Typical student route:** AFF course → A Licence → build jumps and add stickers (CT, FS and so on) toward B and C Licences.
+**Typical student route:** AFF course → A Licence → build jumps and add stickers (CT, FS and so on) towards B and C Licences.
 
 ## [7. Motocross](https://www.extremesportspromotions.com/guides/motocross-for-beginners-uk)
 
@@ -181,7 +181,7 @@ Governing body: British Skydiving. Wingsuit flying is a skydiving discipline.
 - **WS1 (Wingsuit Grade 1).** First Flight Course. At least three supervised jumps covering stable flight, deployment and landing.
 - **WS2 (Wingsuit Grade 2).** More control: fall rate, speed, direction, recovery and flying with others.
 
-**Typical student route:** Build lots of skydiving experience first → First Flight Course (WS1) → keep training with coaches toward WS2.
+**Typical student route:** Build lots of skydiving experience first → First Flight Course (WS1) → keep training with coaches towards WS2.
 
 ## [10. Skateboarding and BMX](https://www.extremesportspromotions.com/guides/skateboarding-for-beginners-uk)
 
@@ -249,7 +249,7 @@ Governing body: Paddle UK. Awards come from the British Canoeing Awarding Body.
 ### Personal awards
 
 - **Paddle Start.** Your first time on the water.
-- **Paddle Discover.** Next steps toward paddling on your own.
+- **Paddle Discover.** Next steps towards paddling on your own.
 - **Paddle Explore.** Choose where you go next.
 - **Discipline awards.** Personal performance awards for your craft and water, such as sea kayak or white water.
 

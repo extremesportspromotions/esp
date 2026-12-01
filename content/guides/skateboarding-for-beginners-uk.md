@@ -17,7 +17,7 @@ Skateboarding is standing on a short wooden board with small wheels and moving i
 
 ## A first session
 
-Skateboard GB’s learn-to-skate guide sets out those first steps. Skateboard GB describes itself as the national governing body for skateboarding, and Sport England does not list a recognised body for skateboarding in England.
+Skateboard GB's learn-to-skate guide sets out those first steps. Skateboard GB describes itself as the national governing body for skateboarding, and Sport England does not list a recognised body for skateboarding in England.
 
 Press your toes down to turn one way and your heels to turn the other, and stop by pressing your pushing foot on the ground. Left foot forward is called regular, and right foot forward is called goofy, and you use whichever foot feels comfortable at the front.
 

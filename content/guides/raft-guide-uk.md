@@ -16,7 +16,7 @@ draft: false
 - **What it is:** The award for guiding rafts on grade 2, 3 or 4 natural white water rivers. Paddle UK also runs rafting as a race sport.
 - **What you need first:** Membership, a 2-day first aid award, safeguarding training and a [white water safety award](https://www.extremesportspromotions.com/guides/paddlesport-safety-rescue-uk). Minimum age 16.
 - **What you'll learn:** Leadership, personal paddling and rescue skills.
-- **How long it takes:** Optional training (normally 2 to 5 days), then a 1 to 2 day assessment.
+- **How long it takes:** Optional training (normally 2 to 5 days), then a 1 to 2-day assessment.
 - **Cost:** Your Delivery Centre lists course fees. A half-day white-water rafting trip sits in the same price band as a kayak taster, usually £35 to £90.
 - **What's next:** Guiding track: Raft Trip Leader. Racing track: domestic races and GB team selection.
 
