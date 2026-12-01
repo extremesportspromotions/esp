@@ -7,6 +7,4 @@ export const hiddenColours: { key: string; name: string; colour: string }[] = [
   { key: "9100008:Charcoal", name: "Long Sleeve Polo", colour: "Charcoal" },
   { key: "9100009:Black", name: "Zip-Through Cardigan", colour: "Black" },
   { key: "9100009:Navy", name: "Zip-Through Cardigan", colour: "Navy" },
-  { key: "9100010:Grey Marl", name: "Crew Neck Jumper", colour: "Grey Marl" },
-  { key: "9100011:Black", name: "Softshell Jacket", colour: "Black" },
 ];

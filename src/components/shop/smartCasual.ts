@@ -101,26 +101,6 @@ const CHEST = "Embroidered Devonshire stag logo on the left chest";
  */
 const defs: Def[] = [
   {
-    pid: 9100001, key: "oxford", name: "Long Sleeve Oxford Shirt", code: "HB512",
-    sizes: TOPS_XS_4XL.slice(1), // S to 4XL
-    details: ["Long-sleeve Oxford shirt, 70% cotton and 30% polyester", "Button-down collar, regular fit", CHEST],
-    designs: [
-      d("Black", "#1C1C1E", SG, "oxford-ls-black"),
-      d("White", "#F2F2F0", DG, "oxford-ls-white", { light: true, model: true }),
-      d("Blue", "#AAB9DA", DG, "oxford-ls-blue", { light: true }),
-    ],
-  },
-  {
-    pid: 9100002, key: "quarterZip", name: "Quarter-Zip Knit", code: "PR695",
-    sizes: TOPS_XS_4XL,
-    details: ["Knitted quarter-zip jumper, 55% cotton and 45% acrylic", "Fine knit with ribbed collar, cuffs and hem", "Embroidered silver Devonshire stag logo on the left chest"],
-    designs: [
-      d("Black", "#161616", SG, "quarterzip-black"),
-      d("Charcoal", "#38383D", SG, "quarterzip-charcoal", { model: true }),
-      d("Navy", "#1C2338", SG, "quarterzip-navy", { model: true }),
-    ],
-  },
-  {
     pid: 9100003, key: "cardigan", name: "V-Neck Cardigan", code: "H722",
     sizes: TOPS_XS_4XL,
     details: ["V-neck button cardigan, 50% cotton and 50% acrylic", "Fine knit with ribbed cuffs and hem", CHEST],
@@ -128,18 +108,6 @@ const defs: Def[] = [
       d("Black", "#161616", SG, "vcardigan-black"),
       d("Navy", "#1C2338", SG, "vcardigan-navy", { model: true }),
       d("Grey Marl", "#3D3C39", SG, "vcardigan-grey-marl", { model: true }),
-    ],
-  },
-  {
-    pid: 9100004, key: "gilet", name: "Softshell Gilet", code: "J141M",
-    sizes: TOPS_XS_4XL.slice(0, 6), // XS to 2XL
-    details: ["Softshell gilet, 92% polyester and 8% elastane, with a soft fleece back", "Full zip, two zip side pockets and a chest pocket", CHEST],
-    designs: [
-      d("Black", "#18191B", SG, "gilet-black"),
-      d("Titanium", "#3B4245", SG, "gilet-titanium"),
-      d("French Navy", "#16223C", SG, "gilet-french-navy", { model: true }),
-      d("Azure", "#0A62A8", SG, "gilet-azure"),
-      d("Classic Red", "#B81E36", SG, "gilet-classic-red"),
     ],
   },
   {
@@ -195,26 +163,6 @@ const defs: Def[] = [
       d("Black", "#161616", SG, "zipcardigan-black"),
       d("Navy", "#1C2338", SG, "zipcardigan-navy", { model: true }),
       d("Grey Marl", "#3D3C39", SG, "zipcardigan-grey-marl", { model: true }),
-    ],
-  },
-  {
-    pid: 9100010, key: "crewJumper", name: "Crew Neck Jumper", code: "HB725",
-    sizes: TOPS_XS_4XL.slice(1), // S to 4XL
-    details: ["Crew neck jumper", CHEST],
-    designs: [
-      d("Black", "#161616", SG, "crewknit-black", { model: true }),
-      d("Navy", "#1C2338", SG, "crewknit-navy", { model: true }),
-      d("Grey Marl", "#3D3C39", SG, "crewknit-grey-marl"),
-    ],
-  },
-  {
-    pid: 9100011, key: "softshellJacket", name: "Softshell Jacket", code: "140M",
-    sizes: TOPS_XS_4XL,
-    details: ["Men's softshell jacket", CHEST],
-    designs: [
-      d("Black", "#1B1B1B", SG, "softshell-black", { model: true }),
-      d("French Navy", "#16223C", SG, "softshell-french-navy", { model: true }),
-      d("Azure", "#0A62A8", SG, "softshell-azure"),
     ],
   },
   {
