@@ -46,7 +46,7 @@ const defs: Def[] = [
     tab: "mens",
     colour: "Navy",
     hex: "#1C2338",
-    pence: 5900,
+    pence: 5500,
     sizes: fromTo("S", "5XL"),
     details: [
       "A quietly smart polo in a close piqué knit of 200gsm combed cotton, finished with a two-button placket, knitted collar and cuffs, and side vents for ease. A small tonal stag is embroidered on the left chest. Classic, regular fit.",
@@ -81,7 +81,7 @@ const defs: Def[] = [
     tab: "mens",
     colour: "Navy",
     hex: "#1C2338",
-    pence: 8500,
+    pence: 7900,
     sizes: fromTo("S", "4XL"),
     details: [
       "A fine 12-gauge crew-neck jumper in a cotton and acrylic blend, with set-in sleeves and ribbed cuffs and hem. Slim fit and light enough to layer over a shirt, with a small tonal stag on the left chest.",
@@ -115,7 +115,7 @@ const defs: Def[] = [
     tab: "mens",
     colour: "Olive",
     hex: "#5A5C3A",
-    pence: 9900,
+    pence: 8900,
     sizes: fromTo("XS", "4XL"),
     details: [
       "A relaxed chore jacket in a 240gsm cotton-rich twill, with a point collar, button front, one chest patch pocket and two deep lower patch pockets. A small tonal stag is embroidered on the left chest.",
@@ -133,7 +133,7 @@ const defs: Def[] = [
     colour: "Natural",
     hex: "#CDBBA0",
     light: true,
-    pence: 7900,
+    pence: 7500,
     sizes: chinoWaist,
     details: [
       "Classic regular-fit chinos in 275gsm cotton twill, with a zip fly, button waist and two buttoned back pockets. Available in regular (32in) and long (34in) leg.",
@@ -150,7 +150,7 @@ const defs: Def[] = [
     tab: "mens",
     colour: "Black",
     hex: "#161616",
-    pence: 24500,
+    pence: 22500,
     sizes: fromTo("S", "4XL"),
     details: [
       "A clean zip-through town jacket with a smooth polyester outer and a quilted lining. Inside pocket and phone pocket; a small charcoal stag is embroidered on the left chest. Regular fit.",
@@ -167,7 +167,7 @@ const defs: Def[] = [
     tab: "womens",
     colour: "Navy",
     hex: "#1C2338",
-    pence: 5900,
+    pence: 5500,
     sizes: fromTo("XS", "2XL"),
     details: [
       "A tailored women's polo in 200gsm combed cotton piqué, with a slightly longer back hem and side splits. A small tonal stag is embroidered on the left chest.",
@@ -203,7 +203,7 @@ const defs: Def[] = [
     colour: "Grey Marl",
     hex: "#8A8A88",
     light: true,
-    pence: 8900,
+    pence: 8500,
     sizes: fromTo("XXS", "4XL", ["XXS"]),
     details: [
       "A fine 12-gauge V-neck in a cotton and acrylic blend, shaped at the waist and finished with a tubular cuff and hem. A small charcoal stag is embroidered on the left chest.",
@@ -255,7 +255,7 @@ const defs: Def[] = [
     colour: "Natural",
     hex: "#CDBBA0",
     light: true,
-    pence: 7900,
+    pence: 7500,
     sizes: fromTo("XS", "2XL"),
     details: [
       "Women's chinos in a 275gsm cotton twill with a touch of stretch, cut slim and slightly tailored to lengthen the leg. Zip fly with button waist, belt loops and two swing pockets.",
@@ -272,7 +272,7 @@ const defs: Def[] = [
     tab: "womens",
     colour: "Black",
     hex: "#161616",
-    pence: 24500,
+    pence: 22500,
     sizes: fromTo("XS", "2XL"),
     details: [
       "A neat women's town jacket with a placket-covered zip, smooth polyester outer and quilted lining. Inside pocket and phone pocket; a small charcoal stag is embroidered on the left chest.",
@@ -307,7 +307,7 @@ const defs: Def[] = [
     colour: "Stone",
     hex: "#C4B8A5",
     light: true,
-    pence: 3400,
+    pence: 3200,
     sizes: ["One size"],
     details: [
       "An unstructured six-panel cap in cotton chino twill with a low profile, curved peak and an adjustable strap with buckle. A tonal stag is embroidered on the front. One size.",
