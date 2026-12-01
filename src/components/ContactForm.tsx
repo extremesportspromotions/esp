@@ -30,6 +30,11 @@ const UNDER_18 = "under-18";
 const UNDER_18_NOTE =
   "Under 18? You'll need a parent or guardian's consent, and they must travel with you to the club.";
 
+const UNDER_18_MUST_ENQUIRE =
+  "If the student is under 18, a parent or guardian must make this enquiry";
+
+const isEmail = (raw: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
+
 const TRAVEL_OPTIONS = [
   { value: "50-miles", label: "Up to 50 miles" },
   { value: "100-miles", label: "Up to 100 miles" },
@@ -123,6 +128,7 @@ type QuizState = {
   guardianConsent: boolean;
   guardianName: string;
   guardianPhone: string;
+  guardianEmail: string;
   name: string;
   email: string;
   phone: string;
@@ -145,6 +151,7 @@ const initial: QuizState = {
   guardianConsent: false,
   guardianName: "",
   guardianPhone: "",
+  guardianEmail: "",
   name: "",
   email: "",
   phone: "",
@@ -219,6 +226,7 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     "Age group": labelFor(AGE_BANDS, values.ageBand),
     "Parent/guardian name": under18 ? values.guardianName.trim() : NOT_APPLICABLE,
     "Parent/guardian phone": under18 ? values.guardianPhone.trim() : NOT_APPLICABLE,
+    "Parent/guardian email": under18 ? values.guardianEmail.trim() : NOT_APPLICABLE,
     "Parent/guardian consent": under18
       ? values.guardianConsent
         ? "Yes — confirmed a parent or guardian consents and will travel with them"
@@ -270,7 +278,8 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
         (values.ageBand !== UNDER_18 ||
           (values.guardianConsent &&
             Boolean(values.guardianName.trim()) &&
-            isUkPhone(values.guardianPhone)))
+            isUkPhone(values.guardianPhone) &&
+            isEmail(values.guardianEmail)))
       );
     case 4:
       return Boolean(values.location.trim() && values.travel);
@@ -474,6 +483,8 @@ export default function ContactForm() {
     Boolean(touched.guardianName) && !values.guardianName.trim();
   const guardianPhoneInvalid =
     Boolean(touched.guardianPhone) && !isUkPhone(values.guardianPhone);
+  const guardianEmailInvalid =
+    Boolean(touched.guardianEmail) && !isEmail(values.guardianEmail);
 
   const setField = <K extends keyof QuizState>(key: K, value: QuizState[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -548,6 +559,7 @@ export default function ContactForm() {
             age: labelFor(AGE_BANDS, values.ageBand),
             guardianName: under18 ? values.guardianName : "",
             guardianPhone: under18 ? values.guardianPhone : "",
+            guardianEmail: under18 ? values.guardianEmail : "",
             booker: groupMode ? labelFor(CORPORATE_MATCH_FEES, values.matchFee) : "",
             organisation: groupMode ? values.organisation.trim() : "",
             groupSize: groupMode ? values.groupSize.trim() : "",
@@ -835,6 +847,9 @@ export default function ContactForm() {
                       value={values.ageBand}
                       onChange={(v) => setField("ageBand", v)}
                     />
+                    <p className="text-sm font-medium leading-relaxed text-[#1C1917]">
+                      {UNDER_18_MUST_ENQUIRE}
+                    </p>
                     {values.ageBand === UNDER_18 && (
                       <div className="space-y-3 rounded-xl border border-accent/40 bg-accent/10 p-4">
                         <p
@@ -883,6 +898,36 @@ export default function ContactForm() {
                           autoComplete="off"
                           hint="We'll call them to confirm their consent."
                         />
+                        <div>
+                          <label
+                            htmlFor="guardianEmail"
+                            className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                          >
+                            Parent/guardian email
+                          </label>
+                          <input
+                            id="guardianEmail"
+                            name="guardianEmail"
+                            type="email"
+                            autoComplete="off"
+                            required
+                            aria-required="true"
+                            value={values.guardianEmail}
+                            onChange={(e) => setField("guardianEmail", e.target.value)}
+                            onBlur={() => touch("guardianEmail")}
+                            aria-invalid={guardianEmailInvalid}
+                            aria-describedby={
+                              guardianEmailInvalid ? "guardianEmail-error" : undefined
+                            }
+                            className={fieldClass}
+                            placeholder="their@example.com"
+                          />
+                          {guardianEmailInvalid && (
+                            <FieldError id="guardianEmail-error">
+                              Enter a valid email address.
+                            </FieldError>
+                          )}
+                        </div>
                         <label className="flex cursor-pointer items-start gap-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
                           <input
                             type="checkbox"

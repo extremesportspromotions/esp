@@ -86,6 +86,7 @@ export async function POST(req: Request): Promise<Response> {
     ["Age", textOf(body.age, 40)],
     ["Guardian", textOf(body.guardianName, 100)],
     ["Guardian phone", textOf(body.guardianPhone, 40)],
+    ["Guardian email", EMAIL_RE.test(textOf(body.guardianEmail, 200)) ? textOf(body.guardianEmail, 200) : ""],
   ].filter(([, v]) => v);
 
   const text = ["New ESP enquiry", "", ...lines.map(([k, v]) => `${k}: ${v}`)].join("\n");
