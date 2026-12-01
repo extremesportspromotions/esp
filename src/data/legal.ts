@@ -161,7 +161,7 @@ export const PRIVACY: LegalDoc = {
       body: [
         [
           "Coach enquiries: your name, email, phone number, best time to call, sport, level and goal, age band, town or city and how far you'll travel, the type of booking, the match fee option you choose, the web page you sent the enquiry from, and that you understand the risks of the sport.",
-          "If you're under 18: your parent or guardian's name and phone number and confirmation of their consent.",
+          "If you're under 18: your parent or guardian's name, phone number and email address, and confirmation of their consent.",
           "Health: any injury or health condition you choose to tell us about. This is optional.",
           "Match fee payments: Stripe tells us whether you paid, the amount and your email. We never see your full card details.",
           "Shop orders: your name, delivery address, email, phone number (if given) and what you ordered.",
