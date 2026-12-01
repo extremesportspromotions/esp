@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
@@ -51,6 +52,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-[#F6EFE3] text-foreground">
         {children}
+        <Script id="chtl-config" strategy="afterInteractive">
+          {`window.chtlConfig = { chatbotId: "1618675385" }`}
+        </Script>
+        <Script
+          id="chtl-script"
+          src="https://chatling.ai/js/embed.js"
+          strategy="afterInteractive"
+          data-id="1618675385"
+        />
       </body>
     </html>
   );

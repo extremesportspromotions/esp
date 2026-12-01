@@ -198,6 +198,7 @@ export const PRIVACY: LegalDoc = {
           "Google (Gmail), which provides our email, and Resend, which sends our confirmation and order emails.",
           "Telegram, which sends Matthew an alert when a new enquiry arrives.",
           "Vercel, which hosts this website.",
+          "Our website chat assistant is provided by Chatling (chatling.ai). Chats are used only to answer your question.",
           "For shop orders: the partners who make and embroider your items, and the couriers who deliver them. They get only your name, delivery address and order details.",
           "Awin, our affiliate network, if you click an affiliate link on the shop page.",
         ],

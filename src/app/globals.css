@@ -283,3 +283,8 @@ html { scroll-padding-top: 5rem; }
   .surf-mobile-frame { object-position: 26% 50% !important; }
   .wingsuit-mobile-frame { object-position: 71% 50% !important; }
 }
+
+/* Chatling bubble: sit above the shop bag and other fixed bottom-right controls. */
+#chtl-chat-icon-container {
+  bottom: 5.5rem !important;
+}
