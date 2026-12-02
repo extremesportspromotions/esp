@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import GuideCard from "./GuideCard";
 import { useSearchParams } from "next/navigation";
 import { sports } from "@/data/sports";
 import {
@@ -176,17 +177,14 @@ function ShelfSection({ shelf }: { shelf: Shelf }) {
       <div className="space-y-5">
         {groups.map((group) => (
           <div key={group.name}>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F7BFF]">{group.name}</h3>
-            <ul className="mt-1 divide-y divide-[#1C1917]/10">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F7BFF]">{group.name}</p>
+            <ul className="mt-3 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
               {group.guides.map((g) => (
                 <li key={g.slug}>
-                  <Link
-                    href={`/guides/${g.slug}`}
-                    className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F7BFF]"
-                  >
-                    <span className="font-medium leading-snug text-[#1C1917] hover:text-[#2F7BFF]">{g.title}</span>
-                    <span className="shrink-0 text-xs text-[#1C1917]/55">{g.readingMinutes} min read</span>
-                  </Link>
+                  <GuideCard
+                    guide={g}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                 </li>
               ))}
             </ul>

@@ -19,7 +19,16 @@ export function GuideMeta({ guide, className = "" }: { guide: GuideSummary; clas
   );
 }
 
-export default function GuideCard({ guide, headingLevel = 3 }: { guide: GuideSummary; headingLevel?: 2 | 3 }) {
+export default function GuideCard({
+  guide,
+  headingLevel = 3,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px",
+}: {
+  guide: GuideSummary;
+  headingLevel?: 2 | 3;
+  /** Passed to the hero image so lists can request a tighter width than a full-width card. */
+  sizes?: string;
+}) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#1C1917]/10 bg-surface shadow-xl shadow-black/30 transition hover:-translate-y-0.5 hover:border-[#1C1917]/25 focus-within:ring-2 focus-within:ring-accent">
@@ -28,7 +37,7 @@ export default function GuideCard({ guide, headingLevel = 3 }: { guide: GuideSum
           src={guide.heroImage}
           alt={guide.heroAlt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          sizes={sizes}
           className="object-cover transition duration-500 group-hover:scale-[1.03]"
           style={{ objectPosition: guide.heroPosition ?? "50% 50%" }}
         />
