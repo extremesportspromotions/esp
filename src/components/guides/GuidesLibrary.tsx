@@ -144,7 +144,7 @@ export function GuidesLibraryView({ guides, category }: { guides: GuideSummary[]
             {categoryName ? ` in ${categoryName}` : ""}
           </p>
 
-          <div className="mt-8 space-y-12">
+          <div className="mt-10 space-y-16 sm:space-y-24">
             {shelves.map((shelf) => (
               <ShelfSection key={shelf.id} shelf={shelf} />
             ))}
@@ -179,14 +179,22 @@ function ShelfSection({ shelf }: { shelf: Shelf }) {
           <div key={group.name}>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F7BFF]">{group.name}</p>
             <ul className="mt-3 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-              {group.guides.map((g) => (
-                <li key={g.slug}>
-                  <GuideCard
-                    guide={g}
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </li>
-              ))}
+              {group.guides.map((g, i) => {
+                // On a 2-column phone grid, a leftover last card spans the full row so no gap is left.
+                const wideOnPhone = group.guides.length % 2 === 1 && i === group.guides.length - 1;
+                return (
+                  <li key={g.slug} className={wideOnPhone ? "max-lg:col-span-2" : undefined}>
+                    <GuideCard
+                      guide={g}
+                      sizes={
+                        wideOnPhone
+                          ? "(max-width: 1024px) 100vw, 33vw"
+                          : "(max-width: 1024px) 50vw, 33vw"
+                      }
+                    />
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
