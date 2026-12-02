@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import GuidesHeader from "@/components/guides/GuidesHeader";
-import GuidesBrowser, { GuidesBrowserView } from "@/components/guides/GuidesBrowser";
+import GuidesBrowser from "@/components/guides/GuidesBrowser";
 import { getAllGuides, getFeaturedGuide } from "@/lib/guides";
 import { sports } from "@/data/sports";
 import HubTiles from "@/components/guides/HubTiles";
@@ -50,13 +49,7 @@ export default function GuidesIndexPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {prices ? <PricesGuideCard guide={prices} /> : null}
           <HubTiles hubs={hubs} />
-          <Suspense
-            fallback={
-              <GuidesBrowserView guides={guides} featuredSlug={featured?.slug} sport="all" category="all" />
-            }
-          >
-            <GuidesBrowser guides={guides} featuredSlug={featured?.slug} />
-          </Suspense>
+          <GuidesBrowser guides={guides} featuredSlug={featured?.slug} />
         </div>
       </main>
       <Footer />
