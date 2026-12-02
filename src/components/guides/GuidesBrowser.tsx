@@ -13,7 +13,19 @@ import {
   type GuideSummary,
 } from "@/data/guides-meta";
 import GuideCard, { FeaturedGuideCard } from "./GuideCard";
+import GuideCardsCarousel from "./GuideCardsCarousel";
 import GuidesComingSoon from "./GuidesComingSoon";
+
+const PINNED_LATEST_SLUG = "british-competitions-2027";
+const LATEST_CAROUSEL_COUNT = 8;
+
+/** Pinned competitions guide first, then the newest others, with no duplicates. */
+function latestCarouselGuides(all: GuideSummary[]): GuideSummary[] {
+  const pinned = all.find((g) => g.slug === PINNED_LATEST_SLUG);
+  const others = all.filter((g) => g.slug !== PINNED_LATEST_SLUG);
+  if (!pinned) return others.slice(0, LATEST_CAROUSEL_COUNT);
+  return [pinned, ...others.slice(0, LATEST_CAROUSEL_COUNT - 1)];
+}
 
 const ALL = "all";
 
@@ -93,6 +105,27 @@ export function GuidesBrowserView({ guides, featuredSlug, sport, category }: Vie
         </div>
       ) : null}
 
+      <section aria-labelledby="latest-guides-heading" className="mb-12">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="latest-guides-heading" className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">
+            Latest guides
+          </h2>
+          <Link
+            href="/guides#all-guides"
+            className="text-sm font-semibold text-[#1C1917] underline-offset-2 hover:text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            View all guides
+          </Link>
+        </div>
+        <GuideCardsCarousel>
+          {latestCarouselGuides(guides).map((g) => (
+            <li key={g.slug} className="w-[85%] shrink-0 snap-start sm:w-[58%] lg:w-[38%]">
+              <GuideCard guide={g} />
+            </li>
+          ))}
+        </GuideCardsCarousel>
+      </section>
+
       <div id="browse" className="scroll-mt-24 space-y-4 rounded-2xl border border-[#1C1917]/10 bg-surface/60 p-4 sm:p-5">
         <div role="search">
           <label htmlFor="guide-search" className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-[#1C1917]/55">
@@ -145,10 +178,11 @@ export function GuidesBrowserView({ guides, featuredSlug, sport, category }: Vie
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-baseline justify-between gap-2">
+      <div id="all-guides" className="mt-8 scroll-mt-24">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">
           {unfiltered
-            ? "Latest guides"
+            ? "All guides"
             : [activeSport !== ALL ? sportName(activeSport) : null, categoryName, terms.length ? `“${query.trim()}”` : null].filter(Boolean).join(" · ")}
         </h2>
         <p className="text-sm text-[#1C1917]/60" aria-live="polite">
@@ -178,6 +212,7 @@ export function GuidesBrowserView({ guides, featuredSlug, sport, category }: Vie
         ) : (
           <p className="text-[#1C1917]/60">That&apos;s everything for now — more guides are on the way.</p>
         )}
+      </div>
       </div>
     </div>
   );
