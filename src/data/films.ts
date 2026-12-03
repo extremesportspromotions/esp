@@ -21,9 +21,7 @@ export type FilmShelf = {
   films: Film[];
 };
 
-export const filmsWithoutTrailer = [
-  "Point Break (1991)",
-] as const;
+export const filmsWithoutTrailer = [] as const;
 
 export const filmShelves: FilmShelf[] = [
   {
@@ -181,12 +179,6 @@ export const filmShelves: FilmShelf[] = [
         availability: "Amazon digital / physical.",
         trailerUrl: "https://www.youtube.com/watch?v=Cr7_4LrF8As",
         trailerCredit: "Sony Pictures Classics official",
-      },
-      {
-        title: "Point Break",
-        year: "1991",
-        details: "Classic with Keanu Reeves & Patrick Swayze. Surfing + skydiving. ~122 min.",
-        availability: "Widely available physical 4K/Blu-ray/DVD on Amazon UK. Streaming.",
       },
     ],
   },

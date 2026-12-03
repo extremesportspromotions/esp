@@ -97,22 +97,6 @@ export const bookShelves: BookShelf[] = [
         href: "https://www.amazon.co.uk/dp/0936310146",
         coverUrl: amazonCover("0936310146"),
       },
-      {
-        title: "Paragliding Flight: Walking on Air",
-        author: "Dennis Pagen",
-        href: "https://www.amazon.co.uk/s?k=Paragliding+Flight+Dennis+Pagen",
-      },
-    ],
-  },
-  {
-    id: "mountain-biking",
-    name: "Mountain Biking",
-    books: [
-      {
-        title: "Red Bull Rampage Photobook",
-        author: "Christian Pondella",
-        href: "https://www.amazon.co.uk/s?k=Red+Bull+Rampage+Photobook",
-      },
     ],
   },
   {
