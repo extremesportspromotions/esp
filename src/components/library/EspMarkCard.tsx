@@ -1,9 +1,16 @@
 import Image from "next/image";
 
 /** Simple ESP-style card face: the silver stag on navy. Used when no official shop or trailer image is available. */
-export default function EspMarkCard({ label }: { label?: string }) {
+export default function EspMarkCard({
+  label,
+  aspectClass = "aspect-[16/10]",
+}: {
+  label?: string;
+  /** Override the default 16/10 face so a book stag can match a 3/4 cover. */
+  aspectClass?: string;
+}) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden bg-[#0E2141]">
+    <div className={`relative overflow-hidden bg-[#0E2141] ${aspectClass}`}>
       <Image
         src="/brand/stag-navy.jpg"
         alt=""

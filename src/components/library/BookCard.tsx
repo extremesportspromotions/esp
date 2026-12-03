@@ -24,7 +24,7 @@ export default function BookCard({ book }: { book: Book }) {
           />
         </a>
       ) : (
-        <EspMarkCard label="Book" />
+        <EspMarkCard label="Book" aspectClass="aspect-[3/4]" />
       )}
       <div className="flex flex-1 flex-col p-3 sm:p-5">
         <h3 className="font-display text-base font-bold leading-snug text-[#1C1917] sm:text-xl">{book.title}</h3>

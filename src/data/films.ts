@@ -22,7 +22,6 @@ export type FilmShelf = {
 };
 
 export const filmsWithoutTrailer = [
-  "20 Seconds of Joy (2007)",
   "Point Break (1991)",
 ] as const;
 
@@ -142,6 +141,8 @@ export const filmShelves: FilmShelf[] = [
         year: "2007",
         details: "Norwegian BASE jumper Karina Hollekim.",
         availability: "Check Amazon / digital platforms.",
+        trailerUrl: "https://www.youtube.com/watch?v=uoANL1N-5l8",
+        trailerCredit: "F24 Film official",
       },
     ],
   },

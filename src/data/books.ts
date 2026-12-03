@@ -164,12 +164,14 @@ export const bookShelves: BookShelf[] = [
       {
         title: "Hang Gliding Training Manual / Performance Flying",
         author: "Dennis Pagen series",
-        href: "https://www.amazon.co.uk/s?k=Dennis+Pagen+hang+gliding",
+        href: "https://www.amazon.co.uk/dp/093631012X",
+        coverUrl: amazonCover("093631012X"),
       },
       {
         title: "Hang-Gliding and Paragliding",
         author: "John Allan",
-        href: "https://www.amazon.co.uk/s?k=Hang-Gliding+and+Paragliding+John+Allan",
+        href: "https://www.amazon.co.uk/dp/1914087992",
+        coverUrl: amazonCover("1914087992"),
       },
     ],
   },
