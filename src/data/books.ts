@@ -1,6 +1,9 @@
 /**
  * ESP books library, taken from the December 2026 books PDF.
- * Titles, authors and Amazon.co.uk links are as given there.
+ * Titles and authors are as given there. Buy links are Amazon.co.uk product
+ * pages (/dp/ASIN) where a single edition could be confirmed; otherwise the
+ * original search link is kept and no cover is shown.
+ * Cover images are loaded remotely from Amazon (m.media-amazon.com), not hosted.
  * Each book appears once, on the most fitting sport shelf.
  * Vague unnamed groups from the PDF are omitted (see the preview report).
  */
@@ -8,7 +11,14 @@ export type Book = {
   title: string;
   author: string;
   href: string;
+  /** Official Amazon cover, loaded remotely from m.media-amazon.com. */
+  coverUrl?: string;
 };
+
+/** Official Amazon product-page cover. Do not host a copy in the repo. */
+export function amazonCover(asin: string): string {
+  return `https://m.media-amazon.com/images/P/${asin}.01._SCLZZZZZZZ_.jpg`;
+}
 
 export type BookShelf = {
   id: string;
@@ -24,47 +34,56 @@ export const bookShelves: BookShelf[] = [
       {
         title: "Touching the Void",
         author: "Joe Simpson",
-        href: "https://www.amazon.co.uk/s?k=Touching+the+Void+Joe+Simpson",
+        href: "https://www.amazon.co.uk/dp/0099771012",
+        coverUrl: amazonCover("0099771012"),
       },
       {
         title: "Into Thin Air",
         author: "Jon Krakauer",
-        href: "https://www.amazon.co.uk/s?k=Into+Thin+Air+Jon+Krakauer",
+        href: "https://www.amazon.co.uk/dp/1447200187",
+        coverUrl: amazonCover("1447200187"),
       },
       {
         title: "Alone on the Wall",
         author: "Alex Honnold (with David Roberts)",
-        href: "https://www.amazon.co.uk/s?k=Alone+on+the+Wall+Alex+Honnold",
+        href: "https://www.amazon.co.uk/dp/1529034426",
+        coverUrl: amazonCover("1529034426"),
       },
       {
         title: "Extreme Alpinism: Climbing Light, Fast, and High",
         author: "Mark Twight",
-        href: "https://www.amazon.co.uk/s?k=Extreme+Alpinism+Mark+Twight",
+        href: "https://www.amazon.co.uk/dp/0898866545",
+        coverUrl: amazonCover("0898866545"),
       },
       {
         title: "Mountaineering: The Freedom of the Hills (10th Edition)",
         author: "The Mountaineers",
-        href: "https://www.amazon.co.uk/s?k=Mountaineering+The+Freedom+of+the+Hills",
+        href: "https://www.amazon.co.uk/dp/1680516078",
+        coverUrl: amazonCover("1680516078"),
       },
       {
         title: "Training for the New Alpinism",
         author: "Steve House & Scott Johnston",
-        href: "https://www.amazon.co.uk/s?k=Training+for+the+New+Alpinism+Steve+House",
+        href: "https://www.amazon.co.uk/dp/193834023X",
+        coverUrl: amazonCover("193834023X"),
       },
       {
         title: "The Rock Warrior’s Way",
         author: "Arno Ilgner",
-        href: "https://www.amazon.co.uk/s?k=The+Rock+Warriors+Way+Arno+Ilgner",
+        href: "https://www.amazon.co.uk/dp/0974011215",
+        coverUrl: amazonCover("0974011215"),
       },
       {
         title: "The Crystal Horizon",
         author: "Reinhold Messner",
-        href: "https://www.amazon.co.uk/s?k=The+Crystal+Horizon+Reinhold+Messner",
+        href: "https://www.amazon.co.uk/dp/1861261764",
+        coverUrl: amazonCover("1861261764"),
       },
       {
         title: "Beyond the Mountain",
         author: "Steve House",
-        href: "https://www.amazon.co.uk/s?k=Beyond+the+Mountain+Steve+House",
+        href: "https://www.amazon.co.uk/dp/1906148201",
+        coverUrl: amazonCover("1906148201"),
       },
     ],
   },
@@ -75,7 +94,8 @@ export const bookShelves: BookShelf[] = [
       {
         title: "The Art of Paragliding",
         author: "Dennis Pagen",
-        href: "https://www.amazon.co.uk/s?k=The+Art+of+Paragliding+Dennis+Pagen",
+        href: "https://www.amazon.co.uk/dp/0936310146",
+        coverUrl: amazonCover("0936310146"),
       },
       {
         title: "Paragliding Flight: Walking on Air",
@@ -102,12 +122,14 @@ export const bookShelves: BookShelf[] = [
       {
         title: "Above All Else",
         author: "Dan Brodsky-Chenfeld",
-        href: "https://www.amazon.co.uk/s?k=Above+All+Else+Dan+Brodsky-Chenfeld",
+        href: "https://www.amazon.co.uk/dp/1616084464",
+        coverUrl: amazonCover("1616084464"),
       },
       {
         title: "The Parachute and Its Pilot",
         author: "Brian Germain",
-        href: "https://www.amazon.co.uk/s?k=The+Parachute+and+Its+Pilot+Brian+Germain",
+        href: "https://www.amazon.co.uk/dp/0977627721",
+        coverUrl: amazonCover("0977627721"),
       },
     ],
   },
@@ -118,7 +140,8 @@ export const bookShelves: BookShelf[] = [
       {
         title: "The Big Jump",
         author: "Travis Pastrana",
-        href: "https://www.amazon.co.uk/s?k=Travis+Pastrana+The+Big+Jump",
+        href: "https://www.amazon.co.uk/dp/1933060328",
+        coverUrl: amazonCover("1933060328"),
       },
     ],
   },
@@ -129,7 +152,8 @@ export const bookShelves: BookShelf[] = [
       {
         title: "The Great Book of BASE",
         author: "Matt Gerdes",
-        href: "https://www.amazon.co.uk/s?k=The+Great+Book+of+BASE+Matt+Gerdes",
+        href: "https://www.amazon.co.uk/dp/0984555617",
+        coverUrl: amazonCover("0984555617"),
       },
     ],
   },
@@ -156,12 +180,14 @@ export const bookShelves: BookShelf[] = [
       {
         title: "Extreme Sports: In Search of the Ultimate Thrill",
         author: "Joe Tomlinson",
-        href: "https://www.amazon.co.uk/s?k=Extreme+Sports+In+Search+of+the+Ultimate+Thrill",
+        href: "https://www.amazon.co.uk/dp/155297992X",
+        coverUrl: amazonCover("155297992X"),
       },
       {
         title: "Growing Wings: The Inside Story of Red Bull Racing",
         author: "Ben Hunt",
-        href: "https://www.amazon.co.uk/s?k=Growing+Wings+Red+Bull+Ben+Hunt",
+        href: "https://www.amazon.co.uk/dp/1529929342",
+        coverUrl: amazonCover("1529929342"),
       },
     ],
   },

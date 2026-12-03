@@ -2,7 +2,8 @@
  * ESP films and documentaries, taken from the December 2026 films PDF.
  * Titles, official trailer URLs and UK availability notes are as given there,
  * except the word "free" is dropped from availability notes where it appeared.
- * Titles listed as "Search YouTube" have no trailer URL.
+ * Titles listed as "Search YouTube" in the PDF have a trailer URL only where
+ * an official studio, Netflix, Red Bull, HBO or film-channel trailer could be confirmed.
  */
 export type Film = {
   title: string;
@@ -21,16 +22,8 @@ export type FilmShelf = {
 };
 
 export const filmsWithoutTrailer = [
-  "Race to the Summit (2023)",
-  "Mountain Queen: The Summits of Lhakpa Sherpa (2024)",
-  "Sunshine Superman (2014)",
   "20 Seconds of Joy (2007)",
-  "The Art of Flight (2011)",
-  "The Fourth Phase (2016)",
-  "The Crash Reel (2013)",
-  "Steep (2007)",
   "Point Break (1991)",
-  "Momentum Generation (2018)",
 ] as const;
 
 export const filmShelves: FilmShelf[] = [
@@ -102,12 +95,16 @@ export const filmShelves: FilmShelf[] = [
         year: "2023",
         details: "Ueli Steck vs Dani Arnold speed climbing. ~90 min.",
         availability: "Netflix.",
+        trailerUrl: "https://www.youtube.com/watch?v=wEzoqk5jdMs",
+        trailerCredit: "Netflix official",
       },
       {
         title: "Mountain Queen: The Summits of Lhakpa Sherpa",
         year: "2024",
         details: "Lhakpa Sherpa’s 10 Everest summits. ~104 min.",
         availability: "Netflix.",
+        trailerUrl: "https://www.youtube.com/watch?v=0yz5F9WtmsI",
+        trailerCredit: "Netflix official",
       },
     ],
   },
@@ -129,6 +126,8 @@ export const filmShelves: FilmShelf[] = [
         year: "2014",
         details: "Carl Boenish, father of BASE jumping. ~100 min.",
         availability: "Sky Store / Amazon. Extreme Sports Collection.",
+        trailerUrl: "https://www.youtube.com/watch?v=6TiG1swMbNM",
+        trailerCredit: "Magnolia Pictures official",
       },
       {
         title: "McConkey",
@@ -155,24 +154,32 @@ export const filmShelves: FilmShelf[] = [
         year: "2011",
         details: "Travis Rice and crew. Groundbreaking snowboarding cinematography. Red Bull.",
         availability: "On Red Bull TV. Amazon physical/digital.",
+        trailerUrl: "https://www.youtube.com/watch?v=kh29_SERH0Y",
+        trailerCredit: "Red Bull official",
       },
       {
         title: "The Fourth Phase",
         year: "2016",
         details: "Travis Rice. Sequel-style snowboarding film.",
         availability: "Red Bull TV / Amazon.",
+        trailerUrl: "https://www.youtube.com/watch?v=2JHE2zkRfW4",
+        trailerCredit: "Red Bull official",
       },
       {
         title: "The Crash Reel",
         year: "2013",
         details: "Kevin Pearce snowboarding recovery story (rivalry with Shaun White).",
         availability: "Amazon, Apple TV, etc.",
+        trailerUrl: "https://www.youtube.com/watch?v=mIB_D_JAVCw",
+        trailerCredit: "Phase 4 Films official",
       },
       {
         title: "Steep",
         year: "2007",
         details: "Big-mountain skiing.",
         availability: "Amazon digital / physical.",
+        trailerUrl: "https://www.youtube.com/watch?v=Cr7_4LrF8As",
+        trailerCredit: "Sony Pictures Classics official",
       },
       {
         title: "Point Break",
@@ -198,6 +205,8 @@ export const filmShelves: FilmShelf[] = [
         year: "2018",
         details: "1990s North Shore surfing generation.",
         availability: "Amazon / streaming platforms.",
+        trailerUrl: "https://www.youtube.com/watch?v=rNxI2UPwNh0",
+        trailerCredit: "HBO official",
       },
       {
         title: "The Search for Freedom",
