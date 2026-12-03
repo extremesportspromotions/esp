@@ -36,12 +36,12 @@ const pageLinks = [
   // "Enquire" opens How it works, which sits just above the enquiry form on the homepage.
   { label: "Enquire", href: "/#how-it-works", key: "enquire" },
   { label: "Guides", href: "/guides", key: "guides" },
-  { label: "Books", href: "/books", key: "books" },
-  { label: "Films", href: "/films", key: "films" },
   { label: "Group bookings", href: "/group-bookings", key: "group-bookings" },
   { label: "Shop", href: "/shop", key: "shop" },
   { label: "Promotions", href: "/promotions", key: "promotions" },
   { label: "Health", href: "/health", key: "health" },
+  { label: "Books", href: "/books", key: "books" },
+  { label: "Films", href: "/films", key: "films" },
 ] as const;
 
 type TopBarProps = {
