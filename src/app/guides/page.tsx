@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import GuidesHeader from "@/components/guides/GuidesHeader";
+import GuidesBrowser from "@/components/guides/GuidesBrowser";
 import { getAllGuides } from "@/lib/guides";
 import { sports } from "@/data/sports";
 import HubTiles from "@/components/guides/HubTiles";
@@ -33,6 +34,10 @@ export default function GuidesIndexPage() {
   const guides = getAllGuides();
   const hubs = getHubSummaries();
   const prices = guides.find((g) => g.slug === COURSE_PRICES_SLUG);
+  // Latest should not repeat numbered step-by-step hub guides (quick links like
+  // British Competitions 2027 still belong here).
+  const hubStepSlugs = new Set(hubs.flatMap((h) => h.slugs));
+  const latestGuides = guides.filter((g) => !hubStepSlugs.has(g.slug));
   return (
     <>
       <TopBar active="guides" />
@@ -47,6 +52,7 @@ export default function GuidesIndexPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {prices ? <PricesGuideCard guide={prices} /> : null}
           <HubTiles hubs={hubs} />
+          <GuidesBrowser guides={latestGuides} />
         </div>
       </main>
       <Footer />
