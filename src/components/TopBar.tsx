@@ -112,8 +112,8 @@ function SocialLinks({ compact }: { compact?: boolean }) {
 
 /**
  * Solid navy top bar with the stag ESP mark (public/brand/stag-navy.jpg).
- * Phone: hamburger opens a stacked panel of every primary link.
- * Desktop (lg+): text links stay visible; socials sit on their own row so they never overlap the labels.
+ * Phone and computer: hamburger opens a stacked panel of every primary link.
+ * Social icons stay in the top row beside the hamburger, so the bar is one tidy row.
  */
 export default function TopBar({ active }: TopBarProps = {}) {
   const [open, setOpen] = useState(false);
@@ -181,20 +181,20 @@ export default function TopBar({ active }: TopBarProps = {}) {
         {/* Desktop primary links — own flex region so socials never sit on top */}
         <nav
           aria-label="Primary"
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 px-2 lg:flex xl:gap-1"
+          className="hidden"
         >
           <NavLinks active={active} />
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          {/* Socials stay in the top row on phone; on desktop they move to the row below */}
-          <div className="lg:hidden">
+          {/* Socials stay in the top row, next to the hamburger, on phone and computer */}
+          <div>
             <SocialLinks compact />
           </div>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#F6EFE3] transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#F6EFE3] transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A]"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls={panelId}
@@ -223,10 +223,7 @@ export default function TopBar({ active }: TopBarProps = {}) {
         </div>
       </div>
 
-      {/* Desktop social row — keeps icons clear of the text links at 1024 and 1280 */}
-      <div className="mx-auto hidden max-w-7xl items-center justify-end px-4 pb-2 sm:px-6 lg:flex">
-        <SocialLinks compact />
-      </div>
+      {/* Second social row removed: socials now sit in the top row on every screen */}
 
       {/* Phone menu panel */}
       {open && (
@@ -234,7 +231,7 @@ export default function TopBar({ active }: TopBarProps = {}) {
           ref={panelRef}
           id={panelId}
           aria-label="Primary (mobile)"
-          className="border-t border-[#C9A96A]/25 bg-[#0E2141] lg:hidden"
+          className="border-t border-[#C9A96A]/25 bg-[#0E2141]"
         >
           <div className="mx-auto flex max-w-7xl flex-col px-2 py-2">
             <NavLinks active={active} stacked onNavigate={close} />
