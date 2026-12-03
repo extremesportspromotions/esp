@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/about"), lastModified: new Date("2026-11-04"), changeFrequency: "yearly", priority: 0.4 },
     { url: absoluteUrl("/group-bookings"), lastModified: new Date("2026-11-28"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/promotions"), lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/books"), lastModified: new Date("2026-12-03"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/films"), lastModified: new Date("2026-12-03"), changeFrequency: "monthly", priority: 0.6 },
     ...guides.map((g) => ({
       url: absoluteUrl(`/guides/${g.slug}`),
       lastModified: new Date(g.updated ?? g.date),
