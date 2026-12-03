@@ -6,7 +6,7 @@ import GuidesBrowser from "@/components/guides/GuidesBrowser";
 import { getAllGuides } from "@/lib/guides";
 import { sports } from "@/data/sports";
 import HubTiles from "@/components/guides/HubTiles";
-import { getHubSummaries, COURSE_PRICES_SLUG } from "@/lib/hubs";
+import { getHubSummaries, COURSE_PRICES_SLUG, COMPETITIONS_SLUG } from "@/lib/hubs";
 import PricesGuideCard from "@/components/guides/PricesGuideCard";
 
 const title = "ESP Guides — learn extreme sports the right way";
@@ -34,10 +34,10 @@ export default function GuidesIndexPage() {
   const guides = getAllGuides();
   const hubs = getHubSummaries();
   const prices = guides.find((g) => g.slug === COURSE_PRICES_SLUG);
-  // Latest should not repeat numbered step-by-step hub guides (quick links like
-  // British Competitions 2027 still belong here).
-  const hubStepSlugs = new Set(hubs.flatMap((h) => h.slugs));
-  const latestGuides = guides.filter((g) => !hubStepSlugs.has(g.slug));
+  // Latest is for other published pieces such as competitions news and reviews.
+  // Do not repeat numbered hub steps, and do not pull in the reference pages
+  // (prices, governing bodies, qualifications, coach matching).
+  const latestGuides = guides.filter((g) => g.slug === COMPETITIONS_SLUG);
   return (
     <>
       <TopBar active="guides" />
