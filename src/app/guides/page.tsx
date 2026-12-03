@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import GuidesHeader from "@/components/guides/GuidesHeader";
-import GuidesBrowser from "@/components/guides/GuidesBrowser";
-import { getAllGuides, getFeaturedGuide } from "@/lib/guides";
+import { getAllGuides } from "@/lib/guides";
 import { sports } from "@/data/sports";
 import HubTiles from "@/components/guides/HubTiles";
 import { getHubSummaries, COURSE_PRICES_SLUG } from "@/lib/hubs";
@@ -32,7 +31,6 @@ export const metadata: Metadata = {
 
 export default function GuidesIndexPage() {
   const guides = getAllGuides();
-  const featured = getFeaturedGuide();
   const hubs = getHubSummaries();
   const prices = guides.find((g) => g.slug === COURSE_PRICES_SLUG);
   return (
@@ -49,7 +47,6 @@ export default function GuidesIndexPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {prices ? <PricesGuideCard guide={prices} /> : null}
           <HubTiles hubs={hubs} />
-          <GuidesBrowser guides={guides} featuredSlug={featured?.slug} />
         </div>
       </main>
       <Footer />

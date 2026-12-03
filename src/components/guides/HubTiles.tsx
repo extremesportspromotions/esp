@@ -16,7 +16,7 @@ type HubTile = {
 export default function HubTiles({ hubs }: { hubs: HubTile[] }) {
   if (hubs.length === 0) return null;
   return (
-    <section aria-labelledby="hubs-heading" className="mb-12">
+    <section aria-labelledby="hubs-heading">
       <h2 id="hubs-heading" className="font-display mb-4 text-2xl font-bold text-[#1C1917] sm:text-3xl">
         Step-by-step hubs
       </h2>
