@@ -23,16 +23,16 @@ The ACU has about 550 member clubs in 20 centres. In Scotland, the [SACU](https:
 
 ## ACU British Motocross Championship (MXGB)
 
-The ACU's eight-round national series. Classes are MX1, MX2 (with an under-21 title) and 125cc. You need an ACU competition licence plus an MXGB registration, and 2027 registration is open. The provisional 2027 dates, venues still to come:
+The ACU's eight-round national series. Classes are MX1, MX2 (with an under-21 title) and 125cc. You need an ACU competition licence plus an MXGB registration, and 2027 registration is open. The provisional 2027 dates and venues:
 
-- Round 1: 21 March
-- Round 2: 11 April
-- Round 3: 2 May
-- Round 4: 16 May
-- Round 5: 6 June
-- Round 6: 11 July
-- Round 7: 8 August
-- Round 8: 19 September
+- Round 1: 21 March, Hawkstone Park, Shropshire
+- Round 2: 11 April, Lyng, Norfolk
+- Round 3: 2 May, Mountain Quarter, Northern Ireland
+- Round 4: 16 May, Preston Docks, Lancashire
+- Round 5: 6 June, Landrake, Cornwall
+- Round 6: 11 July, Blaxhall, Suffolk
+- Round 7: 8 August, Warmingham Lane, Cheshire
+- Round 8: 19 September, venue TBC
 - Reserve: 26 September
 
 Dates can move if the MXGP calendar changes. See every sport's big events in our [British competitions 2027](https://www.extremesportspromotions.com/guides/british-competitions-2027) guide.
