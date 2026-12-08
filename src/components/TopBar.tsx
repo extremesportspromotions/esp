@@ -43,8 +43,7 @@ const pageLinks = [
 
 type TopBarProps = {
   /** Highlights the current section in the nav */
-  // Group bookings, Health, Books and Films are no longer in the menu but their pages still pass their key.
-  active?: (typeof pageLinks)[number]["key"] | "group-bookings" | "health" | "books" | "films";
+  active?: (typeof pageLinks)[number]["key"];
 };
 
 const linkBase =

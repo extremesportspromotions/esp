@@ -22,8 +22,18 @@ const nextConfig: NextConfig = {
       // (the browser keeps any #section).
       { source: "/", has: [{ type: "query", key: "sport" }], destination: "/find-a-coach", permanent: false },
       { source: "/", has: [{ type: "query", key: "type" }], destination: "/find-a-coach", permanent: false },
-      { source: "/corporate-teams", destination: "/group-bookings", permanent: true },
-      { source: "/corporate-teams/", destination: "/group-bookings", permanent: true },
+      // /group-bookings has been removed; the old corporate page follows it to the Bookings homepage.
+      { source: "/corporate-teams", destination: "/", permanent: true },
+      { source: "/corporate-teams/", destination: "/", permanent: true },
+      // Removed pages: /books, /films, /health (Xspeaks) and /group-bookings, with any sub-paths.
+      { source: "/books", destination: "/", permanent: true },
+      { source: "/books/:path*", destination: "/", permanent: true },
+      { source: "/films", destination: "/", permanent: true },
+      { source: "/films/:path*", destination: "/", permanent: true },
+      { source: "/health", destination: "/", permanent: true },
+      { source: "/health/:path*", destination: "/", permanent: true },
+      { source: "/group-bookings", destination: "/", permanent: true },
+      { source: "/group-bookings/:path*", destination: "/", permanent: true },
       { source: "/shop/smart-casual", destination: "/shop/smartcasual", permanent: true },
       { source: "/shop/smart-casual/", destination: "/shop/smartcasual", permanent: true },
     ];

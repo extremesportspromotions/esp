@@ -36,7 +36,7 @@ ESP match fee:
 - Training, one person, one course: **£49**
 - Group booking, up to 5 people: **£99**
 
-The group fee is for a [Group booking](/group-bookings) of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request.
+The group fee is for a [Group booking](/) of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request.
 
 If we cannot find you a coach within 14 days of your payment, we refund the fee in full. We also refund it if your health means you cannot train.
 

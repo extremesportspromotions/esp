@@ -37,7 +37,7 @@ export const TERMS: LegalDoc = {
           "Training, one person, one course: £49",
           "Group booking, up to 5 people: £99",
         ],
-        "Company bookings can have one named contact and an invoice for your accounts, at the same rate. Weekend bookings, longer packages and groups of more than 5 are quoted on request. More detail is on our Group bookings page.",
+        "Company bookings can have one named contact and an invoice for your accounts, at the same rate. Weekend bookings, longer packages and groups of more than 5 are quoted on request.",
         "Your training is a separate agreement between you and the coach or club, on their terms, and they bill you for it directly. The match fee is paid to ESP on top of that.",
         "ESP is not VAT registered, so prices do not include VAT.",
         "Card payments are taken by Stripe, our payment provider. We never see or store your full card details.",

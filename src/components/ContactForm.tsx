@@ -656,7 +656,7 @@ export default function ContactForm() {
           </p>
           <p className="text-sm leading-relaxed text-[#1C1917]/70">
             You choose the exact match fee later in this form. Individual fees are listed in How it works above. Group bookings of up to 5 use{" "}
-            <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>{" "}
+            <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>{" "}
             fees.
           </p>
           <div className="rounded-2xl border border-[#1C1917]/10 bg-white p-6 shadow-xl shadow-black/30 backdrop-blur sm:p-8">
@@ -1049,7 +1049,7 @@ export default function ContactForm() {
                         />
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
                           For a group of up to 5, or a company or team booking, choose Group above. The fee is £99 for a group booking of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
-                          <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
+                          <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
                       </>
                     )}
@@ -1111,7 +1111,7 @@ export default function ContactForm() {
                         </div>
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
                           Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
-                          <Link href="/group-bookings" className="font-semibold text-accent underline-offset-2 hover:underline">Group bookings</Link>.
+                          <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
                       </>
                     )}
