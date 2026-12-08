@@ -427,6 +427,14 @@ export default function ContactForm() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setValues((v) => (v.sport ? v : { ...v, sport: requested }));
     }
+    // /find-a-coach?sport=surfing&fee=experience-day#enquire (Bookings page offers) pre-selects the one-person
+    // match fee in step 5. "fee" takes the same values as the fee chips: experience-day or become-qualified.
+    // It is ignored for group links (?type=group...).
+    const params = new URLSearchParams(window.location.search);
+    const fee = params.get("fee");
+    if (fee && PRIVATE_FEE_VALUES.has(fee) && !GROUP_ENQUIRY_TYPES.has(params.get("type") ?? "")) {
+      setValues((v) => (v.matchFee ? v : { ...v, matchFee: fee }));
+    }
   }, []);
   // /?type=group#enquire (Group bookings page) preselects Group. Older
   // ?type=team, ?type=company and ?type=corporate links do the same.
