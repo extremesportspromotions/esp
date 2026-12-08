@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
-import HashRedirect from "@/components/HashRedirect";
 import { sports } from "@/data/sports";
 import { directoryCards, directoryIntro } from "@/data/sportsDirectory";
 
@@ -20,7 +19,6 @@ const bookHref = (id: string) => `/find-a-coach?type=group&sport=${id}#enquire`;
 export default function Home() {
   return (
     <>
-      <HashRedirect />
       <TopBar active="bookings" />
       <main id="main" className="flex-1 bg-[#F6EFE3]">
         <section aria-labelledby="directory-heading" className="mx-auto max-w-3xl px-4 pb-6 pt-10 text-center sm:px-6 sm:pt-14">

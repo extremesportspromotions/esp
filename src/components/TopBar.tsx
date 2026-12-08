@@ -33,8 +33,8 @@ const socials = [
 
 // Absolute paths (/find-a-coach#…) so the links also work from sub-pages such as /guides.
 const pageLinks = [
-  // "Enquire" opens How it works, which sits just above the enquiry form on the Find a coach page (/find-a-coach).
-  { label: "Enquire", href: "/find-a-coach#how-it-works", key: "enquire" },
+  // "Enquire" opens the enquiry form on the Find a coach page (/find-a-coach).
+  { label: "Enquire", href: "/find-a-coach#enquire", key: "enquire" },
   { label: "Guides", href: "/guides", key: "guides" },
   { label: "Bookings", href: "/", key: "bookings" },
   { label: "Shop", href: "/shop", key: "shop" },
