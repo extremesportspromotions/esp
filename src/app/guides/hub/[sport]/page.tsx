@@ -178,11 +178,11 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
 
           <p className="max-w-[70ch] border-t border-[#1C1917]/10 pt-8 text-[#1C1917]/80">
             Ready to start? The{" "}
-            <Link href={`/?sport=${hub.sport}#find-a-club`} className={linkCls}>
+            <Link href={`/find-a-coach?sport=${hub.sport}#find-a-club`} className={linkCls}>
               club map
             </Link>{" "}
             lists some of the UK clubs for this sport, or use the{" "}
-            <Link href={`/?sport=${hub.sport}#enquire`} className={linkCls}>
+            <Link href={`/find-a-coach?sport=${hub.sport}#enquire`} className={linkCls}>
               enquiry form
             </Link>{" "}
             to have a coach found for you.

@@ -29,19 +29,19 @@ export default function Footer() {
               Group bookings
             </Link>
             <Link
-              href="/#find-a-club"
+              href="/find-a-coach#find-a-club"
               className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Find a club
             </Link>
             <Link
-              href="/#how-it-works"
+              href="/find-a-coach#how-it-works"
               className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               How it works
             </Link>
             <Link
-              href="/#enquire"
+              href="/find-a-coach#enquire"
               className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Enquire

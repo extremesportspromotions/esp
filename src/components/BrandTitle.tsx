@@ -84,14 +84,14 @@ export function BrandPickLine() {
             Pick a sport → enquire → get matched with a coach.
           </p>
           <Link
-            href="/#how-it-works"
+            href="/find-a-coach#how-it-works"
             className="mt-7 inline-flex items-center justify-center bg-[#0E2141] px-8 py-3.5 text-sm tracking-[0.2em] text-[#F6EFE3] transition hover:bg-[#4E6B4F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A]"
           >
             How it works
           </Link>
           <p className="mx-auto mt-5 max-w-lg text-sm text-[#1C1917]/60">
             Looking for somewhere to train near you?{" "}
-            <Link href="/#find-a-club" className="text-[#1C1917]/80 underline underline-offset-2 hover:text-[#4E6B4F]">
+            <Link href="/find-a-coach#find-a-club" className="text-[#1C1917]/80 underline underline-offset-2 hover:text-[#4E6B4F]">
               Find a club
             </Link>{" "}
             on the map.

@@ -56,4 +56,4 @@ Source: [First Class Diver](https://www.bsac.com/training/diver-grade-courses/fi
 
 Governing body: [British Sub-Aqua Club (BSAC)](https://www.bsac.com). It sets the UK safety standards and training awards for scuba diving, so it's the official place to find out more. [PADI](https://www.padi.com) and SSI run their own courses too.
 
-The [club map](https://www.extremesportspromotions.com/?sport=scuba-diving#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=scuba-diving#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

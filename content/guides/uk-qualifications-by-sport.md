@@ -280,4 +280,4 @@ Governing body: BHPA (the same system as paragliding).
 - Requirements (logged experience, age, first aid, membership and so on) can change. Check the governing body's current course requirements before you book.
 - ESP can match you with a qualified coach for the stage you are at.
 
-The [club map](https://www.extremesportspromotions.com/#find-a-club) lists some UK clubs, centres and schools. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach#find-a-club) lists some UK clubs, centres and schools. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

@@ -96,4 +96,4 @@ Some sports have their own body in each home nation. For example, paddlers in Sc
 
 Each governing body's website has the latest rules, safety advice and course requirements for its sport. Read it before you book a course, because requirements can change.
 
-The [club map](https://www.extremesportspromotions.com/#find-a-club) lists some UK clubs, centres and schools. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach#find-a-club) lists some UK clubs, centres and schools. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/group-bookings" },
 };
 
-const ENQUIRE = "/?type=group#enquire";
+const ENQUIRE = "/find-a-coach?type=group#enquire";
 
 export default function GroupBookingsPage() {
   return (

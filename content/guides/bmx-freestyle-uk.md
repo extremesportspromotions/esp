@@ -53,4 +53,4 @@ Source: [Freestyle](https://www.britishcycling.org.uk/freestyle), [BMX news](htt
 
 Governing body: [British Cycling](https://www.britishcycling.org.uk). It sets the UK safety standards and training awards for BMX, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=bmx#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=bmx#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

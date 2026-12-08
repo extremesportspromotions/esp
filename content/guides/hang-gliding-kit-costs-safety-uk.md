@@ -63,4 +63,4 @@ Source: [BHPA home page](https://www.bhpa.co.uk), [Registered Schools](https://w
 
 Governing body: [British Hang Gliding and Paragliding Association (BHPA)](https://www.bhpa.co.uk). It sets the UK safety standards and training awards for hang gliding, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=hang-gliding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=hang-gliding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

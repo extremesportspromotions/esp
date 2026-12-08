@@ -31,22 +31,19 @@ const socials = [
   },
 ] as const;
 
-// Absolute paths (/#…) so the links also work from sub-pages such as /guides.
+// Absolute paths (/find-a-coach#…) so the links also work from sub-pages such as /guides.
 const pageLinks = [
-  // "Enquire" opens How it works, which sits just above the enquiry form on the homepage.
-  { label: "Enquire", href: "/#how-it-works", key: "enquire" },
+  // "Enquire" opens How it works, which sits just above the enquiry form on the Find a coach page (/find-a-coach).
+  { label: "Enquire", href: "/find-a-coach#how-it-works", key: "enquire" },
   { label: "Guides", href: "/guides", key: "guides" },
-  { label: "Group bookings", href: "/group-bookings", key: "group-bookings" },
   { label: "Shop", href: "/shop", key: "shop" },
   { label: "Promotions", href: "/promotions", key: "promotions" },
-  { label: "Health", href: "/health", key: "health" },
-  { label: "Books", href: "/books", key: "books" },
-  { label: "Films", href: "/films", key: "films" },
 ] as const;
 
 type TopBarProps = {
   /** Highlights the current section in the nav */
-  active?: (typeof pageLinks)[number]["key"];
+  // Group bookings, Health, Books and Films are no longer in the menu but their pages still pass their key.
+  active?: (typeof pageLinks)[number]["key"] | "group-bookings" | "health" | "books" | "films";
 };
 
 const linkBase =

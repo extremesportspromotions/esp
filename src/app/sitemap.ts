@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = guides[0] ? new Date(guides[0].updated ?? guides[0].date) : new Date();
   return [
     { url: absoluteUrl("/"), lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/find-a-coach"), lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/guides"), lastModified: latest, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/guides/library"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/health"), lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.6 },

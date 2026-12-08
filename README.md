@@ -41,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Guides deep links
 
-Guide pages link to `/?sport=<slug>#find-a-club` and `/?sport=<slug>#enquire`; the club map and enquiry form pre-select that sport.
+Guide pages link to `/find-a-coach?sport=<slug>#find-a-club` and `/find-a-coach?sport=<slug>#enquire`; the club map and enquiry form pre-select that sport.
 
 ## Custom domain
 

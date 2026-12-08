@@ -51,8 +51,8 @@ how ESP's coach matching works). A `general` article:
 - shows a **General** tag, which links to `/guides`;
 - has no sport hub page and no sport filter chip — it's listed under "All sports";
 - has no sport step in its breadcrumb (just "Guides");
-- ends with a generic "Find clubs near you" button (to `/#find-a-club`) and a
-  "Get matched" button to the enquiry form with no sport pre-selected (`/#enquire`);
+- ends with a generic "Find clubs near you" button (to `/find-a-coach#find-a-club`) and a
+  "Get matched" button to the enquiry form with no sport pre-selected (`/find-a-coach#enquire`);
 - still gets related guides (same category first, then newest);
 - has no sport photo to fall back on, so **set `heroImage` and `heroAlt`**
   (the default is `/sports/mountaineering.jpg`).

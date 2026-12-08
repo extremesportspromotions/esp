@@ -47,4 +47,4 @@ Source: [Survival of the Sickest](https://skateboardgb.org/survival-of-the-sicke
 
 Governing body: [Skateboard GB](https://skateboardgb.org) runs the national coaching awards and competitions in England, and [Skateboard Scotland](https://www.skateboardscotland.com) is the recognised governing body in Scotland. Both are the official places to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=skateboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=skateboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

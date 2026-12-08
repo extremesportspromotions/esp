@@ -44,4 +44,4 @@ Source: [Membership & Licence/Registration](https://www.acu.org.uk/RidersMembers
 
 Governing body: [Auto-Cycle Union (ACU)](https://www.acu.org.uk). It sets the UK safety standards and licences for motocross, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=motocross#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=motocross#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

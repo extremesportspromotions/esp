@@ -45,4 +45,4 @@ Source: [Parachuting](https://www.caa.co.uk/general-aviation/ga-flight-operation
 
 There is no UK governing body for BASE jumping. [British Skydiving](https://britishskydiving.org) governs skydiving, which is the experience you need first, so it's the official place to start.
 
-The [club map](https://www.extremesportspromotions.com/?sport=base-jumping#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=base-jumping#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

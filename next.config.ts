@@ -18,6 +18,10 @@ if (hide.status !== 0) {
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // The old homepage content now lives on /find-a-coach. Old /?sport=… and /?type=… links follow it
+      // (the browser keeps any #section).
+      { source: "/", has: [{ type: "query", key: "sport" }], destination: "/find-a-coach", permanent: false },
+      { source: "/", has: [{ type: "query", key: "type" }], destination: "/find-a-coach", permanent: false },
       { source: "/corporate-teams", destination: "/group-bookings", permanent: true },
       { source: "/corporate-teams/", destination: "/group-bookings", permanent: true },
       { source: "/shop/smart-casual", destination: "/shop/smartcasual", permanent: true },

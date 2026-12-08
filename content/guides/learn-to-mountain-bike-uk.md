@@ -52,4 +52,4 @@ A qualified, insured coach keeps you safe while you learn. When ESP matches you,
 
 Governing body: [British Cycling](https://www.britishcycling.org.uk). It sets the UK safety standards and training awards for mountain biking, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=mountain-biking#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=mountain-biking#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

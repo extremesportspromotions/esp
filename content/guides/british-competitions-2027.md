@@ -280,4 +280,4 @@ Contact: [info@snowsportengland.org.uk](mailto:info@snowsportengland.org.uk) (En
 
 Dates on this page were checked in December 2026. Check the official calendar again in the week before you travel.
 
-The [club map](https://www.extremesportspromotions.com/#find-a-club) lists some UK clubs, centres and schools. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach#find-a-club) lists some UK clubs, centres and schools. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

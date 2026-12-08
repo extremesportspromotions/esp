@@ -33,4 +33,4 @@ A wetsuit is essential to keep you warm. It is generally made of neoprene, and i
 
 Governing body: [Surfing England](https://www.surfingengland.org). It sets the safety standards and training awards for surfing in England, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=surfing#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=surfing#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

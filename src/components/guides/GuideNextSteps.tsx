@@ -2,8 +2,8 @@ import { GENERAL_SPORT } from "@/data/guides-meta";
 
 export default function GuideNextSteps({ sport, sportName }: { sport: string; sportName: string }) {
   const isSport = sport !== GENERAL_SPORT;
-  const mapHref = isSport ? `/?sport=${sport}#find-a-club` : "/#find-a-club";
-  const enquireHref = isSport ? `/?sport=${sport}#enquire` : "/#enquire";
+  const mapHref = isSport ? `/find-a-coach?sport=${sport}#find-a-club` : "/find-a-coach#find-a-club";
+  const enquireHref = isSport ? `/find-a-coach?sport=${sport}#enquire` : "/find-a-coach#enquire";
   return (
     <section aria-labelledby="next-steps-heading" className="relative overflow-hidden rounded-3xl border border-[#1C1917]/10 bg-surface p-6 sm:p-10">
       <div

@@ -2,8 +2,8 @@ import { GENERAL_SPORT } from "@/data/guides-meta";
 
 export default function GuidesComingSoon({ sport, sportName }: { sport?: string; sportName?: string }) {
   const hasSport = sport && sport !== "all" && sport !== GENERAL_SPORT;
-  const mapHref = hasSport ? `/?sport=${sport}#find-a-club` : "/#find-a-club";
-  const enquireHref = hasSport ? `/?sport=${sport}#enquire` : "/#enquire";
+  const mapHref = hasSport ? `/find-a-coach?sport=${sport}#find-a-club` : "/find-a-coach#find-a-club";
+  const enquireHref = hasSport ? `/find-a-coach?sport=${sport}#enquire` : "/find-a-coach#enquire";
   return (
     <div
       role="status"

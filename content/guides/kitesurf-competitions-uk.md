@@ -42,4 +42,4 @@ Source: [Events](https://britishkitesports.org/events/), [2026 Big Air Champions
 
 Governing body: [British Kitesports Association (BKSA)](https://britishkitesports.org). It sets the UK safety standards and training awards for kiteboarding, so it's the official place to find out more. Many schools also use IKO courses.
 
-The [club map](https://www.extremesportspromotions.com/?sport=kiteboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=kiteboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

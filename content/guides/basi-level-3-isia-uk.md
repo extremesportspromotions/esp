@@ -37,4 +37,4 @@ Source: [Ski courses](https://basi.org.uk/courses/progress/ski) and [Snowboard c
 
 Governing body: [Snowsport England](https://snowsportengland.org.uk) in England, [Snowsport Scotland](https://www.snowsportscotland.org) in Scotland and [Snowsport Cymru Wales](https://snowsportwales.com) in Wales. They set the standards for skiing and snowboarding, so they're the official places to find out more. Instructor qualifications also come from [BASI](https://basi.org.uk).
 
-The [club map](https://www.extremesportspromotions.com/?sport=snowboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=snowboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

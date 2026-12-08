@@ -195,7 +195,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 <p className="font-display text-xl font-bold text-[#1C1917]">Ready to start{guide.sport !== GENERAL_SPORT ? ` ${guide.sportName.toLowerCase()}` : ""}?</p>
                 <p className="mt-1 text-sm text-[#1C1917]/70">We match you with a qualified UK coach. Qualified coaches only.</p>
                 <a
-                  href={guide.sport !== GENERAL_SPORT ? `/?sport=${guide.sport}#enquire` : "/#enquire"}
+                  href={guide.sport !== GENERAL_SPORT ? `/find-a-coach?sport=${guide.sport}#enquire` : "/find-a-coach#enquire"}
                   className="mt-4 inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:bg-[#0E2141] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Get matched with a coach
@@ -209,7 +209,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <div className="sticky top-24 space-y-6">
                 <TableOfContents items={guide.toc} variant="sidebar" />
                 <a
-                  href={guide.sport !== GENERAL_SPORT ? `/?sport=${guide.sport}#enquire` : "/#enquire"}
+                  href={guide.sport !== GENERAL_SPORT ? `/find-a-coach?sport=${guide.sport}#enquire` : "/find-a-coach#enquire"}
                   className="flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-accent/30 transition hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Get matched

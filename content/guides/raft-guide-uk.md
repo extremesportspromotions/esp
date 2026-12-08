@@ -49,4 +49,4 @@ Source: [Raft Guide Grade 2/3/4](https://britishcanoeingawarding.org.uk/river-ra
 
 Governing body: [Paddle UK](https://paddleuk.org.uk). It sets the safety standards and training awards for paddlesport in England, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=kayaking#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=kayaking#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).

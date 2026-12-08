@@ -17,7 +17,7 @@ You tell us the sport you want to try, and we find you a qualified coach or club
 
 ## How it works
 
-1. **Send the enquiry.** Fill in the [enquiry form](https://www.extremesportspromotions.com/#enquire). It takes about a minute. It asks about your sport, your level, your age, where you live and how far you will travel.
+1. **Send the enquiry.** Fill in the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire). It takes about a minute. It asks about your sport, your level, your age, where you live and how far you will travel.
 2. **Pay the match fee.** You pay it securely when you enquire. We start looking for your coach as soon as it is paid.
 3. **We find the right coach.** We introduce you and send you their contact details. You agree what the course covers and what it costs with the coach or club, and you book and pay them directly.
 4. **You book and train.** You arrange your sessions with the coach or club directly.
@@ -53,4 +53,4 @@ All our coaches are in the UK. Before we introduce you, we check each coach's qu
 
 ## The club map
 
-If you would rather look yourself, the [club map](https://www.extremesportspromotions.com/#find-a-club) shows some UK clubs, centres and schools that offer coaching. Pick a sport, then open a pin for the venue's website or contact details. It is a starting point rather than a full list. We have not checked the venues on the map, so contact them before you travel. If you want a coach we have checked for you, send us an enquiry.
+If you would rather look yourself, the [club map](https://www.extremesportspromotions.com/find-a-coach#find-a-club) shows some UK clubs, centres and schools that offer coaching. Pick a sport, then open a pin for the venue's website or contact details. It is a starting point rather than a full list. We have not checked the venues on the map, so contact them before you travel. If you want a coach we have checked for you, send us an enquiry.

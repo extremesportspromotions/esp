@@ -57,4 +57,4 @@ Source: [National Championships 2026, Wingsuit](https://info.britishskydiving.or
 
 Governing body: [British Skydiving](https://britishskydiving.org). Wingsuit flying is a skydiving discipline, and British Skydiving sets its entry rules and grades, so it's the official place to find out more.
 
-The [club map](https://www.extremesportspromotions.com/?sport=wingsuit-flying#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=wingsuit-flying#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).
