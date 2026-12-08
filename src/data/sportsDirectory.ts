@@ -29,19 +29,6 @@ export const directoryCards: DirectoryCard[] = [
     },
   },
   {
-    id: "base-jumping",
-    title: "BASE Jumping",
-    description:
-      "For experienced jumpers ready for the next step. We organise a structured session or progression path with the right coach.",
-    image: "/sports/base-jumping.jpg",
-    position: "62% 36%",
-    offers: {
-      experience: "Not a beginner booking. Arranged only once you hold the required skydiving qualifications: a structured session with the right coach.",
-      training: "A progression path with the right coach, for experienced jumpers only. Every BASE route starts with skydiving experience.",
-      group: "For experienced jumpers only, up to 5. Arranged only once the required skydiving qualifications are held.",
-    },
-  },
-  {
     id: "snowboarding",
     title: "Snowboarding & Skiing",
     description:
@@ -201,6 +188,19 @@ export const directoryCards: DirectoryCard[] = [
       experience: "Not a first-timer booking. For experienced skydivers ready to progress: a structured session with the right coach.",
       training: "The route starts with the First Flight Course, once you’re an experienced skydiver.",
       group: "For experienced skydivers only, up to 5. We organise a structured session with the right coach.",
+    },
+  },
+  {
+    id: "base-jumping",
+    title: "BASE Jumping",
+    description:
+      "For experienced jumpers ready for the next step. We organise a structured session or progression path with the right coach.",
+    image: "/sports/base-jumping.jpg",
+    position: "62% 36%",
+    offers: {
+      experience: "Not a beginner booking. Arranged only once you hold the required skydiving qualifications: a structured session with the right coach.",
+      training: "A progression path with the right coach, for experienced jumpers only. Every BASE route starts with skydiving experience.",
+      group: "For experienced jumpers only, up to 5. Arranged only once the required skydiving qualifications are held.",
     },
   },
 ];
