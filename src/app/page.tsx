@@ -9,6 +9,7 @@ import { directoryCards, directoryIntro } from "@/data/sportsDirectory";
 
 // Only the canonical is set here; title, description and openGraph come from the root layout.
 export const metadata: Metadata = {
+  title: "Bookings | Extreme Sports Promotions",
   alternates: { canonical: "/" },
 };
 
@@ -20,13 +21,14 @@ export default function Home() {
   return (
     <>
       <HashRedirect />
-      <TopBar />
+      <TopBar active="bookings" />
       <main id="main" className="flex-1 bg-[#F6EFE3]">
         <section aria-labelledby="directory-heading" className="mx-auto max-w-3xl px-4 pb-6 pt-10 text-center sm:px-6 sm:pt-14">
-          <h1 id="directory-heading" className="font-display text-2xl font-bold leading-snug text-[#0E2141] sm:text-4xl">
-            {directoryIntro.heading}
+          <h1 id="directory-heading" className="font-display text-3xl font-bold text-[#0E2141] sm:text-5xl">
+            Bookings
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#1C1917]/80 sm:text-lg">{directoryIntro.body}</p>
+          <p className="mt-4 text-lg font-semibold leading-snug text-[#0E2141] sm:text-xl">{directoryIntro.heading}</p>
+          <p className="mt-3 text-base leading-relaxed text-[#1C1917]/80 sm:text-lg">{directoryIntro.body}</p>
         </section>
 
         <section aria-label="Sports directory" className="mx-auto max-w-[90rem] px-4 pb-14 pt-4 sm:px-6 sm:pb-20 lg:px-8">

@@ -36,6 +36,7 @@ const pageLinks = [
   // "Enquire" opens How it works, which sits just above the enquiry form on the Find a coach page (/find-a-coach).
   { label: "Enquire", href: "/find-a-coach#how-it-works", key: "enquire" },
   { label: "Guides", href: "/guides", key: "guides" },
+  { label: "Bookings", href: "/", key: "bookings" },
   { label: "Shop", href: "/shop", key: "shop" },
   { label: "Promotions", href: "/promotions", key: "promotions" },
 ] as const;
