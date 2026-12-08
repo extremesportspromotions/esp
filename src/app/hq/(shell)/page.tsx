@@ -1,0 +1,60 @@
+import { requireOwner } from "@/lib/hq/auth";
+import { HQ_CARDS } from "@/lib/hq/cards";
+
+export const dynamic = "force-dynamic";
+
+export default async function HqHome() {
+  await requireOwner();
+  return (
+    <div className="space-y-6">
+      {HQ_CARDS.map((card) => (
+        <section key={card.id} aria-labelledby={`${card.id}-title`} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="rounded-t-2xl border-b border-slate-200 px-4 py-4 sm:px-6">
+            <h1 id={`${card.id}-title`} className="text-xl font-extrabold text-[#0E2141] sm:text-2xl">
+              {card.title}
+            </h1>
+          </div>
+          <nav
+            aria-label="Jump to a section"
+            className="sticky top-0 z-10 grid grid-cols-3 gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur sm:px-6"
+          >
+            {card.sections.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/20 bg-[#EEF1F5] px-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]"
+              >
+                {s.short}
+              </a>
+            ))}
+          </nav>
+          <div className="space-y-4 p-3 sm:p-6">
+            {card.sections.map((s, i) => (
+              <details
+                key={s.id}
+                id={s.id}
+                open
+                className="group scroll-mt-20 rounded-xl border border-slate-200 border-l-4 border-l-[#C9A96A] bg-white"
+              >
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+                  <span className="text-base font-bold text-[#0E2141]">
+                    <span className="mr-2 text-[#C9A96A]">S{i + 1}</span>
+                    {s.label}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-500 group-open:hidden">Open</span>
+                  <span className="hidden text-xs font-semibold text-slate-500 group-open:inline">Close</span>
+                </summary>
+                <div className="border-t border-slate-100 px-4 py-5">
+                  <p className="text-base text-slate-700">{s.empty}</p>
+                  <p className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                    {s.stage}
+                  </p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

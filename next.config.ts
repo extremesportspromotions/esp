@@ -31,10 +31,18 @@ const nextConfig: NextConfig = {
   async headers() {
     // Long-lived cache for static media. Any changed file must get a new filename.
     const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
-    return ["sports", "carousel-clips", "shop", "brand", "health"].map((dir) => ({
+    // Private HQ: never indexed, never cached.
+    const hqPrivate = ["/hq/:path*", "/api/hq/:path*"].map((source) => ({
+      source,
+      headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        { key: "Cache-Control", value: "no-store" },
+      ],
+    }));
+    return [...hqPrivate, ...["sports", "carousel-clips", "shop", "brand", "health"].map((dir) => ({
       source: `/${dir}/:file(.*\\.(?:webp|png|jpe?g|svg|gif|avif|mp4|webm))`,
       headers: immutable,
-    }));
+    }))];
   },
   images: {
     loader: "custom",
