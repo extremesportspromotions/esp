@@ -382,6 +382,50 @@ export async function updateCv(
   return { changed, oldFile };
 }
 
+/**
+ * Stage 5C: a coach-side edit made in the matching window, saved back to the CV entry (only after a confirming tap).
+ * Builds a full input from the saved entry, changes only the named fields, and uses the normal edit path.
+ * Detail fields are skipped if migration 0006 isn't applied. Returns the field names that changed (never values).
+ */
+export type CvPatch = {
+  sportIds?: string[];
+  groupCapacity?: number | null;
+  insuranceStatus?: Insurance;
+  insuranceExpiry?: string | null;
+  detail?: Partial<CvDetailInput>;
+};
+export async function patchCv(id: string, p: CvPatch): Promise<{ changed: string[]; skippedDetail: boolean } | null> {
+  const old = await getCv(id);
+  if (!old) return null;
+  const hasDetail = await cvDetailAvailable();
+  const detail = hasDetail ? { ...detailFromRow(old), ...(p.detail ?? {}) } : undefined;
+  const input: CvInput = {
+    kind: old.kind,
+    name: old.name,
+    contactPerson: old.contact_person,
+    sportIds: p.sportIds ?? old.sport_ids,
+    town: old.town,
+    region: old.region,
+    postcode: old.postcode,
+    email: old.email,
+    phone: old.phone,
+    website: old.website,
+    qualifications: old.qualifications,
+    insuranceStatus: p.insuranceStatus ?? old.insurance_status,
+    insuranceExpiry: p.insuranceExpiry !== undefined ? p.insuranceExpiry : old.insurance_expiry ? isoDay(old.insurance_expiry) : null,
+    groupCapacity: p.groupCapacity !== undefined ? p.groupCapacity : old.group_capacity,
+    priceNote: old.price_note,
+    teachingStyle: old.teaching_style,
+    suitsNotes: old.suits_notes,
+    tags: old.tags,
+    vetting: old.vetting,
+    agreedToMatching: old.agreed_to_matching,
+    detail,
+  };
+  const r = await updateCv(id, input, null);
+  return r ? { changed: r.changed, skippedDetail: !hasDetail && Boolean(p.detail) } : null;
+}
+
 /** One-tap tag switch. Returns the new state, or null if nothing changed. Tag edits are not "contact". */
 export async function toggleTag(id: string, tag: CvTag, on: boolean): Promise<boolean | null> {
   const rows = await query(

@@ -19,6 +19,9 @@ import {
 import { PaymentBadge, TestBadge, Under18Badge } from "@/components/hq/Badges";
 import { InsuranceBadge, LeadBadge, TagBadge, insuranceState } from "@/components/hq/CvBadges";
 import { Checklist, CoachPanel, StudentPanel } from "@/components/hq/MatchSides";
+import PairWindow from "@/components/hq/PairWindow";
+import { buildPairView } from "@/lib/hq/pairServer";
+import { ROW_TITLE } from "@/lib/hq/pair";
 import { MatchStatusBadge } from "@/components/hq/Organiser";
 import MatchForm from "./MatchForm";
 import {
@@ -66,6 +69,17 @@ const FLASH: Record<string, { text: string; bad?: boolean }> = {
   m_dnu: { text: "The chosen club or coach is marked Do Not Use. Choose another one.", bad: true },
   m_closed: { text: "This match is already marked.", bad: true },
   m_missing: { text: "This match no longer exists.", bad: true },
+  m_pair: { text: "Matched is blocked while sport, level or age is Not met. Fix the row, or record a reason in the matching window below.", bad: true },
+  pair_saved: { text: "Row saved for this match." },
+  pair_reset: { text: "Row reset to the booking and the CV entry." },
+  pair_status: { text: "Status saved." },
+  pair_need_reason: { text: "Add a one-line reason first.", bad: true },
+  pair_override: { text: "Reason recorded. You can mark this as matched now." },
+  pair_override_gone: { text: "Override removed." },
+  pair_nothing: { text: "Nothing is blocked, so there's nothing to override." },
+  pair_nocv: { text: "Choose a club or coach first.", bad: true },
+  pair_cv: { text: "Saved for this match and on the CV entry." },
+  pair_cv_nodetail: { text: "Saved for this match. The coach details database update isn't applied yet, so only the other fields reached the CV entry." },
 };
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -103,6 +117,7 @@ export default async function MatchPage({
   ]);
   const chosenNotes = chosenCv ? await listCvNotes(chosenCv.id) : [];
   const chosenReply = chosenCv ? (shortlist.find((s) => s.cv_id === chosenCv.id)?.reply ?? null) : null;
+  const pairView = booking ? await buildPairView(m, booking, chosenCv, true) : null;
   const checklist =
     m.status === "draft" || m.status === "matched"
       ? buildChecklist({
@@ -115,6 +130,7 @@ export default async function MatchPage({
             ? { reply: chosenReply, groupCapacity: chosenCv.group_capacity, insurance: insuranceState(chosenCv) }
             : null,
           introMade: Boolean(m.intro_generated_at),
+          pairBlocked: pairView ? pairView.result.blockers.map((b) => ROW_TITLE[b]) : undefined,
         })
       : null;
   const todoCount = checklist ? checklist.filter((i) => !i.done).length : 0;
@@ -141,6 +157,8 @@ export default async function MatchPage({
   const keep = q.toString();
   const saved = first(sp.saved);
   const flash = saved ? FLASH[saved] : undefined;
+  const pairFlash = Boolean(saved && (saved.startsWith("pair") || saved === "m_pair"));
+  const pairBlocked = Boolean(pairView && pairView.result.blockers.length);
   const chosenDnu = (m.c_tags ?? []).includes("do_not_use");
   const hidden = (name: string, value: string) => <input type="hidden" name={name} value={value} />;
   const common = (
@@ -199,7 +217,7 @@ export default async function MatchPage({
             The chosen club or coach is now marked Do Not Use. Choose another one before you make the emails or mark it matched.
           </p>
         ) : null}
-        {flash ? (
+        {flash && !pairFlash ? (
           <p
             role="status"
             className={`mt-3 rounded-lg border px-3 py-2 text-sm ${
@@ -420,9 +438,15 @@ export default async function MatchPage({
             {m.status === "draft" ? (
               <form action={markMatchedAction} className="mt-3">
                 {common}
-                <button type="submit" className={primary} disabled={!m.c_name || chosenDnu}>
+                <button type="submit" className={primary} disabled={!m.c_name || chosenDnu || pairBlocked}>
                   Mark as matched
                 </button>
+                {pairBlocked ? (
+                  <p className="mt-1 text-sm font-semibold text-red-900">
+                    Blocked: {pairView?.result.blockers.map((b) => ROW_TITLE[b]).join(", ")} is Not met.{" "}
+                    <a href="#pair-override" className="underline">Fix it or record a reason</a>
+                  </p>
+                ) : null}
                 <p className="mt-1 text-sm text-slate-600">
                   {m.c_name && !chosenDnu
                     ? "The booking shows Matched and the club or coach's use count goes up. Nothing is sent."
@@ -472,6 +496,23 @@ export default async function MatchPage({
           </section>
         </div>
       </div>
+
+      {pairView ? (
+        <PairWindow
+          matchId={m.id}
+          q={keep}
+          r={pairView.result}
+          editable={m.status === "draft" || m.status === "matched"}
+          hasDetail={pairView.hasDetail}
+          cvName={chosenCv ? chosenCv.name : null}
+          medical={{
+            text: m.pair.sensitive?.student ?? "",
+            access: m.pair.sensitive?.coachAccess ?? chosenCv?.accommodates_access ?? "",
+            notes: m.pair.sensitive?.coachNotes ?? chosenCv?.access_notes ?? "",
+          }}
+          flash={flash && pairFlash ? flash : null}
+        />
+      ) : null}
     </div>
   );
 }

@@ -40,6 +40,13 @@ const LABEL: Record<HqAction, string> = {
   match_undone: "Moved a match back to draft",
   match_cancelled: "Cancelled a match",
   matches_exported: "Downloaded the completion log (CSV)",
+  pair_row_saved: "Edited a row in the matching window",
+  pair_row_reset: "Reset a row in the matching window",
+  pair_status_set: "Set a matching row's status by hand",
+  pair_override_set: "Overrode a blocked match, with a reason",
+  pair_override_cleared: "Removed a match override",
+  pair_medical_saved: "Saved the private medical row (details not logged)",
+  pair_cv_updated: "Updated a CV entry from a match",
 };
 
 const when = new Intl.DateTimeFormat("en-GB", {

@@ -44,7 +44,14 @@ export type HqAction =
   | "match_completed"
   | "match_undone"
   | "match_cancelled"
-  | "matches_exported";
+  | "matches_exported"
+  | "pair_row_saved"
+  | "pair_row_reset"
+  | "pair_status_set"
+  | "pair_override_set"
+  | "pair_override_cleared"
+  | "pair_medical_saved"
+  | "pair_cv_updated";
 
 export type HqLogEntry = { at: string; action: HqAction; who: string; detail?: string | null };
 export type LogExtra = { card?: string; entityType?: string; entityId?: string; detail?: string };

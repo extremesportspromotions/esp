@@ -24,6 +24,7 @@ import {
   undoMatched,
   type Reply,
 } from "@/lib/hq/organiser";
+import { pairBlockers } from "@/lib/hq/pairServer";
 import { buildTemplates, sportWord, type Templates } from "@/lib/hq/templates";
 import { sports } from "@/data/sports";
 
@@ -191,6 +192,8 @@ export async function chooseClubAction(formData: FormData): Promise<void> {
 export async function markMatchedAction(formData: FormData): Promise<void> {
   await requireOwner();
   const id = str(formData, "id", 40);
+  // Stage 5C: a red sport, level or age row blocks Matched unless Matthew has recorded an override reason.
+  if ((await pairBlockers(id)).length) redirect(back(formData, id, "m_pair", "pair"));
   const r = await markMatched(id);
   if (!r.ok) redirect(back(formData, id, `m_${r.why}`, "status"));
   const m = await getMatch(id);

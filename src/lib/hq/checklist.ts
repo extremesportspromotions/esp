@@ -21,6 +21,8 @@ export type ChecklistInput = {
     insurance: { label: string; tone: "ok" | "warn" | "bad" | "none" };
   };
   introMade: boolean;
+  /** Stage 5C: names of the sport, level or age rows that are Not met and not overridden. */
+  pairBlocked?: string[];
 };
 
 export type ChecklistItem = { id: string; label: string; done: boolean; detail?: string; href?: string };
@@ -100,6 +102,15 @@ export function buildChecklist(i: ChecklistInput): ChecklistItem[] {
       done: cap != null && cap >= size,
       detail: !i.chosen ? "Choose a club or coach first." : cap == null ? "Their group size is not recorded on their CV." : cap < size ? `They take up to ${cap}, and the group is ${size}.` : undefined,
       href: "#coach",
+    });
+  }
+  if (i.pairBlocked !== undefined && i.chosen) {
+    items.push({
+      id: "pair",
+      label: "Sport, level and age agree",
+      done: i.pairBlocked.length === 0,
+      detail: i.pairBlocked.length ? `Not met: ${i.pairBlocked.join(", ")}. See the matching window below.` : undefined,
+      href: "#pair",
     });
   }
   items.push(

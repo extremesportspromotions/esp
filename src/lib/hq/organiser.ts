@@ -3,6 +3,7 @@ import { withoutHealthLines } from "@/lib/hq/healthText";
 import { query, transaction } from "@/lib/db";
 import { isUuid, setStatus, type BookingKind, type BookingStatus, type PaymentStatus } from "@/lib/hq/bookings";
 import { geocode, markUsed, type CvKind, type CvTag, type Insurance, type Vetting } from "@/lib/hq/cvbank";
+import { cleanEdits, type Edits } from "@/lib/hq/pair";
 
 /**
  * Card 1, Section 3: Organiser. Links a Booking Inbox entry to CV Bank clubs and coaches.
@@ -160,6 +161,8 @@ export type MatchRow = {
   cv_id: string | null;
   status: MatchStatus;
   form: MatchForm;
+  /** Stage 5C: the matching window's edits, kept inside the same form JSON but never sent to the match form's browser code. */
+  pair: Edits;
   created_at: Date;
   updated_at: Date;
   intro_generated_at: Date | null;
@@ -196,7 +199,7 @@ const MATCH_FROM = `hq_c1_matches m JOIN hq_c1_bookings b ON b.id = m.booking_id
 export async function getMatch(id: string): Promise<MatchRow | null> {
   if (!isUuid(id)) return null;
   const [r] = await query<MatchRow>(`SELECT ${MATCH_COLS} FROM ${MATCH_FROM} WHERE m.id = $1`, [id]);
-  return r ? { ...r, form: cleanForm(r.form) } : null;
+  return r ? { ...r, form: cleanForm(r.form), pair: cleanEdits((r.form as Record<string, unknown> | null)?.pair) } : null;
 }
 
 export type OpenMatch = {
@@ -399,9 +402,22 @@ export async function saveForm(id: string, next: MatchForm): Promise<string[] | 
   if (!m || m.status === "complete" || m.status === "cancelled") return null;
   const changed = (Object.keys(FORM_LABEL) as (keyof MatchForm)[]).filter((k) => m.form[k] !== next[k]).map((k) => FORM_LABEL[k]);
   if (changed.length) {
-    await query("UPDATE hq_c1_matches SET form = $2, updated_at = now() WHERE id = $1", [id, JSON.stringify(next)]);
+    // Stage 5C: the matching window's "pair" block sits beside the form fields and must survive a form save.
+    await query(
+      "UPDATE hq_c1_matches SET form = $2::jsonb || CASE WHEN form ? 'pair' THEN jsonb_build_object('pair', form -> 'pair') ELSE '{}'::jsonb END, updated_at = now() WHERE id = $1",
+      [id, JSON.stringify(next)],
+    );
   }
   return changed;
+}
+
+/** Stage 5C: saves the matching window's edits (inside the existing form JSON). Returns false if the match is closed. */
+export async function savePair(id: string, edits: Edits): Promise<boolean> {
+  const rows = await query(
+    "UPDATE hq_c1_matches SET form = jsonb_set(coalesce(form, '{}'::jsonb), '{pair}', $2::jsonb, true), updated_at = now() WHERE id = $1 AND status IN ('draft', 'matched') RETURNING id",
+    [id, JSON.stringify(cleanEdits(edits))],
+  );
+  return rows.length > 0;
 }
 
 export type ShortlistResult = "added" | "already" | "dnu" | "closed" | "missing";
