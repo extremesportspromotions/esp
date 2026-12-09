@@ -379,7 +379,7 @@ export async function addTestData(): Promise<number> {
       {
         kind: "club", name: "Test data – Skyline Skydiving Club", contactPerson: "Test Person", sportIds: ["skydiving"],
         town: "Hinton-in-the-Hedges", region: "Northamptonshire", postcode: "", email: "test.skyline@example.com",
-        phone: "01234 000001", website: "https://example.com", qualifications: "Test data: British Skydiving affiliated (example)",
+        phone: "01234 000001", website: "https://example.com", qualifications: "Test data: example qualification",
         insuranceStatus: "confirmed", insuranceExpiry: null, groupCapacity: 12, priceNote: "Test data: tandem price on request",
         teachingStyle: "Calm, step by step (test)", suitsNotes: "First-timers and small groups (test)",
         tags: ["preferred", "verified", "available"], vetting: "vetted_cv", agreedToMatching: true,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
-import { callerHash, requireOwner } from "@/lib/hq/auth";
+import { callerHash, isOwner, requireOwner } from "@/lib/hq/auth";
 import {
   BOOKING_STATUSES,
   KIND_LABEL,
@@ -20,7 +20,10 @@ import { addNoteAction, setStatusAction } from "../actions";
 export const dynamic = "force-dynamic";
 
 // No customer details in the tab title or the address bar.
-export const metadata: Metadata = { title: "Booking – ESP HQ" };
+// Signed out, the 404 must carry no HQ wording, so the title is only set for the owner.
+export async function generateMetadata(): Promise<Metadata> {
+  return (await isOwner()) ? { title: "Booking – ESP HQ" } : {};
+}
 
 function Row({ k, v }: { k: string; v: React.ReactNode }) {
   return (

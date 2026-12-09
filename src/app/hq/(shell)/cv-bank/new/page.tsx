@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
-import { requireOwner } from "@/lib/hq/auth";
+import { isOwner, requireOwner } from "@/lib/hq/auth";
 import { HQ_SPORTS } from "@/lib/hq/bookings";
 import { TAGS, TAG_LABEL } from "@/lib/hq/cvbank";
 import { cvUploadsEnabled } from "@/lib/hq/cvFiles";
@@ -10,7 +10,10 @@ import CvForm, { EMPTY_CV } from "../CvForm";
 import { addCvAction } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Add a CV – ESP HQ" };
+// Signed out, the 404 must carry no HQ wording, so the title is only set for the owner.
+export async function generateMetadata(): Promise<Metadata> {
+  return (await isOwner()) ? { title: "Add a CV – ESP HQ" } : {};
+}
 
 export default async function NewCv() {
   await requireOwner();

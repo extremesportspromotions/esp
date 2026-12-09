@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
-import { requireOwner } from "@/lib/hq/auth";
+import { isOwner, requireOwner } from "@/lib/hq/auth";
 import { dueForDeletion } from "@/lib/hq/bookings";
 import { KIND_LABEL, cvSportLabels, cvsDueForDeletion } from "@/lib/hq/cvbank";
 import { ukDay } from "@/lib/hq/format";
@@ -10,7 +10,10 @@ import { TestBadge } from "@/components/hq/Badges";
 import { keepCvAction } from "../cv-bank/actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Due for deletion – ESP HQ" };
+// Signed out, the 404 must carry no HQ wording, so the title is only set for the owner.
+export async function generateMetadata(): Promise<Metadata> {
+  return (await isOwner()) ? { title: "Due for deletion – ESP HQ" } : {};
+}
 
 const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
 const SAVED: Record<string, string> = { kept: "Kept for 24 more months.", deleted: "Entry deleted for good." };
