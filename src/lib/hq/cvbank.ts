@@ -182,7 +182,8 @@ export async function listCvs(f: CvFilters): Promise<CvRow[]> {
                  OR c.qualifications ILIKE ${k} OR c.suits_notes ILIKE ${k} OR c.teaching_style ILIKE ${k}
                  OR EXISTS (SELECT 1 FROM hq_c1_cv_notes n WHERE n.cv_id = c.id AND n.text ILIKE ${k}))`);
   }
-  if (f.sport) where.push(`${p(f.sport)} = ANY (c.sport_ids)`);
+  if (f.sport === "none") where.push("coalesce(cardinality(c.sport_ids), 0) = 0");
+  else if (f.sport) where.push(`${p(f.sport)} = ANY (c.sport_ids)`);
   if (f.loc) {
     const k = p(like(f.loc));
     where.push(`(c.town ILIKE ${k} OR c.region ILIKE ${k} OR c.postcode ILIKE ${k} OR c.name ILIKE ${k})`);
@@ -216,6 +217,24 @@ export async function cvCounts(): Promise<{ total: number; due: number; test: nu
             count(*) FILTER (WHERE is_test)::int AS test FROM hq_c1_cvs`,
   );
   return r;
+}
+
+export type SportCount = { sport_id: string; total: number; vetted: number; leads: number; dnu: number };
+
+/** How many entries cover each sport (an entry covering several sports counts under each), plus those with no sport set. Read only. */
+export async function cvSportCounts(): Promise<{ bySport: SportCount[]; none: number }> {
+  const [bySport, [none]] = await Promise.all([
+    query<SportCount>(
+      `SELECT s.sport AS sport_id, count(*)::int AS total,
+              count(*) FILTER (WHERE c.vetting = 'vetted_cv')::int AS vetted,
+              count(*) FILTER (WHERE c.vetting = 'unvetted_lead')::int AS leads,
+              count(*) FILTER (WHERE 'do_not_use' = ANY (c.tags))::int AS dnu
+         FROM hq_c1_cvs c CROSS JOIN LATERAL unnest(c.sport_ids) AS s(sport)
+        GROUP BY s.sport`,
+    ),
+    query<{ n: number }>("SELECT count(*)::int AS n FROM hq_c1_cvs WHERE coalesce(cardinality(sport_ids), 0) = 0"),
+  ]);
+  return { bySport, none: none?.n ?? 0 };
 }
 
 export async function getCv(id: string): Promise<CvRow | null> {

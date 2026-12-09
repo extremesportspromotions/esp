@@ -24,7 +24,7 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
   await requireOwner();
   const sp = await searchParams;
   const inboxParams: InboxParams = { f: first(sp.f), q: first(sp.q), sport: first(sp.sport), paid: first(sp.paid) };
-  const cvKeys = ["cq", "csport", "cloc", "ctags", "cvet", "ckind", "cdue", "cnear", "cmiles", "csort", "cv"] as const;
+  const cvKeys = ["cq", "csport", "cloc", "ctags", "cvet", "ckind", "cdue", "cnear", "cmiles", "csort", "cgroup", "cv"] as const;
   const cvParams: CvParams = Object.fromEntries(cvKeys.map((k) => [k, first(sp[k])]));
   return (
     <div className="space-y-6">

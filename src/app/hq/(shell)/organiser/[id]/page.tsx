@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
 import { isOwner, requireOwner } from "@/lib/hq/auth";
-import { HQ_SPORTS, KIND_LABEL as BOOKING_KIND_LABEL } from "@/lib/hq/bookings";
-import { KIND_LABEL, cvSportLabels } from "@/lib/hq/cvbank";
+import { HQ_SPORTS, KIND_LABEL as BOOKING_KIND_LABEL, getBooking } from "@/lib/hq/bookings";
+import { KIND_LABEL, cvSportLabels, cvSportCounts, getCv, listCvNotes } from "@/lib/hq/cvbank";
+import { buildChecklist } from "@/lib/hq/checklist";
 import { ukWhen, pounds } from "@/lib/hq/format";
 import {
   MATCH_STATUS_LABEL,
@@ -16,7 +17,8 @@ import {
   type FindResult,
 } from "@/lib/hq/organiser";
 import { PaymentBadge, TestBadge, Under18Badge } from "@/components/hq/Badges";
-import { InsuranceBadge, LeadBadge, TagBadge } from "@/components/hq/CvBadges";
+import { InsuranceBadge, LeadBadge, TagBadge, insuranceState } from "@/components/hq/CvBadges";
+import { Checklist, CoachPanel, StudentPanel } from "@/components/hq/MatchSides";
 import { MatchStatusBadge } from "@/components/hq/Organiser";
 import MatchForm from "./MatchForm";
 import {
@@ -93,6 +95,30 @@ export default async function MatchPage({
   const miles = MILES.includes(milesN) ? milesN : null;
   const leads = first(sp.leads) === "1";
   const shortlist = await listShortlist(m.id);
+  // Stage 5A: both sides of the match and the checklist. Reads only.
+  const [booking, chosenCv, sportCounts] = await Promise.all([
+    getBooking(m.booking_id),
+    m.cv_id ? getCv(m.cv_id) : Promise.resolve(null),
+    cvSportCounts(),
+  ]);
+  const chosenNotes = chosenCv ? await listCvNotes(chosenCv.id) : [];
+  const chosenReply = chosenCv ? (shortlist.find((s) => s.cv_id === chosenCv.id)?.reply ?? null) : null;
+  const checklist =
+    m.status === "draft" || m.status === "matched"
+      ? buildChecklist({
+          status: m.status,
+          paymentStatus: m.payment_status,
+          sportId: m.sport_id,
+          form: m.form,
+          shortlisted: shortlist.length,
+          chosen: chosenCv
+            ? { reply: chosenReply, groupCapacity: chosenCv.group_capacity, insurance: insuranceState(chosenCv) }
+            : null,
+          introMade: Boolean(m.intro_generated_at),
+        })
+      : null;
+  const todoCount = checklist ? checklist.filter((i) => !i.done).length : 0;
+  const countFor = (id: string) => sportCounts.bySport.find((c) => c.sport_id === id)?.total ?? 0;
   let found: FindResult | null = null;
   if (open) {
     found = await findClubs({
@@ -142,6 +168,11 @@ export default async function MatchPage({
           <PaymentBadge s={m.payment_status} />
           {m.form.under18 ? <Under18Badge /> : null}
           {m.is_test ? <TestBadge /> : null}
+          {checklist ? (
+            <a href="#todo" className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+              {todoCount ? `${todoCount} ${todoCount === 1 ? "thing" : "things"} to sort` : "All done"}
+            </a>
+          ) : null}
         </div>
         <dl className="mt-3 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1 text-sm">
           <dt className="text-slate-500">Match fee</dt>
@@ -180,6 +211,20 @@ export default async function MatchPage({
         ) : null}
       </div>
 
+      {checklist ? <Checklist items={checklist} /> : null}
+
+      {booking ? (
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <StudentPanel b={booking} form={m.form} isTest={m.b_is_test} />
+          <CoachPanel
+            cv={chosenCv}
+            notes={chosenNotes}
+            deleted={!chosenCv && m.cv_id === null && m.status !== "draft"}
+            reply={chosenReply ? REPLY_LABEL[chosenReply] : null}
+          />
+        </div>
+      ) : null}
+
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-4">
           {found ? (
@@ -195,7 +240,7 @@ export default async function MatchPage({
                 <select id="f-sport" name="sport" defaultValue={sport} className={field}>
                   <option value="">Any sport</option>
                   {HQ_SPORTS.map((s) => (
-                    <option key={s.id} value={s.id}>{s.label}</option>
+                    <option key={s.id} value={s.id}>{countFor(s.id) ? `${s.label} (${countFor(s.id)})` : s.label}</option>
                   ))}
                 </select>
                 <label className="text-sm font-semibold text-slate-700" htmlFor="f-loc">Town or postcode</label>
