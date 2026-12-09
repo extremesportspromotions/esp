@@ -207,6 +207,12 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
+      h: "Where we store your details",
+      body: [
+        "Your enquiry details are stored securely in a database run by Neon, kept on servers in London, UK.",
+      ],
+    },
+    {
       h: "Cookies",
       body: [
         "We don't use advertising or tracking cookies. Stripe sets cookies on its checkout pages to keep payments secure. Awin may set a cookie when you click an affiliate link, so the purchase can be tracked.",
