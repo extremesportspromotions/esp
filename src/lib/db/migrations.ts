@@ -170,4 +170,42 @@ CREATE TABLE IF NOT EXISTS hq_c1_cv_notes (
 CREATE INDEX IF NOT EXISTS hq_c1_cv_notes_cv_idx ON hq_c1_cv_notes (cv_id, at DESC);
 `,
   },
+  {
+    id: "0004_c1_organiser",
+    sql: `
+-- Card 1, Section 3: Organiser. A match links one booking to the clubs and coaches on its shortlist and,
+-- once chosen, to one of them. Deleting a booking (only ever after Matthew's OK) removes its matches too.
+-- No email text is stored: templates are rebuilt from the saved form each time.
+CREATE TABLE IF NOT EXISTS hq_c1_matches (
+  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  booking_id         uuid NOT NULL REFERENCES hq_c1_bookings (id) ON DELETE CASCADE,
+  cv_id              uuid REFERENCES hq_c1_cvs (id) ON DELETE SET NULL,   -- the chosen club or coach
+  status             text NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','matched','complete','cancelled')),
+  form               jsonb NOT NULL DEFAULT '{}'::jsonb,                    -- saved progress (customer snapshot, dates, needs)
+  created_at         timestamptz NOT NULL DEFAULT now(),
+  updated_at         timestamptz NOT NULL DEFAULT now(),
+  intro_generated_at timestamptz,
+  matched_at         timestamptz,
+  completed_at       timestamptz,
+  cancelled_at       timestamptz,
+  completion_note    text NOT NULL DEFAULT '',
+  is_test            boolean NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS hq_c1_matches_booking_idx ON hq_c1_matches (booking_id);
+CREATE INDEX IF NOT EXISTS hq_c1_matches_status_idx ON hq_c1_matches (status, updated_at DESC);
+CREATE INDEX IF NOT EXISTS hq_c1_matches_matched_idx ON hq_c1_matches (matched_at DESC);
+-- At most one open (draft or matched) match per booking. Finished or cancelled ones stay as history.
+CREATE UNIQUE INDEX IF NOT EXISTS hq_c1_matches_one_open_idx ON hq_c1_matches (booking_id) WHERE status IN ('draft','matched');
+
+-- The shortlist: one or more clubs or coaches being considered for a match, with their reply.
+CREATE TABLE IF NOT EXISTS hq_c1_match_shortlist (
+  match_id  uuid NOT NULL REFERENCES hq_c1_matches (id) ON DELETE CASCADE,
+  cv_id     uuid NOT NULL REFERENCES hq_c1_cvs (id) ON DELETE CASCADE,
+  added_at  timestamptz NOT NULL DEFAULT now(),
+  reply     text NOT NULL DEFAULT 'shortlisted' CHECK (reply IN ('shortlisted','asked','yes','no')),
+  PRIMARY KEY (match_id, cv_id)
+);
+CREATE INDEX IF NOT EXISTS hq_c1_match_shortlist_cv_idx ON hq_c1_match_shortlist (cv_id);
+`,
+  },
 ];

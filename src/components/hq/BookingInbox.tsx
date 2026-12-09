@@ -168,6 +168,11 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
                     <PaymentBadge s={b.payment_status} />
                     {b.under_18 ? <Under18Badge /> : null}
                     {b.is_test ? <TestBadge /> : null}
+                    {b.open_match === "draft" ? (
+                      <span className="inline-flex items-center rounded-full border border-[#C9A96A] bg-white px-2.5 py-0.5 text-xs font-bold text-[#0E2141]">
+                        Draft match in progress
+                      </span>
+                    ) : null}
                   </div>
                   <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
                     <dt className="text-slate-500">Who</dt>

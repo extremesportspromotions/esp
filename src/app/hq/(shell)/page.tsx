@@ -6,6 +6,7 @@ import { unseenCount } from "@/lib/hq/bookings";
 import { HQ_CARDS } from "@/lib/hq/cards";
 import BookingInbox, { type InboxParams } from "@/components/hq/BookingInbox";
 import CvBank, { type CvParams } from "@/components/hq/CvBank";
+import Organiser from "@/components/hq/Organiser";
 
 export const dynamic = "force-dynamic";
 
@@ -72,6 +73,8 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
                     <BookingInbox params={inboxParams} />
                   ) : s.id === "s2-cv-bank" ? (
                     <CvBank params={cvParams} />
+                  ) : s.id === "s3-organiser" ? (
+                    <Organiser />
                   ) : (
                     <>
                       <p className="text-base text-slate-700">{s.empty}</p>

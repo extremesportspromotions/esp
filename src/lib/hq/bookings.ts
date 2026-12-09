@@ -134,6 +134,7 @@ export type BookingRow = {
   is_test: boolean;
   retain_until: Date;
   has_session: boolean;
+  open_match: "draft" | "matched" | null; // Organiser work on this booking, if any
 };
 
 export type InboxFilter = "all" | "today" | "unpaid" | "action" | "due";
@@ -156,7 +157,8 @@ const WHERE: Record<InboxFilter, string> = {
   due: "b.retain_until < now()",
 };
 
-const COLS = `b.*, EXISTS (SELECT 1 FROM hq_c1_booking_payments p WHERE p.ref = b.ref) AS has_session`;
+const COLS = `b.*, EXISTS (SELECT 1 FROM hq_c1_booking_payments p WHERE p.ref = b.ref) AS has_session,
+  (SELECT m.status FROM hq_c1_matches m WHERE m.booking_id = b.id AND m.status IN ('draft','matched') LIMIT 1) AS open_match`;
 
 export async function listBookings(f: InboxFilter, search: string, sport: string): Promise<BookingRow[]> {
   const params: unknown[] = [];

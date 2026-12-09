@@ -8,6 +8,7 @@ import { KIND_LABEL, cvSportLabels, cvsDueForDeletion } from "@/lib/hq/cvbank";
 import { ukDay } from "@/lib/hq/format";
 import { TestBadge } from "@/components/hq/Badges";
 import { keepCvAction } from "../cv-bank/actions";
+import { matchCountsFor } from "@/lib/hq/organiser";
 
 export const dynamic = "force-dynamic";
 // Signed out, the 404 must carry no HQ wording, so the title is only set for the owner.
@@ -27,6 +28,7 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
   if (!dbConfigured()) notFound();
   const { saved } = await searchParams;
   const [bookings, cvs] = await Promise.all([dueForDeletion(), cvsDueForDeletion()]);
+  const matches = await matchCountsFor(bookings.map((b) => b.id));
   return (
     <div className="space-y-4">
       <Link href="/hq" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
@@ -91,6 +93,7 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
         </h2>
         <p className="mt-1 text-sm text-slate-600">
           Bookings kept longer than 12 months since the last contact. Tell your builder which ones to remove, and they&apos;ll do it only after your OK.
+          A booking&apos;s Organiser matches and completion log entries go with it.
         </p>
         {bookings.length === 0 ? (
           <p className="mt-3 text-base text-slate-600">Nothing due.</p>
@@ -104,6 +107,11 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
                 <p className="text-sm text-slate-600">
                   {b.sport_label || "Sport not chosen"} · keep until <span className="font-semibold text-red-800">{ukDay(b.retain_until)}</span>
                 </p>
+                {matches[b.id] ? (
+                  <p className="text-sm text-slate-600">
+                    Plus {matches[b.id]} Organiser match{matches[b.id] === 1 ? "" : "es"}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

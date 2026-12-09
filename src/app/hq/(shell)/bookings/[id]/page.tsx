@@ -16,6 +16,7 @@ import { ago, pounds, ukDay, ukWhen } from "@/lib/hq/format";
 import { logAction } from "@/lib/hq/log";
 import { PaymentBadge, StatusBadge, TestBadge, Under18Badge } from "@/components/hq/Badges";
 import { addNoteAction, setStatusAction } from "../actions";
+import { startMatchAction } from "../../organiser/actions";
 
 export const dynamic = "force-dynamic";
 
@@ -148,6 +149,32 @@ export default async function BookingDetail({
         </div>
 
         <div className="space-y-4">
+          <section className={box} aria-labelledby="org-h">
+            <h2 id="org-h" className={h2}>Organiser</h2>
+            {b.open_match ? (
+              <>
+                <p className="mt-2 text-base text-slate-700">
+                  {b.open_match === "draft" ? "Draft match in progress." : "Matched. Mark it complete in the Organiser when it's done."}
+                </p>
+                <form action={startMatchAction} className="mt-3">
+                  <input type="hidden" name="booking" value={b.id} />
+                  <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A]">
+                    {b.open_match === "draft" ? "Resume match" : "Open match"}
+                  </button>
+                </form>
+              </>
+            ) : b.status === "complete" ? (
+              <p className="mt-2 text-base text-slate-700">This booking is complete. See the completion log.</p>
+            ) : (
+              <form action={startMatchAction} className="mt-3">
+                <input type="hidden" name="booking" value={b.id} />
+                <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A]">
+                  Start match
+                </button>
+              </form>
+            )}
+          </section>
+
           <section className={box} aria-labelledby="status">
             <h2 id="status" className={h2}>Status</h2>
             <form action={setStatusAction} className="mt-3 space-y-3">

@@ -29,7 +29,7 @@ export const HQ_CARDS: HqCard[] = [
         label: "Organiser",
         short: "Organiser",
         empty: "Pick a booking, find a club, fill the match form and copy the introduction email. Nothing is sent from here.",
-        stage: "Arrives in Stage 4",
+        stage: "Live",
       },
     ],
   },

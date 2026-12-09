@@ -27,6 +27,19 @@ const LABEL: Record<HqAction, string> = {
   cv_deleted: "Deleted a CV Bank entry",
   cv_exported: "Downloaded the CV Bank (CSV)",
   cv_test_data_added: "Added Test data to the CV Bank (preview only)",
+  match_started: "Started a match in the Organiser",
+  match_saved: "Saved a match form",
+  match_shortlist_added: "Added a club or coach to a shortlist",
+  match_shortlist_removed: "Removed a club or coach from a shortlist",
+  match_reply_changed: "Changed a shortlist reply",
+  match_club_chosen: "Chose a club or coach for a match",
+  template_generated: "Made the introduction emails (not sent)",
+  template_copied: "Copied an introduction email",
+  match_marked: "Marked a booking as matched",
+  match_completed: "Marked a match complete",
+  match_undone: "Moved a match back to draft",
+  match_cancelled: "Cancelled a match",
+  matches_exported: "Downloaded the completion log (CSV)",
 };
 
 const when = new Intl.DateTimeFormat("en-GB", {
