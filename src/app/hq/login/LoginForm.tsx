@@ -35,6 +35,13 @@ export default function LoginForm() {
           </button>
         </div>
       </div>
+      <label htmlFor="keep" className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700">
+        <input id="keep" name="keep" type="checkbox" className="h-6 w-6 shrink-0 accent-[#0E2141]" />
+        <span>
+          Keep me signed in on this phone
+          <span className="block text-xs font-normal text-slate-600">30 days. Leave this off on a shared computer.</span>
+        </span>
+      </label>
       {state?.error ? (
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-medium text-red-800">
           {state.error}

@@ -19,8 +19,12 @@ export default async function HqShellLayout({ children }: { children: React.Reac
           <Link href="/hq" className="flex min-h-11 items-center text-lg font-extrabold tracking-wide">
             ESP HQ
           </Link>
-          <nav className="flex items-center gap-2 text-sm font-semibold">
-            <Link href="/hq/activity" className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10">
+          <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-2">
+            {/* Plain link to the public home page, same tab. The HQ session cookie is untouched, so /hq is still signed in on return. */}
+            <Link href="/" prefetch={false} className="flex min-h-11 items-center rounded-lg px-2.5 hover:bg-white/10 sm:px-3">
+              Website
+            </Link>
+            <Link href="/hq/activity" className="flex min-h-11 items-center rounded-lg px-2.5 hover:bg-white/10 sm:px-3">
               Activity
             </Link>
             <form action={logoutAction}>

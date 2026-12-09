@@ -10,7 +10,7 @@ const LABEL: Record<HqAction, string> = {
   login_fail: "Wrong passphrase",
   login_locked: "Blocked (too many tries)",
   logout: "Signed out",
-  logout_all: "Signed out everywhere",
+  logout_all: "Signed out all devices",
   booking_viewed: "Opened a booking",
   booking_status_changed: "Changed a booking's status",
   booking_note_added: "Added a booking note",
@@ -64,7 +64,8 @@ export default async function HqActivity() {
             <li key={`${r.at}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
               <span className="font-semibold text-slate-900">
                 {LABEL[r.action] ?? r.action}
-                {r.detail ? <span className="ml-2 font-normal text-slate-600">{r.detail}</span> : null}
+                {r.detail ? " " : null}
+                {r.detail ? <span className="ml-2 font-normal text-slate-600">{r.action === "login_ok" ? `(${r.detail})` : r.detail}</span> : null}
               </span>
               <span className="text-sm text-slate-600">
                 <time dateTime={r.at}>{when.format(new Date(r.at))}</time> (UK time) · from {r.who}
@@ -75,9 +76,9 @@ export default async function HqActivity() {
       )}
       {dbConfigured() ? (
         <form action={logoutEverywhereAction} className="mt-6 border-t border-slate-100 pt-4">
-          <p className="text-sm text-slate-600">Lost a phone, or signed in somewhere you shouldn&apos;t have? This signs out every device.</p>
+          <p className="text-sm text-slate-600">Lost a phone, or signed in somewhere you shouldn&apos;t have? This signs out every device, including any kept signed in for 30 days.</p>
           <button type="submit" className="mt-2 min-h-11 rounded-lg border border-red-300 bg-white px-4 text-sm font-bold text-red-800 hover:bg-red-50">
-            Sign out everywhere
+            Sign out all devices
           </button>
         </form>
       ) : null}

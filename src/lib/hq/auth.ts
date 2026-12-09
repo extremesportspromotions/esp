@@ -8,8 +8,10 @@ import { dbConfigured, query } from "@/lib/db";
  * ESP HQ sign-in (Stage 1).
  *
  * - One owner, one passphrase. Only a scrypt HASH is held, in the HQ_PASSPHRASE_HASH env var.
- * - The session is a signed, stateless cookie (HMAC-SHA256 with HQ_SESSION_SECRET): httpOnly, secure,
- *   sameSite=strict, scoped to /hq so it is never sent to the public site.
+ * - The session is a signed cookie (HMAC-SHA256 with HQ_SESSION_SECRET): httpOnly, secure,
+ *   sameSite=lax, scoped to /hq so it is never sent to the public site.
+ * - Length: 12 hours by default. If "Keep me signed in on this phone" is ticked, a fixed 30 days from sign-in
+ *   (no renewal on use, so 30 days is also the hard cap). Both are enforced by the cookie AND by the hq_sessions row.
  * - If either env var is missing, HQ does not exist: every /hq route returns 404 (so merging this code
  *   to production changes nothing until Matthew's passphrase is set).
  *
@@ -25,6 +27,7 @@ import { dbConfigured, query } from "@/lib/db";
 
 export const SESSION_COOKIE = "hq_session";
 export const SESSION_SECONDS = 12 * 60 * 60;
+export const SESSION_KEEP_SECONDS = 30 * 24 * 60 * 60;
 export const LOCK_AFTER_FAILS = 5;
 export const LOCK_MS = 15 * 60_000;
 export const FAIL_DELAY_MS = 1200;
@@ -100,9 +103,10 @@ const revoked = new Set<string>();
 
 const sidHash = (sid: string) => createHash("sha256").update(sid).digest("hex");
 
-export async function createSession(): Promise<void> {
+export async function createSession(keep = false): Promise<void> {
   const now = Math.floor(Date.now() / 1000);
-  const session: Session = { sid: b64u(randomBytes(32)), iat: now, exp: now + SESSION_SECONDS };
+  const seconds = keep ? SESSION_KEEP_SECONDS : SESSION_SECONDS;
+  const session: Session = { sid: b64u(randomBytes(32)), iat: now, exp: now + seconds };
   if (dbConfigured()) {
     const ua = ((await headers()).get("user-agent") ?? "").slice(0, 60);
     await query(
@@ -115,9 +119,9 @@ export async function createSession(): Promise<void> {
   jar.set(SESSION_COOKIE, `v1.${payload}.${sign(`v1.${payload}`)}`, {
     httpOnly: true,
     secure: true,
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/hq",
-    maxAge: SESSION_SECONDS,
+    maxAge: seconds,
   });
 }
 
@@ -132,7 +136,7 @@ export async function destroySession(): Promise<void> {
       );
     }
   }
-  jar.set(SESSION_COOKIE, "", { httpOnly: true, secure: true, sameSite: "strict", path: "/hq", maxAge: 0 });
+  jar.set(SESSION_COOKIE, "", { httpOnly: true, secure: true, sameSite: "lax", path: "/hq", maxAge: 0 });
 }
 
 /** Signs out every device (all sessions), for example if a phone is lost. Database mode only. */

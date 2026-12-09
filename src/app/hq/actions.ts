@@ -35,8 +35,9 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
     const passphrase = typeof raw === "string" ? raw : "";
     if (await verifyPassphrase(passphrase)) {
       await clearFails(who);
-      await createSession();
-      await logAction("login_ok", who);
+      const keep = formData.get("keep") === "on";
+      await createSession(keep);
+      await logAction("login_ok", who, keep ? { detail: "kept signed in 30 days" } : undefined);
       ok = true;
     }
   } catch {
@@ -68,7 +69,7 @@ export async function logoutAction(): Promise<void> {
   redirect("/hq/login");
 }
 
-/** Signs out every phone and computer, including this one. */
+/** Signs out every phone and computer, including this one (kept-signed-in sessions too). */
 export async function logoutEverywhereAction(): Promise<void> {
   await requireOwner();
   const who = await callerHash();
