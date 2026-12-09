@@ -114,4 +114,60 @@ CREATE TABLE IF NOT EXISTS hq_c1_booking_notes (
 CREATE INDEX IF NOT EXISTS hq_c1_booking_notes_booking_idx ON hq_c1_booking_notes (booking_id, at DESC);
 `,
   },
+  {
+    id: "0003_c1_cvbank",
+    sql: `
+-- Card 1, Section 2: CV Bank. Starts empty: no import from clubs.json or anywhere else.
+CREATE TABLE IF NOT EXISTS hq_c1_cvs (
+  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at         timestamptz NOT NULL DEFAULT now(),
+  updated_at         timestamptz NOT NULL DEFAULT now(),
+  kind               text NOT NULL CHECK (kind IN ('club','coach')),
+  name               text NOT NULL,
+  contact_person     text NOT NULL DEFAULT '',
+  sport_ids          text[] NOT NULL DEFAULT '{}',
+  town               text NOT NULL DEFAULT '',
+  region             text NOT NULL DEFAULT '',
+  postcode           text NOT NULL DEFAULT '',
+  lat                double precision,
+  lng                double precision,
+  email              text NOT NULL DEFAULT '',
+  phone              text NOT NULL DEFAULT '',
+  website            text NOT NULL DEFAULT '',
+  qualifications     text NOT NULL DEFAULT '',
+  insurance_status   text NOT NULL DEFAULT 'unknown' CHECK (insurance_status IN ('unknown','confirmed','expired')),
+  insurance_expiry   date,
+  group_capacity     integer CHECK (group_capacity IS NULL OR group_capacity BETWEEN 1 AND 500),
+  price_note         text NOT NULL DEFAULT '',
+  teaching_style     text NOT NULL DEFAULT '',
+  suits_notes        text NOT NULL DEFAULT '',
+  tags               text[] NOT NULL DEFAULT '{}'
+                     CHECK (tags <@ ARRAY['preferred','verified','available','do_not_use']::text[]),
+  vetting            text NOT NULL DEFAULT 'vetted_cv' CHECK (vetting IN ('vetted_cv','unvetted_lead')),
+  source             text NOT NULL DEFAULT 'manual' CHECK (source IN ('manual','scout_import','application_form')),
+  source_ref         text UNIQUE,
+  agreed_to_matching boolean,
+  last_contact_at    timestamptz NOT NULL DEFAULT now(),
+  last_used_at       timestamptz,
+  times_used         integer NOT NULL DEFAULT 0,
+  cv_file_path       text,                               -- private Blob pathname, never a public link
+  cv_file_type       text,
+  cv_file_size       integer,
+  review_by          timestamptz NOT NULL DEFAULT (now() + interval '24 months'),
+  is_test            boolean NOT NULL DEFAULT false      -- fake data on previews and local only
+);
+CREATE INDEX IF NOT EXISTS hq_c1_cvs_review_idx ON hq_c1_cvs (review_by);
+CREATE INDEX IF NOT EXISTS hq_c1_cvs_sports_idx ON hq_c1_cvs USING gin (sport_ids);
+CREATE INDEX IF NOT EXISTS hq_c1_cvs_tags_idx ON hq_c1_cvs USING gin (tags);
+
+-- Append-only private notes. Deleting an entry (Matthew's own button press) removes its notes too.
+CREATE TABLE IF NOT EXISTS hq_c1_cv_notes (
+  id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  cv_id  uuid NOT NULL REFERENCES hq_c1_cvs (id) ON DELETE CASCADE,
+  at     timestamptz NOT NULL DEFAULT now(),
+  text   text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS hq_c1_cv_notes_cv_idx ON hq_c1_cv_notes (cv_id, at DESC);
+`,
+  },
 ];

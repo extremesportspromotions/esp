@@ -127,7 +127,8 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
       {filter === "due" ? (
         <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
           Bookings kept longer than 12 months since the last contact. Nothing is ever deleted automatically: tell your builder which
-          ones to remove, and they&apos;ll do it only after your OK.
+          ones to remove, and they&apos;ll do it only after your OK.{" "}
+          <Link href="/hq/due" className="font-bold text-[#0E2141] underline">See the full monthly list</Link> (bookings and CV Bank).
         </p>
       ) : null}
 

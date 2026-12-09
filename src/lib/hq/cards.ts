@@ -22,7 +22,7 @@ export const HQ_CARDS: HqCard[] = [
         label: "CV Bank",
         short: "CV Bank",
         empty: "Empty on purpose. Only clubs and coaches you add yourself will appear here.",
-        stage: "Arrives in Stage 3",
+        stage: "Live",
       },
       {
         id: "s3-organiser",

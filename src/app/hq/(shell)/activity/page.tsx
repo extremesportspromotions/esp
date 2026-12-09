@@ -16,6 +16,17 @@ const LABEL: Record<HqAction, string> = {
   booking_note_added: "Added a booking note",
   booking_added: "Added a booking by hand",
   payments_refreshed: "Checked payments with Stripe",
+  cv_added: "Added a CV Bank entry",
+  cv_edited: "Edited a CV Bank entry",
+  cv_tag_changed: "Changed a CV Bank tag",
+  cv_note_added: "Added a CV Bank note",
+  cv_used_marked: "Marked a CV Bank entry as used",
+  cv_contact_copied: "Copied a CV Bank contact",
+  cv_file_opened: "Opened a CV file",
+  cv_review_kept: "Kept a CV Bank entry for 24 more months",
+  cv_deleted: "Deleted a CV Bank entry",
+  cv_exported: "Downloaded the CV Bank (CSV)",
+  cv_test_data_added: "Added Test data to the CV Bank (preview only)",
 };
 
 const when = new Intl.DateTimeFormat("en-GB", {

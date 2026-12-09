@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { dbConfigured } from "@/lib/db";
 import { isOwner, requireOwner } from "@/lib/hq/auth";
 import { unseenCount } from "@/lib/hq/bookings";
 import { HQ_CARDS } from "@/lib/hq/cards";
 import BookingInbox, { type InboxParams } from "@/components/hq/BookingInbox";
+import CvBank, { type CvParams } from "@/components/hq/CvBank";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,8 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
   await requireOwner();
   const sp = await searchParams;
   const inboxParams: InboxParams = { f: first(sp.f), q: first(sp.q), sport: first(sp.sport), paid: first(sp.paid) };
+  const cvKeys = ["cq", "csport", "cloc", "ctags", "cvet", "ckind", "cdue", "cnear", "cmiles", "csort", "cv"] as const;
+  const cvParams: CvParams = Object.fromEntries(cvKeys.map((k) => [k, first(sp[k])]));
   return (
     <div className="space-y-6">
       {HQ_CARDS.map((card) => (
@@ -29,6 +33,9 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
             <h1 id={`${card.id}-title`} className="text-xl font-extrabold text-[#0E2141] sm:text-2xl">
               {card.title}
             </h1>
+            <Link href="/hq/due" className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] underline">
+              Monthly due for deletion list
+            </Link>
           </div>
           <nav
             aria-label="Jump to a section"
@@ -63,6 +70,8 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
                 <div className="border-t border-slate-100 px-3 py-4 sm:px-4 sm:py-5">
                   {s.id === "s1-inbox" ? (
                     <BookingInbox params={inboxParams} />
+                  ) : s.id === "s2-cv-bank" ? (
+                    <CvBank params={cvParams} />
                   ) : (
                     <>
                       <p className="text-base text-slate-700">{s.empty}</p>

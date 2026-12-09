@@ -20,7 +20,18 @@ export type HqAction =
   | "booking_status_changed"
   | "booking_note_added"
   | "booking_added"
-  | "payments_refreshed";
+  | "payments_refreshed"
+  | "cv_added"
+  | "cv_edited"
+  | "cv_tag_changed"
+  | "cv_note_added"
+  | "cv_used_marked"
+  | "cv_contact_copied"
+  | "cv_file_opened"
+  | "cv_review_kept"
+  | "cv_deleted"
+  | "cv_exported"
+  | "cv_test_data_added";
 
 export type HqLogEntry = { at: string; action: HqAction; who: string; detail?: string | null };
 export type LogExtra = { card?: string; entityType?: string; entityId?: string; detail?: string };
