@@ -1,6 +1,7 @@
 import "server-only";
 import { query, transaction } from "@/lib/db";
 import { HQ_SPORTS, isUuid } from "@/lib/hq/bookings";
+import { detailChangedNames, detailFromRow, type CvDetailColumns, type CvDetailInput } from "@/lib/hq/cvDetailShared";
 
 /**
  * Card 1, Section 2: CV Bank. Matthew's private library of clubs and coaches.
@@ -34,7 +35,7 @@ export const VETTING_LABEL: Record<Vetting, string> = { vetted_cv: "Vetted CV", 
 export const cvSportLabels = (ids: string[]) =>
   ids.map((id) => HQ_SPORTS.find((s) => s.id === id)?.label ?? id).join(", ");
 
-export type CvRow = {
+export type CvRow = CvDetailColumns & {
   id: string;
   created_at: Date;
   updated_at: Date;
@@ -95,10 +96,12 @@ export type CvInput = {
   tags: CvTag[];
   vetting: Vetting;
   agreedToMatching: boolean | null;
+  /** Stage 5B. Left out (undefined) when the form did not carry the new fields, so nothing is touched. */
+  detail?: CvDetailInput;
 };
 
 /** Field names in the order shown, used for the "what changed" line in the activity log (names only). */
-export const FIELD_LABEL: Record<keyof CvInput, string> = {
+export const FIELD_LABEL: Record<Exclude<keyof CvInput, "detail">, string> = {
   kind: "type",
   name: "name",
   contactPerson: "contact person",
@@ -250,6 +253,61 @@ export async function cvsDueForDeletion(): Promise<CvRow[]> {
   );
 }
 
+// ---------- Stage 5B: coach detail columns (migration 0006) ----------
+
+const dg = globalThis as unknown as { __hqDetail?: { ok: boolean; at: number } };
+
+/**
+ * True when migration 0006 has been applied. The answer "yes" is kept for the life of the server instance;
+ * "no" is re-checked every minute. If the database can't say, we treat it as "no", so the screens carry on
+ * without the new fields instead of failing. Reads use c.*, so a missing column is just undefined.
+ */
+export async function cvDetailAvailable(): Promise<boolean> {
+  const c = dg.__hqDetail;
+  if (c && (c.ok || Date.now() - c.at < 60_000)) return c.ok;
+  let ok = false;
+  try {
+    const rows = await query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM information_schema.columns
+        WHERE table_schema = current_schema() AND table_name = 'hq_c1_cvs'
+          AND column_name IN ('levels_coached','age_min','age_max','accepts_under_18','travel_radius_miles','availability_months',
+            'availability_days','availability_note','price_from_pence','price_to_pence','price_unit','governing_body',
+            'accommodates_access','access_notes')`,
+    );
+    ok = rows[0]?.n === 14;
+  } catch {
+    ok = false;
+  }
+  dg.__hqDetail = { ok, at: Date.now() };
+  return ok;
+}
+
+/** Writes the 14 detail columns for one entry. Does nothing if migration 0006 isn't there. Returns changed field names. */
+async function saveCvDetail(id: string, d: CvDetailInput, old: CvRow | null): Promise<string[]> {
+  if (!(await cvDetailAvailable())) return [];
+  await query(
+    `UPDATE hq_c1_cvs SET levels_coached=$2, age_min=$3, age_max=$4, accepts_under_18=$5, travel_radius_miles=$6,
+       availability_months=$7, availability_days=$8, availability_note=$9, price_from_pence=$10, price_to_pence=$11,
+       price_unit=$12, governing_body=$13, accommodates_access=$14, access_notes=$15 WHERE id=$1`,
+    [
+      id,
+      d.levels.length ? d.levels : null,
+      d.ageMin, d.ageMax,
+      d.takesUnder18 || null,
+      d.travelMiles,
+      d.months.length ? d.months : null,
+      d.days.length ? d.days : null,
+      d.availNote || null,
+      d.priceFromPence, d.priceToPence,
+      d.priceUnit || null,
+      d.governingBody || null,
+      d.accessOk || null,
+      d.accessNotes || null,
+    ],
+  );
+  return old ? detailChangedNames(detailFromRow(old), d) : [];
+}
+
 // ---------- Writes ----------
 
 const RETAIN = "now() + interval '24 months'";
@@ -269,6 +327,7 @@ export async function insertCv(c: CvInput, file: CvFile | null, isTest: boolean)
       file?.size ?? null, isTest,
     ],
   );
+  if (c.detail) await saveCvDetail(row.id, c.detail, null);
   return row.id;
 }
 
@@ -282,7 +341,7 @@ export async function updateCv(
 ): Promise<{ changed: string[]; oldFile: string | null } | null> {
   const old = await getCv(id);
   if (!old) return null;
-  const before: Record<keyof CvInput, unknown> = {
+  const before: Record<Exclude<keyof CvInput, "detail">, unknown> = {
     kind: old.kind,
     name: old.name,
     contactPerson: old.contact_person,
@@ -304,8 +363,8 @@ export async function updateCv(
     vetting: old.vetting,
     agreedToMatching: old.agreed_to_matching,
   };
-  const after: Record<keyof CvInput, unknown> = { ...c, sportIds: [...c.sportIds].sort().join(","), tags: [...c.tags].sort().join(",") };
-  const changed = (Object.keys(FIELD_LABEL) as (keyof CvInput)[]).filter((k) => before[k] !== after[k]).map((k) => FIELD_LABEL[k]);
+  const after: Record<Exclude<keyof CvInput, "detail">, unknown> = { ...c, sportIds: [...c.sportIds].sort().join(","), tags: [...c.tags].sort().join(",") };
+  const changed = (Object.keys(FIELD_LABEL) as Exclude<keyof CvInput, "detail">[]).filter((k) => before[k] !== after[k]).map((k) => FIELD_LABEL[k]);
   if (file) changed.push(file === "remove" ? "CV file removed" : "CV file");
   const placeChanged = old.postcode !== c.postcode || old.town !== c.town;
   const geo = placeChanged ? await geocode(c.postcode || c.town) : old.lat != null && old.lng != null ? { lat: old.lat, lng: old.lng } : null;
@@ -323,6 +382,7 @@ export async function updateCv(
       c.teachingStyle, c.suitsNotes, c.tags, c.vetting, c.agreedToMatching, f?.path ?? null, f?.type ?? null, f?.size ?? null,
     ],
   );
+  if (c.detail) changed.push(...(await saveCvDetail(id, c.detail, old)));
   const oldFile = file && old.cv_file_path && (file === "remove" || file.path !== old.cv_file_path) ? old.cv_file_path : null;
   return { changed, oldFile };
 }

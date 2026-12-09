@@ -5,6 +5,7 @@ import { dbConfigured } from "@/lib/db";
 import { isOwner, requireOwner } from "@/lib/hq/auth";
 import { INSURANCE_LABEL, KIND_LABEL, TAGS, TAG_LABEL, VETTING_LABEL, cvSportLabels, getCv, listCvNotes } from "@/lib/hq/cvbank";
 import { cvUploadsEnabled } from "@/lib/hq/cvFiles";
+import { detailFromRow, detailRows, hasDetailColumns } from "@/lib/hq/cvDetailShared";
 import { ago, ukDay, ukWhen } from "@/lib/hq/format";
 import { TestBadge } from "@/components/hq/Badges";
 import CopyContact from "@/components/hq/CopyContact";
@@ -58,6 +59,7 @@ export default async function CvDetail({
   const dnu = r.tags.includes("do_not_use");
   const contact = [r.contact_person ? `${r.name} (${r.contact_person})` : r.name, r.email, r.phone].filter(Boolean).join("\n");
   const due = r.review_due;
+  const detail = hasDetailColumns(r) ? detailRows(detailFromRow(r)) : null;
 
   return (
     <div className="space-y-4">
@@ -163,6 +165,24 @@ export default async function CvDetail({
               <Row k="Last contact" v={ukDay(r.last_contact_at)} />
               <Row k="Review by" v={`${ukDay(r.review_by)} (24 months after last contact)`} />
             </dl>
+          </section>
+
+          <section id="who" className={`${box} scroll-mt-4`} aria-labelledby="who-h">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="who-h" className={h2}>Who they take, where, when and price</h2>
+              <Link href={`/hq/cv-bank/${r.id}/edit`} className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] underline">Edit</Link>
+            </div>
+            {detail ? (
+              <dl className="mt-2">
+                {detail.map((d) => (
+                  <Row key={d.k} k={d.k} v={d.v ? <span className="whitespace-pre-line">{d.v}</span> : ""} />
+                ))}
+              </dl>
+            ) : (
+              <p className="mt-2 text-base text-slate-600">
+                Not yet collected: levels coached, age range, travel distance, availability, their own charge, governing body and access needs.
+              </p>
+            )}
           </section>
 
           <details className={box}>

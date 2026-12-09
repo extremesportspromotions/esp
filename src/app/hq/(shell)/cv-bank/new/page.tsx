@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
 import { isOwner, requireOwner } from "@/lib/hq/auth";
 import { HQ_SPORTS } from "@/lib/hq/bookings";
-import { TAGS, TAG_LABEL } from "@/lib/hq/cvbank";
+import { TAGS, TAG_LABEL, cvDetailAvailable } from "@/lib/hq/cvbank";
 import { cvUploadsEnabled } from "@/lib/hq/cvFiles";
 import CvForm, { EMPTY_CV } from "../CvForm";
 import { addCvAction } from "../actions";
@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewCv() {
   await requireOwner();
   if (!dbConfigured()) notFound();
+  const detailEnabled = await cvDetailAvailable();
   return (
     <div className="space-y-4">
       <Link href="/hq#s2-cv-bank" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
@@ -34,6 +35,7 @@ export default async function NewCv() {
             initial={EMPTY_CV}
             uploads={cvUploadsEnabled()}
             submitLabel="Save to CV Bank"
+            detailEnabled={detailEnabled}
           />
         </div>
       </div>

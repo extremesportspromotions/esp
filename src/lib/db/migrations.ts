@@ -208,4 +208,47 @@ CREATE TABLE IF NOT EXISTS hq_c1_match_shortlist (
 CREATE INDEX IF NOT EXISTS hq_c1_match_shortlist_cv_idx ON hq_c1_match_shortlist (cv_id);
 `,
   },
+  {
+    id: "0006_c1_cv_detail",
+    sql: `
+-- Card 1, Stage 5B: coach-side detail on the CV Bank. ADDITIVE ONLY: 14 new nullable columns, no default,
+-- no backfill, nothing dropped or changed. NULL means "not collected yet". Safe to run more than once.
+ALTER TABLE hq_c1_cvs
+  ADD COLUMN IF NOT EXISTS levels_coached       text[],
+  ADD COLUMN IF NOT EXISTS age_min              smallint,
+  ADD COLUMN IF NOT EXISTS age_max              smallint,
+  ADD COLUMN IF NOT EXISTS accepts_under_18     text,
+  ADD COLUMN IF NOT EXISTS travel_radius_miles  integer,
+  ADD COLUMN IF NOT EXISTS availability_months  smallint[],
+  ADD COLUMN IF NOT EXISTS availability_days    text[],
+  ADD COLUMN IF NOT EXISTS availability_note    text,
+  ADD COLUMN IF NOT EXISTS price_from_pence     integer,
+  ADD COLUMN IF NOT EXISTS price_to_pence       integer,
+  ADD COLUMN IF NOT EXISTS price_unit           text,
+  ADD COLUMN IF NOT EXISTS governing_body       text,
+  ADD COLUMN IF NOT EXISTS accommodates_access  text,
+  ADD COLUMN IF NOT EXISTS access_notes         text;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'hq_c1_cvs_detail_check') THEN
+    ALTER TABLE hq_c1_cvs ADD CONSTRAINT hq_c1_cvs_detail_check CHECK (
+      (levels_coached IS NULL OR levels_coached <@ ARRAY['beginner','intermediate','advanced']::text[])
+      AND (age_min IS NULL OR age_min BETWEEN 0 AND 120)
+      AND (age_max IS NULL OR age_max BETWEEN 0 AND 120)
+      AND (age_min IS NULL OR age_max IS NULL OR age_min <= age_max)
+      AND (accepts_under_18 IS NULL OR accepts_under_18 IN ('yes','no','unknown'))
+      AND (travel_radius_miles IS NULL OR travel_radius_miles BETWEEN 0 AND 1000)
+      AND (availability_months IS NULL OR availability_months <@ ARRAY[1,2,3,4,5,6,7,8,9,10,11,12]::smallint[])
+      AND (availability_days IS NULL OR availability_days <@ ARRAY['mon','tue','wed','thu','fri','sat','sun']::text[])
+      AND (price_from_pence IS NULL OR price_from_pence >= 0)
+      AND (price_to_pence IS NULL OR price_to_pence >= 0)
+      AND (price_from_pence IS NULL OR price_to_pence IS NULL OR price_from_pence <= price_to_pence)
+      AND (price_unit IS NULL OR price_unit IN ('person','group'))
+      AND (accommodates_access IS NULL OR accommodates_access IN ('yes','no','unknown'))
+    );
+  END IF;
+END $$;
+`,
+  },
 ];

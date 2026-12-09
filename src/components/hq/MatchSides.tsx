@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { BookingRow } from "@/lib/hq/bookings";
 import { INSURANCE_LABEL, KIND_LABEL, VETTING_LABEL, cvSportLabels, type CvNote, type CvRow } from "@/lib/hq/cvbank";
 import { ago, pounds, ukDay, ukWhen } from "@/lib/hq/format";
+import { detailFromRow, detailRows, hasDetailColumns } from "@/lib/hq/cvDetailShared";
 import { healthFromNotes, withoutHealthLines } from "@/lib/hq/healthText";
 import type { ChecklistItem } from "@/lib/hq/checklist";
 import type { MatchForm } from "@/lib/hq/organiser";
@@ -198,6 +199,9 @@ export function CoachPanel({ cv, notes, deleted, reply }: { cv: CvRow | null; no
   const contact = [cv.contact_person ? `${cv.name} (${cv.contact_person})` : cv.name, cv.email, cv.phone].filter(Boolean).join("\n");
   const ins = insuranceState(cv);
   const note = notes[0]?.text;
+  const detail = hasDetailColumns(cv) ? detailRows(detailFromRow(cv)) : null;
+  const given = detail ? detail.filter((d) => d.v) : [];
+  const missing = detail ? detail.filter((d) => !d.v).map((d) => d.k.toLowerCase()) : [];
   return (
     <details id="coach" open className={`${box} scroll-mt-4`}>
       <summary className={summary}>
@@ -227,7 +231,10 @@ export function CoachPanel({ cv, notes, deleted, reply }: { cv: CvRow | null; no
           {ins.tone === "warn" || ins.tone === "bad" ? <span className="font-semibold text-red-800"> ({ins.label})</span> : null}
         </Row>
         <Row k="Group size">{cv.group_capacity ? `Takes up to ${cv.group_capacity}` : <Blank />}</Row>
-        <Row k="Their price">{val(cv.price_note) ? <span className="whitespace-pre-line">{cv.price_note}</span> : <Blank />}</Row>
+        {given.map((d) => (
+          <Row key={d.k} k={d.k}><span className="whitespace-pre-line">{d.v}</span></Row>
+        ))}
+        <Row k="Price note">{val(cv.price_note) ? <span className="whitespace-pre-line">{cv.price_note}</span> : <Blank />}</Row>
         <Row k="Teaching style">{val(cv.teaching_style) ?? <Blank />}</Row>
         <Row k="Suits">{val(cv.suits_notes) ?? <Blank />}</Row>
         <Row k="Vetting">{VETTING_LABEL[cv.vetting]}</Row>
@@ -237,7 +244,11 @@ export function CoachPanel({ cv, notes, deleted, reply }: { cv: CvRow | null; no
         {note ? <Row k="Latest note"><span className="line-clamp-3 whitespace-pre-line">{note}</span></Row> : null}
       </dl>
       <p className="mt-3 text-sm text-slate-500">
-        Not yet collected: levels coached, age range, travel radius, availability, governing body and access needs.
+        {detail
+          ? missing.length
+            ? `Not yet collected: ${missing.join(", ")}.`
+            : null
+          : "Not yet collected: levels coached, age range, travel distance, availability, their own charge, governing body and access needs."}
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <CopyText text={contact} className={copyBtn} />
