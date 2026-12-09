@@ -15,7 +15,7 @@ export const HQ_CARDS: HqCard[] = [
         label: "Booking Inbox",
         short: "Inbox",
         empty: "No bookings yet. Every enquiry and Book now booking will land here from go-live onwards.",
-        stage: "Arrives in Stage 2",
+        stage: "Live",
       },
       {
         id: "s2-cv-bank",

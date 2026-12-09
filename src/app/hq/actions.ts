@@ -13,29 +13,43 @@ import {
   recordFail,
   requireConfigured,
   requireOwner,
+  revokeAllSessions,
   verifyPassphrase,
 } from "@/lib/hq/auth";
 import { logAction } from "@/lib/hq/log";
 
 export type LoginState = { error: string } | null;
 
+const DB_DOWN = "HQ can't reach its database just now. Please wait a minute and try again.";
+
 export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
   requireConfigured();
   const who = await callerHash();
-  if (lockedFor(who) > 0) {
-    logAction("login_locked", who);
-    return { error: "Too many wrong tries. Please wait 15 minutes and try again." };
+  let ok = false;
+  try {
+    if ((await lockedFor(who)) > 0) {
+      await logAction("login_locked", who);
+      return { error: "Too many wrong tries. Please wait 15 minutes and try again." };
+    }
+    const raw = formData.get("passphrase");
+    const passphrase = typeof raw === "string" ? raw : "";
+    if (await verifyPassphrase(passphrase)) {
+      await clearFails(who);
+      await createSession();
+      await logAction("login_ok", who);
+      ok = true;
+    }
+  } catch {
+    return { error: DB_DOWN };
   }
-  const raw = formData.get("passphrase");
-  const passphrase = typeof raw === "string" ? raw : "";
-  if (await verifyPassphrase(passphrase)) {
-    clearFails(who);
-    await createSession();
-    logAction("login_ok", who);
-    redirect("/hq");
+  if (ok) redirect("/hq");
+  let locked = false;
+  try {
+    locked = (await recordFail(who)).locked;
+  } catch {
+    return { error: DB_DOWN };
   }
-  const { locked } = recordFail(who);
-  logAction("login_fail", who);
+  await logAction("login_fail", who);
   await new Promise((r) => setTimeout(r, FAIL_DELAY_MS));
   return {
     error: locked
@@ -48,8 +62,18 @@ export async function logoutAction(): Promise<void> {
   requireConfigured();
   if (await isOwner()) {
     await requireOwner();
-    logAction("logout", await callerHash());
+    await logAction("logout", await callerHash());
   }
+  await destroySession();
+  redirect("/hq/login");
+}
+
+/** Signs out every phone and computer, including this one. */
+export async function logoutEverywhereAction(): Promise<void> {
+  await requireOwner();
+  const who = await callerHash();
+  const n = await revokeAllSessions();
+  await logAction("logout_all", who, { detail: `${n} session(s) ended` });
   await destroySession();
   redirect("/hq/login");
 }

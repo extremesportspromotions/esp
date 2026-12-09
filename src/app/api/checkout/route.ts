@@ -1,4 +1,6 @@
 import { MATCH_FEE_PRICES } from "@/lib/matchFees";
+import { dbConfigured, withTimeout } from "@/lib/db";
+import { isUuid, savePaymentSession } from "@/lib/hq/bookings";
 
 /**
  * Creates a Stripe Checkout Session for the ESP match fee, after the enquiry
@@ -52,7 +54,8 @@ export async function POST(req: Request): Promise<Response> {
     return Response.json({ ok: false }, { status: 400 });
   }
 
-  const fee = MATCH_FEE_PRICES[textOf(body.fee, 40)];
+  const feeKey = textOf(body.fee, 40);
+  const fee = MATCH_FEE_PRICES[feeKey];
   const email = textOf(body.email, 254);
   if (!fee || !EMAIL_RE.test(email)) return Response.json({ ok: false }, { status: 400 });
 
@@ -63,6 +66,9 @@ export async function POST(req: Request): Promise<Response> {
   const name = textOf(body.name, 100);
   const sport = textOf(body.sport, 200);
   const phone = textOf(body.phone, 40);
+  // Links the payment to the HQ Booking Inbox entry (optional; older pages don't send it).
+  const ref = textOf(body.ref, 36);
+  const hasRef = isUuid(ref);
 
   const form = new URLSearchParams({
     mode: "payment",
@@ -79,6 +85,7 @@ export async function POST(req: Request): Promise<Response> {
     "metadata[sport]": sport,
     "metadata[phone]": phone,
     "metadata[fee]": fee.name,
+    ...(hasRef ? { "metadata[ref]": ref } : {}),
     "payment_intent_data[description]": `ESP match fee: ${fee.name}${sport ? ` (${sport})` : ""}${name ? ` for ${name}` : ""}`,
   });
 
@@ -87,10 +94,18 @@ export async function POST(req: Request): Promise<Response> {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: form,
   });
-  const data = (await res.json().catch(() => null)) as { url?: string; error?: { type?: string; code?: string } } | null;
+  const data = (await res.json().catch(() => null)) as {
+    id?: string;
+    url?: string;
+    error?: { type?: string; code?: string };
+  } | null;
   if (!res.ok || !data?.url) {
     console.error("Stripe error", res.status, data?.error?.type ?? "", data?.error?.code ?? "");
     return Response.json({ ok: false }, { status: 502 });
+  }
+  // Best effort: remember the session for HQ. Never delays the student by more than 1.5 seconds, never fails the payment.
+  if (hasRef && data.id && dbConfigured()) {
+    await withTimeout(savePaymentSession(ref, data.id, feeKey, fee.pence), 1500).catch(() => console.error("hq_payment_link_failed"));
   }
   return Response.json({ ok: true, url: data.url });
 }

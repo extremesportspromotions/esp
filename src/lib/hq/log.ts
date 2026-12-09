@@ -1,33 +1,66 @@
 import "server-only";
+import { dbConfigured, query } from "@/lib/db";
 
 /**
- * HQ action log (Stage 1, INTERIM).
- * Records sign-ins, sign-outs and failed attempts with a timestamp. It never stores passphrases,
- * tokens, contact details or email text, and the caller is only a short one-way hash.
+ * HQ action log. Records sign-ins, sign-outs, failed attempts, and what was viewed or changed.
+ * It never stores passphrases, tokens, contact details or email text, and the caller is only a short
+ * one-way hash.
  *
- * Where entries go until the database is added:
- *  1. one JSON line per event in the Vercel runtime logs (search for "hq_action"), and
- *  2. a short in-memory list on this server instance, shown on the Activity page.
- * Vercel's free plan keeps runtime logs only briefly and the memory list is cleared whenever the
- * instance restarts, so this is NOT a permanent record yet. The Activity page says so.
+ * With the database: one row per event in hq_action_log (append-only, permanent until Matthew approves
+ * a deletion). Without it (Stage 1 fallback): a short in-memory list on this server instance plus one
+ * JSON line in the Vercel runtime logs.
  */
-export type HqAction = "login_ok" | "login_fail" | "login_locked" | "logout";
-export type HqLogEntry = { at: string; action: HqAction; who: string };
+export type HqAction =
+  | "login_ok"
+  | "login_fail"
+  | "login_locked"
+  | "logout"
+  | "logout_all"
+  | "booking_viewed"
+  | "booking_status_changed"
+  | "booking_note_added"
+  | "booking_added"
+  | "payments_refreshed";
+
+export type HqLogEntry = { at: string; action: HqAction; who: string; detail?: string | null };
+export type LogExtra = { card?: string; entityType?: string; entityId?: string; detail?: string };
 
 const g = globalThis as unknown as { __hqLog?: HqLogEntry[] };
 const buffer = (g.__hqLog ??= []);
 const MAX = 200;
 
-export function logAction(action: HqAction, who: string): void {
-  const entry: HqLogEntry = { at: new Date().toISOString(), action, who };
-  buffer.unshift(entry);
+export async function logAction(action: HqAction, who: string, extra: LogExtra = {}): Promise<void> {
+  const at = new Date().toISOString();
+  const detail = extra.detail ? extra.detail.slice(0, 200) : null;
+  if (dbConfigured()) {
+    try {
+      await query(
+        "INSERT INTO hq_action_log (action, card, entity_type, entity_id, detail, ip_hash) VALUES ($1, $2, $3, $4, $5, $6)",
+        [action, extra.card ?? "core", extra.entityType ?? null, extra.entityId ?? null, detail, who],
+      );
+      return;
+    } catch {
+      // fall through to the memory list so the event is not lost silently
+    }
+  }
+  buffer.unshift({ at, action, who, detail });
   if (buffer.length > MAX) buffer.length = MAX;
-  console.log(JSON.stringify({ hq_action: entry.action, at: entry.at, who: entry.who }));
+  console.log(JSON.stringify({ hq_action: action, at, who }));
 }
 
-export function recentActions(): HqLogEntry[] {
+export async function recentActions(limit = 200): Promise<HqLogEntry[]> {
+  if (dbConfigured()) {
+    const rows = await query<{ at: Date; action: HqAction; ip_hash: string; detail: string | null }>(
+      "SELECT at, action, ip_hash, detail FROM hq_action_log ORDER BY at DESC, id DESC LIMIT $1",
+      [limit],
+    );
+    return rows.map((r) => ({ at: r.at.toISOString(), action: r.action, who: r.ip_hash, detail: r.detail }));
+  }
   return [...buffer];
 }
 
-export const LOG_STORAGE_NOTE =
-  "Temporary log: this list lives in the server's memory and in Vercel's short-lived logs. It is cleared when the server restarts. A permanent log arrives with the database.";
+export function logStorageNote(): string | null {
+  return dbConfigured()
+    ? null
+    : "Temporary log: this list lives in the server's memory and in Vercel's short-lived logs. It is cleared when the server restarts. A permanent log starts once the database is connected.";
+}

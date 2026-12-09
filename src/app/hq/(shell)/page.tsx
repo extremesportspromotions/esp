@@ -1,10 +1,26 @@
-import { requireOwner } from "@/lib/hq/auth";
+import type { Metadata } from "next";
+import { dbConfigured } from "@/lib/db";
+import { isOwner, requireOwner } from "@/lib/hq/auth";
+import { unseenCount } from "@/lib/hq/bookings";
 import { HQ_CARDS } from "@/lib/hq/cards";
+import BookingInbox, { type InboxParams } from "@/components/hq/BookingInbox";
 
 export const dynamic = "force-dynamic";
 
-export default async function HqHome() {
+// The tab shows "(3) ESP HQ" while 3 bookings are still unopened.
+export async function generateMetadata(): Promise<Metadata> {
+  if (!(await isOwner())) return {};
+  let n = 0;
+  if (dbConfigured()) n = await unseenCount().catch(() => 0);
+  return { title: n > 0 ? `(${n}) ESP HQ` : "ESP HQ" };
+}
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export default async function HqHome({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requireOwner();
+  const sp = await searchParams;
+  const inboxParams: InboxParams = { f: first(sp.f), q: first(sp.q), sport: first(sp.sport), paid: first(sp.paid) };
   return (
     <div className="space-y-6">
       {HQ_CARDS.map((card) => (
@@ -44,11 +60,17 @@ export default async function HqHome() {
                   <span className="text-xs font-semibold text-slate-500 group-open:hidden">Open</span>
                   <span className="hidden text-xs font-semibold text-slate-500 group-open:inline">Close</span>
                 </summary>
-                <div className="border-t border-slate-100 px-4 py-5">
-                  <p className="text-base text-slate-700">{s.empty}</p>
-                  <p className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                    {s.stage}
-                  </p>
+                <div className="border-t border-slate-100 px-3 py-4 sm:px-4 sm:py-5">
+                  {s.id === "s1-inbox" ? (
+                    <BookingInbox params={inboxParams} />
+                  ) : (
+                    <>
+                      <p className="text-base text-slate-700">{s.empty}</p>
+                      <p className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                        {s.stage}
+                      </p>
+                    </>
+                  )}
                 </div>
               </details>
             ))}

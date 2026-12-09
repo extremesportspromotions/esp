@@ -92,6 +92,15 @@ const GROUP_ENQUIRY_TYPES = new Set(["group", "team", "company", "corporate"]);
 
 const PRIVATE_FEE_VALUES = new Set<string>(PRIVATE_MATCH_FEES.map((f) => f.value));
 
+/** Booking reference for the HQ inbox and Stripe. Empty if the browser can't make one. */
+function newRef(): string {
+  try {
+    return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : "";
+  } catch {
+    return "";
+  }
+}
+
 function parseGroupSize(raw: string): number {
   const n = Number.parseInt(raw, 10);
   return Number.isInteger(n) && n >= 1 && n <= 50 ? n : 0;
@@ -541,6 +550,48 @@ export default function ContactForm() {
           ? String((data as { success: unknown }).success) === "true"
           : false;
       const delivered = res.ok && success;
+      // Private HQ Booking Inbox copy, linked to the payment by ref. Never blocks or breaks the form.
+      const ref = delivered ? newRef() : "";
+      if (delivered && ref) {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const picked = sports.find((s) => s.id === values.sport);
+          const under18 = values.ageBand === UNDER_18;
+          void fetch("/api/enquiry-intake", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ref,
+              source: params.has("fee") || (params.get("type") === "group" && params.has("sport")) ? "directory" : "enquiry_form",
+              kind: !groupMode ? "individual" : values.matchFee === "corporate-company" ? "corporate" : "group",
+              name: values.name.trim(),
+              email: values.email.trim(),
+              phone: values.phone.trim(),
+              sportId: picked ? picked.id : "",
+              feeKey: resolvedFeeBand(values, groupMode) || values.matchFee,
+              groupSize: groupMode ? values.groupSize.trim() : "",
+              organisation: groupMode ? values.organisation.trim() : "",
+              booker: groupMode ? labelFor(CORPORATE_MATCH_FEES, values.matchFee) : "",
+              days: groupMode ? values.days.trim() : "",
+              location: values.location.trim(),
+              travel: labelFor(TRAVEL_OPTIONS, values.travel),
+              level: labelFor(LEVELS, values.level),
+              notes: [values.goal.trim(), values.healthNote.trim() ? `Injuries or conditions: ${values.healthNote.trim()}` : ""]
+                .filter(Boolean)
+                .join("\n"),
+              ageBand: values.ageBand,
+              guardianName: under18 ? values.guardianName.trim() : "",
+              guardianPhone: under18 ? values.guardianPhone.trim() : "",
+              guardianEmail: under18 ? values.guardianEmail.trim() : "",
+              raw: buildPayload(values, honey, groupMode),
+              _honey: honey,
+            }),
+            keepalive: true,
+          }).catch(() => {});
+        } catch {
+          // ignore: the enquiry email has already gone
+        }
+      }
       if (delivered) {
         // Instant confirmation email to the student; never blocks the success message.
         const picked = sports.find((s) => s.id === values.sport);
@@ -589,6 +640,7 @@ export default function ContactForm() {
               email: values.email,
               phone: values.phone,
               sport: picked ? (picked.mapLabel ?? picked.name) : "",
+              ref: ref || undefined,
             });
         setPayRedirect(redirecting);
       }
