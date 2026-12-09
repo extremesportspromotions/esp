@@ -202,14 +202,8 @@ export const PRIVACY: LegalDoc = {
           "For shop orders: the partners who make and embroider your items, and the couriers who deliver them. They get only your name, delivery address and order details.",
           "Awin, our affiliate network, if you click an affiliate link on the shop page.",
         ],
-        "Some of these services store data outside the UK. Where they do, they use legal safeguards approved under UK law, such as the UK International Data Transfer Agreement or standard contractual clauses.",
+        "Your enquiry details are kept in our database in London, UK. Some other services we use, such as payments, email and the website chat, may store data outside the UK. Where they do, they use legal safeguards approved under UK law, such as the UK International Data Transfer Agreement or standard contractual clauses.",
         "We'll share details with the police or other authorities only where the law requires it.",
-      ],
-    },
-    {
-      h: "Where we store your details",
-      body: [
-        "Your enquiry details are stored securely in a database run by Neon, kept on servers in London, UK.",
       ],
     },
     {
