@@ -86,8 +86,8 @@ export function buildTemplates(t: TemplateInput): Templates {
     `Hi ${hello},`,
     "",
     t.under18
-      ? `Thanks for your ${sport} enquiry for ${who}. I've matched ${who} with ${clubWhere}.`
-      : `Thanks for your ${sport} enquiry. I've matched you with ${clubWhere}.`,
+      ? `Thanks for your ${sport} enquiry for ${who}. We've found you a club that meets your requirements. I've matched ${who} with ${clubWhere}.`
+      : `Thanks for your ${sport} enquiry. We've found you a club that meets your requirements. I've matched you with ${clubWhere}.`,
     "",
     "Their details:",
     t.club.contactPerson.trim() && `Contact: ${t.club.contactPerson.trim()}`,
