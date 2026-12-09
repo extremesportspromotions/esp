@@ -1,4 +1,5 @@
 import "server-only";
+import { withoutHealthLines } from "@/lib/hq/healthText";
 import { query, transaction } from "@/lib/db";
 import { isUuid, setStatus, type BookingKind, type BookingStatus, type PaymentStatus } from "@/lib/hq/bookings";
 import { geocode, markUsed, type CvKind, type CvTag, type Insurance, type Vetting } from "@/lib/hq/cvbank";
@@ -131,7 +132,8 @@ type BookingForForm = {
 
 export function formFromBooking(b: BookingForForm): MatchForm {
   // The under-18 wording is added by the templates themselves, so it is not repeated here.
-  const needs = [b.notes.trim(), SPORT_CAUTION[b.sport_id]].filter(Boolean);
+  // Stage 4.1: the health text ("Injuries or conditions: ...") is left out. The goal and sport cautions stay.
+  const needs = [withoutHealthLines(b.notes), SPORT_CAUTION[b.sport_id]].filter(Boolean);
   return cleanForm({
     customerName: b.customer_name,
     customerEmail: b.customer_email,

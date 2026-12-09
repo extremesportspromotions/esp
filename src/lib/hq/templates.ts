@@ -10,6 +10,7 @@
  * - Nothing tells the student to check the coach themselves. No supplier names. No private notes.
  * - Under 18: written to the parent or guardian, who must consent and travel with the student.
  */
+import { withoutHealthLines } from "@/lib/hq/healthText";
 
 export type TemplateInput = {
   sport: string;
@@ -132,7 +133,7 @@ export function buildTemplates(t: TemplateInput): Templates {
     t.level.trim() && `Level: ${t.level.trim()}`,
     dates && `Dates: ${dates}`,
     t.location.trim() && `Area: ${t.location.trim()}`,
-    t.specialRequirements.trim() && `Special requirements: ${t.specialRequirements.trim()}`,
+    withoutHealthLines(t.specialRequirements) && `Special requirements: ${withoutHealthLines(t.specialRequirements)}`,
     "",
     t.under18 ? "They're under 18. Their parent or guardian must give consent and travel with them." : false,
     "I've sent them your details, so they should be in touch soon to arrange the session.",
