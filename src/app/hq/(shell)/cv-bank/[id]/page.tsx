@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
 import { isOwner, requireOwner } from "@/lib/hq/auth";
 import { INSURANCE_LABEL, KIND_LABEL, TAGS, TAG_LABEL, VETTING_LABEL, cvSportLabels, getCv, listCvNotes } from "@/lib/hq/cvbank";
-import { cvUploadsEnabled } from "@/lib/hq/cvFiles";
+import { cvFilesReadable } from "@/lib/hq/cvFiles";
 import { detailFromRow, detailRows, hasDetailColumns } from "@/lib/hq/cvDetailShared";
 import { ago, ukDay, ukWhen } from "@/lib/hq/format";
 import { TestBadge } from "@/components/hq/Badges";
@@ -152,7 +152,7 @@ export default async function CvDetail({
               <Row
                 k="CV file"
                 v={
-                  r.cv_file_path && cvUploadsEnabled() ? (
+                  r.cv_file_path && cvFilesReadable() ? (
                     <a href={`/hq/cv-bank/${r.id}/file`} target="_blank" rel="noopener" className="font-semibold text-[#0E2141] underline">
                       Open the CV file ({r.cv_file_type === "application/pdf" ? "PDF" : "image"})
                     </a>

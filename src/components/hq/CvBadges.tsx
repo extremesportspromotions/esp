@@ -1,13 +1,9 @@
-import { INSURANCE_LABEL, TAG_LABEL, type CvRow, type CvTag } from "@/lib/hq/cvbank";
+import { INSURANCE_LABEL, type CvRow } from "@/lib/hq/cvbank";
+import { TAG_LABEL, TAG_STYLE, type CvTag } from "@/lib/hq/cvTags";
 
 const base = "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold";
 
-export const TAG_STYLE: Record<CvTag, string> = {
-  preferred: "border-[#C9A96A] bg-[#C9A96A] text-[#0E2141]",
-  verified: "border-[#0E2141] bg-[#0E2141] text-white",
-  available: "border-emerald-300 bg-emerald-100 text-emerald-900",
-  do_not_use: "border-red-300 bg-red-100 text-red-900",
-};
+export { TAG_STYLE };
 
 export function TagBadge({ t }: { t: CvTag }) {
   return <span className={`${base} ${TAG_STYLE[t]}`}>{TAG_LABEL[t]}</span>;

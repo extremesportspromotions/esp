@@ -13,17 +13,12 @@ import { detailChangedNames, detailFromRow, type CvDetailColumns, type CvDetailI
  */
 
 export type CvKind = "club" | "coach";
-export type CvTag = "preferred" | "verified" | "available" | "do_not_use";
+import { TAGS, TAG_LABEL, type CvTag } from "@/lib/hq/cvTags";
+export { TAGS, TAG_LABEL };
+export type { CvTag };
 export type Insurance = "unknown" | "confirmed" | "expired";
 export type Vetting = "vetted_cv" | "unvetted_lead";
 
-export const TAGS: CvTag[] = ["preferred", "verified", "available", "do_not_use"];
-export const TAG_LABEL: Record<CvTag, string> = {
-  preferred: "Preferred",
-  verified: "Verified",
-  available: "Available",
-  do_not_use: "Do Not Use",
-};
 export const KIND_LABEL: Record<CvKind, string> = { club: "Club", coach: "Coach" };
 export const INSURANCE_LABEL: Record<Insurance, string> = {
   unknown: "Not checked",

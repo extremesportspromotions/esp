@@ -11,7 +11,6 @@ import {
   addCvNote,
   addTestData,
   cvCounts,
-  deleteCv,
   getCv,
   insertCv,
   keepForReview,
@@ -27,6 +26,7 @@ import {
 } from "@/lib/hq/cvbank";
 import { checkCvFile, removeCvFile } from "@/lib/hq/cvFiles";
 import { DAYS, LEVELS, type CvDetailInput, type Day, type Level, type YesNo } from "@/lib/hq/cvDetailShared";
+import { deleteCvEntry } from "@/lib/hq/cvDelete";
 import { logAction } from "@/lib/hq/log";
 
 const str = (f: FormData, k: string, max: number) => {
@@ -268,12 +268,8 @@ export async function deleteCvAction(formData: FormData): Promise<void> {
   await requireOwner();
   const id = str(formData, "id", 40);
   if (formData.get("confirm") !== "on") redirect(`/hq/cv-bank/${id}?saved=confirm#delete`);
-  const r = (await getCv(id)) ? await deleteCv(id) : null;
-  if (r) {
-    await removeCvFile(r.file);
-    // No name or contact in the log: only that an entry of this type was deleted.
-    await logAction("cv_deleted", await callerHash(), { card: "c1", entityType: "cv", entityId: id, detail: `${KIND_LABEL[r.kind]} entry deleted` });
-  }
+  // Shared with the CV Library bulk delete: removes the entry and its file, and logs one line (no name or contact).
+  await deleteCvEntry(id);
   revalidatePath("/hq");
   redirect(str(formData, "back", 10) === "due" ? "/hq/due?saved=deleted" : "/hq?cv=deleted#s2-cv-bank");
 }

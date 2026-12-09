@@ -265,6 +265,9 @@ export default async function CvBank({ params }: { params: CvParams }) {
               Download CSV
             </a>
           ) : null}
+          <Link href="/hq/cv-library" className={`${btn} px-3`}>
+            CV Library
+          </Link>
           <Link href="/hq/cv-bank/new" className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-[#C9A96A] hover:bg-[#0E2141]/90">
             Add a CV
           </Link>

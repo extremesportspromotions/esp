@@ -12,6 +12,28 @@ export const CV_TYPES = ["application/pdf", "image/jpeg", "image/png"];
 export const CV_EXT_TYPE: Record<string, string> = { pdf: "application/pdf", jpg: "image/jpeg", png: "image/png" };
 export const CV_PATH_RE = /^hq-cvbank\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(-[A-Za-z0-9]+)?\.(pdf|jpg|png)$/;
 
+/**
+ * Reading a saved file back. In production this is only ever the private Blob store. For local testing with
+ * fake files, HQ_LOCAL_CV_DIR can point at a folder on this machine; it is unset on Vercel, and only paths
+ * written as local-test/<name>.<pdf|jpg|png> are ever read from it (they cannot be created through the app).
+ */
+const LOCAL_RE = /^local-test\/[a-z0-9-]+\.(pdf|jpg|png)$/;
+export const cvFilesReadable = (): boolean => cvUploadsEnabled() || !!process.env.HQ_LOCAL_CV_DIR;
+
+export async function openCvFile(path: string): Promise<ReadableStream<Uint8Array> | null> {
+  const dir = process.env.HQ_LOCAL_CV_DIR;
+  if (dir && LOCAL_RE.test(path)) {
+    const { createReadStream } = await import("node:fs");
+    const { Readable } = await import("node:stream");
+    const { join } = await import("node:path");
+    return Readable.toWeb(createReadStream(join(dir, path.slice("local-test/".length)))) as unknown as ReadableStream<Uint8Array>;
+  }
+  if (!cvUploadsEnabled()) return null;
+  const { get } = await import("@vercel/blob");
+  const r = await get(path, { access: "private", useCache: false }).catch(() => null);
+  return r && r.statusCode === 200 ? r.stream : null;
+}
+
 export function cvUploadsEnabled(): boolean {
   return !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
