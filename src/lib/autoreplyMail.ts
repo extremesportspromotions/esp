@@ -31,7 +31,7 @@ export function autoreplyEmail(firstName: string, sportName: string) {
   const html = emailLayout({
     title: AUTOREPLY_SUBJECT,
     body,
-    footer: `Extreme Sports Promotions · <a href="${SITE}" style="color:#ffffff;text-decoration:underline">www.extremesportspromotions.com</a>`,
+    footer: `Extreme Sports Promotions · <a href="${SITE}" style="color:#0E2141;text-decoration:underline">www.extremesportspromotions.com</a>`,
   });
   return { subject: AUTOREPLY_SUBJECT, text, html };
 }

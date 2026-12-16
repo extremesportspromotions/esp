@@ -148,7 +148,7 @@ export function guideEmail(firstName: string, set: GuideEmailSet) {
   const html = emailLayout({
     title: subject,
     body,
-    footer: `Extreme Sports Promotions · <a href="${SITE}" style="color:#ffffff;text-decoration:underline">www.extremesportspromotions.com</a>`,
+    footer: `Extreme Sports Promotions · <a href="${SITE}" style="color:#0E2141;text-decoration:underline">www.extremesportspromotions.com</a>`,
   });
   return { subject, text, html };
 }
