@@ -51,7 +51,8 @@ export type HqAction =
   | "pair_override_set"
   | "pair_override_cleared"
   | "pair_medical_saved"
-  | "pair_cv_updated";
+  | "pair_cv_updated"
+  | "health_details_cleared";
 
 export type HqLogEntry = { at: string; action: HqAction; who: string; detail?: string | null };
 export type LogExtra = { card?: string; entityType?: string; entityId?: string; detail?: string };

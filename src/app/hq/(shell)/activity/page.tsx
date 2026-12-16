@@ -47,6 +47,7 @@ const LABEL: Record<HqAction, string> = {
   pair_override_cleared: "Removed a match override",
   pair_medical_saved: "Saved the private medical row (details not logged)",
   pair_cv_updated: "Updated a CV entry from a match",
+  health_details_cleared: "Cleared a booking's health details (details not logged)",
 };
 
 const when = new Intl.DateTimeFormat("en-GB", {

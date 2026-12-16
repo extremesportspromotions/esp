@@ -9,6 +9,10 @@ import { ukDay } from "@/lib/hq/format";
 import { TestBadge } from "@/components/hq/Badges";
 import { keepCvAction } from "../cv-bank/actions";
 import { matchCountsFor } from "@/lib/hq/organiser";
+import { medicalDueForClearing } from "@/lib/hq/healthClear";
+import { bookingDetailAvailable } from "@/lib/hq/bookings";
+import { clearHealthAction } from "../bookings/health-actions";
+import { ClearHealthDetails } from "@/components/hq/ClearHealthDetails";
 
 export const dynamic = "force-dynamic";
 // Signed out, the 404 must carry no HQ wording, so the title is only set for the owner.
@@ -17,7 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
-const SAVED: Record<string, string> = { kept: "Kept for 24 more months.", deleted: "Entry deleted for good." };
+const SAVED: Record<string, string> = { kept: "Kept for 24 more months.", deleted: "Entry deleted for good.", health_cleared: "Health details cleared." };
+const PROBLEM: Record<string, string> = {
+  health_confirm: "Nothing was cleared. Tick the box to confirm first, then press Clear health details again.",
+  health_nothing: "There are no health details left to clear on that booking.",
+  health_missing: "That booking couldn't be found.",
+};
 
 /**
  * The monthly "Due for deletion" list. HQ never deletes anything by itself.
@@ -27,8 +36,9 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
   await requireOwner();
   if (!dbConfigured()) notFound();
   const { saved } = await searchParams;
-  const [bookings, cvs] = await Promise.all([dueForDeletion(), cvsDueForDeletion()]);
+  const [bookings, cvs, medical] = await Promise.all([dueForDeletion(), cvsDueForDeletion(), medicalDueForClearing()]);
   const matches = await matchCountsFor(bookings.map((b) => b.id));
+  const medicalAvailable = await bookingDetailAvailable();
   return (
     <div className="space-y-4">
       <Link href="/hq" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
@@ -86,6 +96,44 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
           </ul>
         )}
       </section>
+
+      {saved && PROBLEM[saved] ? (
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">{PROBLEM[saved]}</p>
+      ) : null}
+
+      {medicalAvailable ? (
+      <section id="due-medical" className={`${box} scroll-mt-4`} aria-labelledby="due-med" data-due-medical>
+        <h2 id="due-med" className="text-base font-extrabold text-[#0E2141]">
+          Medical requirements <span className="font-semibold text-slate-500">({medical.length})</span>
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Health details kept three months or more after the match was marked complete. Nothing is cleared automatically:
+          open Clear health details and confirm when you are ready. You can also clear them sooner, for example if someone
+          withdraws their consent, from the booking page.
+        </p>
+        {medical.length === 0 ? (
+          <p className="mt-3 text-base text-slate-600">Nothing due.</p>
+        ) : (
+          <ul className="mt-3 space-y-3">
+            {medical.map((b) => (
+              <li key={b.id} className="rounded-lg border border-slate-200 p-3" data-due-medical-item>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <Link href={`/hq/bookings/${b.id}#medical-h`} className="min-w-0 break-words text-base font-extrabold text-[#0E2141] hover:underline">
+                    {b.customer_name}
+                  </Link>
+                  {b.is_test ? <TestBadge /> : null}
+                </div>
+                <p className="text-sm text-slate-700">{b.sport_label || "Sport not chosen"}</p>
+                <p className="text-sm text-slate-600">
+                  Match complete {ukDay(b.completed_at)} · clear from <span className="font-semibold text-red-800">{ukDay(b.due_at)}</span>
+                </p>
+                <ClearHealthDetails bookingId={b.id} action={clearHealthAction} from="due" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      ) : null}
 
       <section className={box} aria-labelledby="due-bk">
         <h2 id="due-bk" className="text-base font-extrabold text-[#0E2141]">

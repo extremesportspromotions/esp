@@ -18,6 +18,9 @@ import { detailRowsFor, medicalView } from "@/lib/hq/bookingDetailView";
 import { healthFromNotes } from "@/lib/hq/healthText";
 import { PaymentBadge, StatusBadge, TestBadge, Under18Badge } from "@/components/hq/Badges";
 import { addNoteAction, setStatusAction } from "../actions";
+import { clearHealthAction } from "../health-actions";
+import { healthState } from "@/lib/hq/healthClear";
+import { ClearHealthDetails } from "@/components/hq/ClearHealthDetails";
 import { startMatchAction } from "../../organiser/actions";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +64,8 @@ export default async function BookingDetail({
   const extra = detailRowsFor(b);
   const medical = medicalView(b);
   const oldHealth = healthFromNotes(b.notes);
+  const health = await healthState(b.id);
+  const canClear = health.available && !health.clearedAt && (health.bookingText || health.sensitiveText);
   const tel = (p: string) => (p ? <a className="font-semibold text-[#0E2141] underline" href={`tel:${p.replace(/\s/g, "")}`}>{p}</a> : "");
   const mail = (e: string) => (e ? <a className="font-semibold text-[#0E2141] underline" href={`mailto:${e}`}>{e}</a> : "");
 
@@ -87,9 +92,14 @@ export default async function BookingDetail({
             Under 18: deal with the parent or guardian below, and check their consent before any match.
           </p>
         ) : null}
-        {saved ? (
+        {saved && saved !== "health_confirm" && saved !== "health_nothing" ? (
           <p role="status" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
-            {saved === "note" ? "Note saved." : "Status saved."}
+            {saved === "note" ? "Note saved." : saved === "health_cleared" ? "Health details cleared." : "Status saved."}
+          </p>
+        ) : null}
+        {saved === "health_confirm" || saved === "health_nothing" ? (
+          <p role="alert" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">
+            {saved === "health_confirm" ? "Nothing was cleared. Tick the box to confirm first, then press Clear health details again." : "There are no health details left to clear on this booking."}
           </p>
         ) : null}
       </div>
@@ -157,6 +167,13 @@ export default async function BookingDetail({
                   <p className="mt-1 whitespace-pre-line break-words rounded-lg bg-slate-50 px-3 py-2 text-base text-slate-900">{oldHealth}</p>
                 </>
               ) : null}
+              {canClear ? <ClearHealthDetails bookingId={b.id} action={clearHealthAction} from="booking" /> : null}
+            </section>
+          ) : canClear ? (
+            <section className={box} aria-labelledby="medical-h" data-medical-section>
+              <h2 id="medical-h" className={h2}>Medical requirements (private)</h2>
+              <p className="mt-2 text-sm text-slate-600">The private medical row on this booking&apos;s match holds health details.</p>
+              <ClearHealthDetails bookingId={b.id} action={clearHealthAction} from="booking" />
             </section>
           ) : null}
 
