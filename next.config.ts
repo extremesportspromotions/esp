@@ -37,8 +37,26 @@ const nextConfig: NextConfig = {
       { source: "/health/:path*", destination: "/", permanent: true },
       { source: "/group-bookings", destination: "/", permanent: true },
       { source: "/group-bookings/:path*", destination: "/", permanent: true },
-      { source: "/shop/smart-casual", destination: "/shop/smartcasual", permanent: true },
-      { source: "/shop/smart-casual/", destination: "/shop/smartcasual", permanent: true },
+      // Extra shop addresses (older names, aliases and filtered views) are no longer separate pages;
+      // each permanently redirects (308) to the matching linked shop section (Matthew, 16 Dec 2026 20:17).
+      // /shop/bags and /shop/headwear were filtered views of Accessories; /shop/smartcasual of Men's.
+      ...Object.entries({
+        "/shop/men": "/shop/mens",
+        "/shop/apparel": "/shop/mens",
+        "/shop/denim": "/shop/mens",
+        "/shop/all": "/shop/mens",
+        "/shop/smartcasual": "/shop/mens",
+        "/shop/smart-casual": "/shop/mens",
+        "/shop/women": "/shop/womens",
+        "/shop/equipment": "/shop/accessories",
+        "/shop/gear": "/shop/accessories",
+        "/shop/outerwear": "/shop/accessories",
+        "/shop/bags": "/shop/accessories",
+        "/shop/headwear": "/shop/accessories",
+      }).flatMap(([source, destination]) => [
+        { source, destination, permanent: true },
+        { source: `${source}/`, destination, permanent: true },
+      ]),
     ];
   },
   async headers() {

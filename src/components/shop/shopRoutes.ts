@@ -11,22 +11,11 @@ export const PAGE_TITLE: Record<TabId, string> = {
   equipment: "Accessories",
 };
 
-/** Path segments that should open a catalogue, including older names and aliases. */
+/** Path segments that open a catalogue. Older names and aliases now permanently redirect (next.config.ts). */
 export const SECTION_PARAMS: Record<string, { tab: TabId; sub: string | null; anchor?: string }> = {
   mens: { tab: "mens", sub: null },
-  men: { tab: "mens", sub: null },
   womens: { tab: "womens", sub: null },
-  women: { tab: "womens", sub: null },
   accessories: { tab: "equipment", sub: null },
-  equipment: { tab: "equipment", sub: null },
-  gear: { tab: "equipment", sub: null, anchor: "recommended" },
-  bags: { tab: "equipment", sub: "Bags" },
-  headwear: { tab: "equipment", sub: "Headwear" },
-  outerwear: { tab: "equipment", sub: null, anchor: "accessories" },
-  apparel: { tab: "mens", sub: null },
-  smartcasual: { tab: "mens", sub: "Smart casual" },
-  denim: { tab: "mens", sub: null, anchor: "denim" },
-  all: { tab: "mens", sub: null },
 };
 
 export function parseSectionParam(section: string) {
