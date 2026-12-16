@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
       // The homepage now shows the booking enquiry form again, which reads ?sport= and ?type=,
       // so /?sport=… and /?type=… stay on the homepage (enquiry removal prep, 16 Dec 2026).
       // /group-bookings has been removed; the old corporate page follows it to the Bookings homepage.
+      // The enquiry page /find-a-coach has been removed; old addresses go to the homepage, which shows
+      // How it works and the booking form. Query strings such as ?sport=<id> and ?fee=... are kept, so old
+      // Book now links still preselect the sport; the browser keeps #enquire / #how-it-works.
+      { source: "/find-a-coach", destination: "/", permanent: true },
+      { source: "/find-a-coach/", destination: "/", permanent: true },
       { source: "/corporate-teams", destination: "/", permanent: true },
       { source: "/corporate-teams/", destination: "/", permanent: true },
       // Removed pages: /books, /films, /health (Xspeaks) and /group-bookings, with any sub-paths.
