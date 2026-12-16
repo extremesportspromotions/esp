@@ -74,10 +74,6 @@ const CORPORATE_MATCH_FEES = [
   { value: "corporate-company", label: "Company" },
 ] as const;
 
-const SOLO_GROUP_OPTIONS = [
-  { value: "solo", label: "Solo" },
-  { value: "group", label: "Group" },
-] as const;
 
 const DAY_OPTIONS = [
   { value: "1", label: "1" },
@@ -170,7 +166,8 @@ const initial: QuizState = {
   location: "",
   travel: "anywhere-uk",
   matchFee: "",
-  groupSize: "",
+  // "Number of people" box at the top of the form (Matthew, 16 Dec 2026). 1 = individual questions, 2+ = group questions.
+  groupSize: "1",
   organisation: "",
   days: "",
   riskAck: false,
@@ -464,14 +461,17 @@ export default function ContactForm() {
   }, []);
   // /?type=group#enquire (Group bookings page) preselects Group. Older
   // ?type=team, ?type=company and ?type=corporate links do the same.
-  const [groupMode, setGroupMode] = useState(false);
+  // The Solo / Group buttons are replaced by the "Number of people" box: 2 or more people is a group.
+  // Group links (?type=group, team, company, corporate) empty the box so the visitor types the number;
+  // we never guess a group size.
+  const groupMode = parseGroupSize(values.groupSize) >= 2;
+  const peopleValid = parseGroupSize(values.groupSize) >= 1;
   useEffect(() => {
     const type = new URLSearchParams(window.location.search).get("type");
     if (!GROUP_ENQUIRY_TYPES.has(type ?? "")) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setGroupMode(true);
     setValues((v) => {
-      const cleared = PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "" } : v;
+      const cleared = PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "", groupSize: "" } : { ...v, groupSize: "" };
       if (type === "company") return { ...cleared, matchFee: "corporate-company" };
       if (type === "team") return { ...cleared, matchFee: "corporate-teams" };
       return cleared;
@@ -493,20 +493,21 @@ export default function ContactForm() {
     [step],
   );
 
-  const canContinue = isStepValid(step, values, groupMode);
+  const canContinue = peopleValid && isStepValid(step, values, groupMode);
 
-  const setEnquiryMode = (nextGroup: boolean) => {
-    setGroupMode(nextGroup);
+  /** "Number of people" box. Crossing between 1 and 2+ clears the fee choice that no longer applies. */
+  const setPeople = (raw: string) => {
     setValues((v) => {
-      if (nextGroup) {
-        return PRIVATE_FEE_VALUES.has(v.matchFee) ? { ...v, matchFee: "" } : v;
+      const wasGroup = parseGroupSize(v.groupSize) >= 2;
+      const nowGroup = parseGroupSize(raw) >= 2;
+      if (nowGroup && !wasGroup && PRIVATE_FEE_VALUES.has(v.matchFee)) return { ...v, groupSize: raw, matchFee: "" };
+      if (!nowGroup && wasGroup && (v.matchFee === "corporate-teams" || v.matchFee === "corporate-company")) {
+        return { ...v, groupSize: raw, matchFee: "", organisation: "", days: "" };
       }
-      if (v.matchFee === "corporate-teams" || v.matchFee === "corporate-company") {
-        return { ...v, matchFee: "", groupSize: "", organisation: "", days: "" };
-      }
-      return v;
+      return { ...v, groupSize: raw };
     });
   };
+  const people = parseGroupSize(values.groupSize);
   const emailInvalid =
     emailTouched &&
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim());
@@ -536,7 +537,7 @@ export default function ContactForm() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (sending) return;
-    if (!isStepValid(3, values, groupMode) || !isStepValid(5, values, groupMode) || !isStepValid(6, values, groupMode)) {
+    if (!peopleValid || !isStepValid(3, values, groupMode) || !isStepValid(5, values, groupMode) || !isStepValid(6, values, groupMode)) {
       setEmailTouched(true);
       setTouched((t) => ({ ...t, name: true, phone: true }));
       return;
@@ -783,13 +784,30 @@ export default function ContactForm() {
                   onChange={(e) => setHoney(e.target.value)}
                 />
               </div>
-              <ChipGroup
-                legend="Solo or group"
-                name="enquiryMode"
-                options={SOLO_GROUP_OPTIONS}
-                value={groupMode ? "group" : "solo"}
-                onChange={(v) => setEnquiryMode(v === "group")}
-              />
+              <div>
+                <label htmlFor="groupSize" className="mb-1 block text-sm font-medium text-[#1A1A1A]">
+                  Number of people
+                </label>
+                <input
+                  id="groupSize"
+                  name="groupSize"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={50}
+                  step={1}
+                  value={values.groupSize}
+                  onChange={(e) => setPeople(e.target.value)}
+                  className={`${fieldClass} max-w-[8rem]`}
+                />
+                <p className="mt-2 text-sm font-semibold text-[#1A1A1A]" aria-live="polite">
+                  {people > GROUP_MAX_PEOPLE
+                    ? "Groups of more than 5 are quoted on request"
+                    : people >= 1
+                      ? `Total: ${groupTotalLine(people)}`
+                      : "£19.99 per person"}
+                </p>
+              </div>
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <p
@@ -1116,7 +1134,7 @@ export default function ContactForm() {
                           onChange={(v) => setField("matchFee", v)}
                         />
                         <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
-                          For a group of up to 5, or a company or team booking, choose Group above. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
+                          For a group of up to 5, or a company or team booking, enter the number of people above. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
                       </>
@@ -1141,22 +1159,6 @@ export default function ContactForm() {
                             autoComplete="organization"
                             value={values.organisation}
                             onChange={(e) => setField("organisation", e.target.value)}
-                            className={fieldClass}
-                          />
-                        </div>
-                        <div>
-                          <label htmlFor="groupSize" className="mb-1 block text-sm font-semibold text-[#1A1A1A]">
-                            How many people?
-                          </label>
-                          <input
-                            id="groupSize"
-                            name="groupSize"
-                            type="number"
-                            inputMode="numeric"
-                            min={1}
-                            max={50}
-                            value={values.groupSize}
-                            onChange={(e) => setField("groupSize", e.target.value)}
                             className={fieldClass}
                           />
                         </div>
