@@ -152,8 +152,8 @@ function OfferPanel({ card, onClose }: { card: DirectoryCard; onClose: () => voi
           <li key={key} className="rounded-md border border-[#0E2141]/15 bg-white p-4">
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="text-base font-semibold leading-snug text-[#0E2141]">{row.want}</h3>
-              <p className="shrink-0 text-right">
-                <span className="text-2xl font-semibold tracking-tight text-[#0E2141]">{row.fee}</span>
+              <p className="shrink-0 whitespace-nowrap text-right">
+                <span className="text-lg font-semibold tracking-tight text-[#0E2141] sm:text-xl">{row.fee}</span>
                 <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#1C1917]/55">match fee</span>
               </p>
             </div>

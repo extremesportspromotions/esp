@@ -32,9 +32,9 @@ You pay the match fee up front, when you enquire. The coach or club then bills t
 
 ESP match fee:
 
-- Experience day, one person, one day: **£19**
-- Training, one person, one course: **£49**
-- Group booking, up to 5 people: **£99**
+- Experience day, one person, one day: **£19.99 per person**
+- Training, one person, one course: **£19.99 per person**
+- Group booking, up to 5 people: **£19.99 per person**
 
 The group fee is for a [Group booking](/) of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request.
 

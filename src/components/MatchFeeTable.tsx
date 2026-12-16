@@ -1,9 +1,9 @@
 import { REFUND_LINE, FEE_COVERS } from "@/lib/payment";
 
 export const MATCH_FEE_ROWS = [
-  { want: "Experience day, one person, one day", fee: "£19" },
-  { want: "Training, one person, one course", fee: "£49" },
-  { want: "Group booking, up to 5", fee: "£99" },
+  { want: "Experience day, one person, one day", fee: "£19.99 per person" },
+  { want: "Training, one person, one course", fee: "£19.99 per person" },
+  { want: "Group booking, up to 5", fee: "£19.99 per person" },
 ] as const;
 
 /** The match fees as clean, easy-to-read lines: what you want on the left, the fee on the right. */
@@ -18,7 +18,7 @@ export default function MatchFeeTable() {
         {MATCH_FEE_ROWS.map((r) => (
           <li key={r.want} className="flex items-baseline justify-between gap-4 py-2 text-sm leading-snug text-[#1C1917]/80">
             <span>{r.want}</span>
-            <span className="shrink-0 font-semibold text-[#1C1917]">{r.fee}</span>
+            <span className="shrink-0 whitespace-nowrap font-semibold text-[#1C1917]">{r.fee}</span>
           </li>
         ))}
       </ul>

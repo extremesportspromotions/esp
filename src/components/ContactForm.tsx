@@ -65,8 +65,8 @@ function normaliseUkPhone(raw: string): string | null {
 const isUkPhone = (raw: string) => normaliseUkPhone(raw) !== null;
 
 const PRIVATE_MATCH_FEES = [
-  { value: "experience-day", label: "Experience day, one person, one day - £19" },
-  { value: "become-qualified", label: "Training, one person, one course - £49" },
+  { value: "experience-day", label: "Experience day, one person, one day - £19.99 per person" },
+  { value: "become-qualified", label: "Training, one person, one course - £19.99 per person" },
 ] as const;
 
 const CORPORATE_MATCH_FEES = [
@@ -119,6 +119,16 @@ function feeLabelFor(values: QuizState, groupMode: boolean): string {
   }
   if (parseGroupSize(values.groupSize) > 5) return "Quoted on request";
   return MATCH_FEE_PRICES[values.matchFee]?.name || "Group booking, up to 5 people: £99";
+}
+
+/** Display only (test version): the fee label shown on the final payment step, with the new £19.99 per person price. */
+function displayFeeLabelFor(values: QuizState, groupMode: boolean): string {
+  const label = feeLabelFor(values, groupMode);
+  if (!groupMode) {
+    const shown = labelFor(PRIVATE_MATCH_FEES, values.matchFee);
+    return shown || label;
+  }
+  return label.replace("(£99)", "(£19.99 per person)").replace(": £99", ": £19.99 per person");
 }
 
 type QuizState = {
@@ -1100,7 +1110,7 @@ export default function ContactForm() {
                           onChange={(v) => setField("matchFee", v)}
                         />
                         <p className="text-sm leading-relaxed text-[#1C1917]/70">
-                          For a group of up to 5, or a company or team booking, choose Group above. The fee is £99 for a group booking of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
+                          For a group of up to 5, or a company or team booking, choose Group above. The fee is £19.99 per person for a group booking of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
                       </>
@@ -1155,7 +1165,7 @@ export default function ContactForm() {
                           <p className="text-sm font-semibold text-[#1C1917]">
                             {parseGroupSize(values.groupSize) > 5
                               ? "Quoted on request"
-                              : "Group booking, up to 5 people: £99"}
+                              : "Group booking, up to 5 people: £19.99 per person"}
                           </p>
                           <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/70">
                             You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.
@@ -1306,7 +1316,7 @@ export default function ContactForm() {
                       </select>
                     </div>
 
-                    <PaymentStep feeLabel={feeLabelFor(values, groupMode)} />
+                    <PaymentStep feeLabel={displayFeeLabelFor(values, groupMode)} />
 
                     <div id="fee-note" className="space-y-2 text-sm text-[#1C1917]/55">
                       <p>All our coaches are UK-based.</p>
