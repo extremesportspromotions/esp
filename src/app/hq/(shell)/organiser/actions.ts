@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { query } from "@/lib/db";
 import { callerHash, requireOwner } from "@/lib/hq/auth";
-import { STATUS_LABEL, type BookingStatus } from "@/lib/hq/bookings";
+import { STATUS_LABEL, consentedMedical, getBooking, type BookingStatus } from "@/lib/hq/bookings";
 import { logAction } from "@/lib/hq/log";
 import {
   REPLIES,
@@ -111,6 +111,12 @@ export async function generateTemplatesAction(id: string, raw: unknown): Promise
     return { ok: false, error: "The chosen club or coach is now marked Do Not Use. Choose another one." };
   }
   const f = m.form;
+  // Stage 5D: the student's Medical requirements go into the CLUB email only, and only if they ticked consent.
+  // Built here at generation time from the booking. It is not stored on the match and not in the customer email.
+  const booking = await getBooking(m.booking_id);
+  const consented = booking ? consentedMedical(booking) : "";
+  const handEdited = m.pair?.sensitive?.student;
+  const medicalRequirements = consented ? (handEdited !== undefined ? handEdited.trim() : consented) : "";
   const templates = buildTemplates({
     sport: sportWord(sports.find((s) => s.id === m.sport_id)?.name ?? m.sport_label),
     customerName: f.customerName,
@@ -126,6 +132,7 @@ export async function generateTemplatesAction(id: string, raw: unknown): Promise
     location: f.location,
     level: f.level,
     specialRequirements: f.specialRequirements,
+    medicalRequirements,
     paid: m.payment_status === "paid",
     feePence: m.fee_pence,
     club: {

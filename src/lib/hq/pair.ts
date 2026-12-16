@@ -185,6 +185,14 @@ export function monthsFromText(t: string): number[] {
   const s = t.toLowerCase();
   const out = new Set<number>();
   for (const [re, n] of MONTH_WORDS) if (re.test(s)) out.add(n);
+  // "28 June 2027 to 3 August 2027" also covers July: fill the months between the first and last one written.
+  if (/\bto\b|\buntil\b|\s-\s|–/.test(s) && out.size >= 2) {
+    const at = MONTH_WORDS.map(([re, n]) => [s.search(re), n] as const).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0]);
+    for (let m = at[0][1], guard = 0; guard < 12; guard++, m = (m % 12) + 1) {
+      out.add(m);
+      if (m === at[at.length - 1][1]) break;
+    }
+  }
   if (/\bspring\b/.test(s)) [3, 4, 5].forEach((n) => out.add(n));
   if (/\bsummer\b/.test(s)) [6, 7, 8].forEach((n) => out.add(n));
   if (/\b(autumn|fall)\b/.test(s)) [9, 10, 11].forEach((n) => out.add(n));
@@ -209,6 +217,14 @@ export type StudentSource = {
   travel: string;
   under_18: boolean;
   form: { level: string; dates: string; location: string; groupSize: string; under18: boolean };
+  /** 5D. Absent (or detail false) when migration 0005 is not applied. */
+  detail?: boolean;
+  experience?: string; // already a label, e.g. "A few times"
+  ageYears?: number | null;
+  flexible?: boolean;
+  budgetMax?: number | null; // pounds, top of the band they chose
+  /** Only the medical text the student consented to share, and not cleared. Empty otherwise. */
+  medical?: string;
 };
 export type CoachSource = {
   sport_ids: string[];
@@ -237,15 +253,15 @@ export function studentPrefill(b: StudentSource): StudentAns {
   return {
     sport: b.sport_id,
     level: levelFromText(b.form.level),
-    experience: "",
+    experience: b.experience ?? "",
     ageBand: b.age_band,
-    ageYears: null,
+    ageYears: b.ageYears ?? null,
     under18: b.form.under18 || b.under_18 || b.age_band === "under-18",
     town: b.form.location,
     travelMiles: travelFromText(b.travel),
     dates: b.form.dates,
-    flexible: false,
-    budgetMax: null,
+    flexible: b.flexible ?? false,
+    budgetMax: b.budgetMax ?? null,
     solo: b.kind === "individual",
     groupSize: Number.isFinite(size) && size > 0 ? size : null,
   };
@@ -285,6 +301,7 @@ export type PairRow = {
 };
 
 type Ctx = {
+  studentDetail: boolean;
   s: StudentAns;
   c: CoachAns;
   sportLabel: (id: string) => string;
@@ -366,8 +383,8 @@ function evPlace({ s, c, miles, coachTown }: Ctx): Ev {
     ? { auto: "met", why: `About ${d} miles apart, within what one side will travel.`, student, coach }
     : { auto: "not_met", why: `About ${d} miles apart, further than either side will travel.`, student, coach };
 }
-function evDates({ s, c }: Ctx): Ev {
-  const student = [s.dates || NC, s.flexible ? "Flexible" : "Flexible tick: not yet collected"];
+function evDates({ s, c, studentDetail }: Ctx): Ev {
+  const student = [s.dates || NC, s.flexible ? "Flexible" : studentDetail ? "Not flexible" : "Flexible tick: not yet collected"];
   const avail = [monthsLabel(c.months), c.days.length ? c.days.map((d) => DAY_LABEL[d]).join(", ") : ""].filter(Boolean).join(" · ");
   const coach = [avail || NC, c.availNote].filter(Boolean);
   if (s.flexible || looksFlexible(s.dates)) return { auto: "met", why: "The student is flexible on dates.", student, coach };
@@ -379,16 +396,20 @@ function evDates({ s, c }: Ctx): Ev {
     ? { auto: "met", why: "The student's month is one they're available.", student, coach }
     : { auto: "not_met", why: "The student's month isn't one they list as available.", student, coach };
 }
-function evBudget({ s, c }: Ctx): Ev {
+function evBudget({ s, c, studentDetail }: Ctx): Ev {
   const unit = c.priceUnit ? ` per ${c.priceUnit}` : "";
   const price =
     c.priceFrom != null && c.priceTo != null
       ? c.priceFrom === c.priceTo ? `${gbp(c.priceFrom)}${unit}` : `${gbp(c.priceFrom)} to ${gbp(c.priceTo)}${unit}`
       : c.priceFrom != null ? `From ${gbp(c.priceFrom)}${unit}` : c.priceTo != null ? `Up to ${gbp(c.priceTo)}${unit}` : "";
-  const student = [s.budgetMax != null ? `Up to ${pounds(s.budgetMax)} for the club's own charge` : `Budget: ${NC.toLowerCase()}`];
+  const student = [
+    s.budgetMax != null
+      ? s.budgetMax >= 100000 ? "Over £400 for the club's own charge" : `Up to ${pounds(s.budgetMax)} for the club's own charge`
+      : studentDetail ? "No budget given" : `Budget: ${NC.toLowerCase()}`,
+  ];
   const coach = [price ? `Their own charge: ${price}` : `Their own charge: ${NC.toLowerCase()}`, c.priceNote ? `Note: ${c.priceNote}` : ""].filter(Boolean);
   const low = c.priceFrom ?? c.priceTo;
-  if (s.budgetMax == null || low == null) return { auto: "unknown", why: s.budgetMax == null ? "The student's budget isn't collected yet." : "They haven't given their own price yet.", student, coach };
+  if (s.budgetMax == null || low == null) return { auto: "unknown", why: s.budgetMax == null ? (studentDetail ? "The student didn't give a budget." : "The student's budget isn't collected yet.") : "They haven't given their own price yet.", student, coach };
   return s.budgetMax * 100 >= low
     ? { auto: "met", why: "Their price starts within the student's budget.", student, coach }
     : { auto: "not_met", why: "Their price starts above the student's budget.", student, coach };
@@ -478,10 +499,12 @@ export function evaluatePair(i: PairInput): PairResult {
   const s: StudentAns = { ...studentPrefill(i.student), ...i.edits.s };
   const c: CoachAns = { ...coachPrefill(src), ...i.edits.c };
   const sens: Sensitive = { ...(i.edits.sensitive ?? {}) };
+  // What the student wrote and agreed to share fills in until an edit is made here.
+  if (sens.student === undefined && i.student.medical) sens.student = i.student.medical;
   // The CV entry's own access answer fills in until an edit is made here.
   if (sens.coachAccess === undefined && src.accessOk) sens.coachAccess = src.accessOk;
   if (sens.coachNotes === undefined && src.accessNotes) sens.coachNotes = src.accessNotes;
-  const ctx: Ctx = { s, c, sportLabel: i.sportLabel, miles: i.miles, coachTown: i.coachTown, hasCoach, hasDetail: src.hasDetail, accessOk: src.accessOk, sensitive: sens };
+  const ctx: Ctx = { studentDetail: Boolean(i.student.detail), s, c, sportLabel: i.sportLabel, miles: i.miles, coachTown: i.coachTown, hasCoach, hasDetail: src.hasDetail, accessOk: src.accessOk, sensitive: sens };
   const rows: PairRow[] = ROW_IDS.map((id) => {
     const ev = EVAL[id](ctx);
     const hand = id === "medical" ? (i.edits.sensitive?.status ? { status: i.edits.sensitive.status, reason: "" } : undefined) : i.edits.set[id];

@@ -7,6 +7,11 @@ import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
 import { paymentStatusLabel, startPayment, REFUND_LINE, FEE_COVERS } from "@/lib/payment";
 import { MATCH_FEE_PRICES } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
+import {
+  BUDGETS, EXPERIENCE, GOAL_MAX, MEDICAL_CONSENT, MEDICAL_CONSENT_UNDER18, MEDICAL_EMAIL_FALLBACK_NOTE, MEDICAL_EMAIL_GIVEN,
+  MEDICAL_EMAIL_NONE, MEDICAL_EMAIL_NOT_ASKED, MEDICAL_FORMS_NOTE, MEDICAL_GROUP_NOTE, MEDICAL_HELPER, MEDICAL_LABEL, MEDICAL_MAX,
+  MEDICAL_PRIVATE_NOTE, datesText, isIsoDay, labelOf,
+} from "@/lib/enquiryDetail";
 
 const TOTAL_STEPS = 6;
 
@@ -126,7 +131,16 @@ type QuizState = {
   level: string;
   goal: string;
   ageBand: string;
-  healthNote: string;
+  experience: string;
+  ageYears: string;
+  groupUnder18: string;
+  postcode: string;
+  datesFrom: string;
+  datesTo: string;
+  datesFlexible: boolean;
+  budget: string;
+  medicalText: string;
+  medicalConsent: boolean;
   location: string;
   travel: string;
   matchFee: string;
@@ -149,7 +163,16 @@ const initial: QuizState = {
   level: "",
   goal: "",
   ageBand: "",
-  healthNote: "",
+  experience: "",
+  ageYears: "",
+  groupUnder18: "",
+  postcode: "",
+  datesFrom: "",
+  datesTo: "",
+  datesFlexible: false,
+  budget: "",
+  medicalText: "",
+  medicalConsent: false,
   location: "",
   travel: "anywhere-uk",
   matchFee: "",
@@ -175,6 +198,21 @@ const STEP_TITLES = [
   "Match fee",
   "Safety + contact",
 ] as const;
+
+const YES_NO = [
+  { value: "yes", label: "Yes" },
+  { value: "no", label: "No" },
+] as const;
+
+/** The exact age, 1 to 17, or null. */
+const parseAgeYears = (raw: string): number | null => {
+  const n = /^\d{1,2}$/.test(raw.trim()) ? Number.parseInt(raw, 10) : NaN;
+  return Number.isInteger(n) && n >= 1 && n <= 17 ? n : null;
+};
+const datesValid = (v: QuizState) =>
+  (Boolean(v.datesFrom) || v.datesFlexible) &&
+  (!v.datesFrom || isIsoDay(v.datesFrom)) &&
+  (!v.datesTo || (isIsoDay(v.datesTo) && (!v.datesFrom || v.datesTo >= v.datesFrom)));
 
 type SendStatus = "idle" | "sending" | "success" | "error";
 
@@ -213,7 +251,7 @@ function labelFor(
  */
 const NOT_APPLICABLE = "Not applicable (18 or over)";
 
-function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
+function buildPayload(values: QuizState, honey: string, groupMode: boolean, detail: boolean) {
   const sport = sports.find((s) => s.id === values.sport);
   const sportName = sport ? (sport.mapLabel ?? sport.name) : values.sport;
   const pageUrl = typeof window === "undefined" ? "" : window.location.href;
@@ -244,7 +282,18 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     Sport: sportName,
     Level: labelFor(LEVELS, values.level),
     Goal: values.goal.trim() || "—",
-    "Injuries or conditions": values.healthNote.trim() || "—",
+    ...(detail
+      ? {
+          Experience: labelOf(EXPERIENCE, values.experience),
+          "Exact age": under18 ? (parseAgeYears(values.ageYears)?.toString() ?? "") : NOT_APPLICABLE,
+          ...(groupMode ? { "Anyone in the group under 18": values.groupUnder18 === "yes" ? "Yes" : "No" } : {}),
+          Postcode: values.postcode.trim() || "—",
+          "Dates wanted": datesText(values.datesFrom, values.datesTo, values.datesFlexible) || "—",
+          Budget: values.budget ? labelOf(BUDGETS, values.budget) : "—",
+          // The text itself is NEVER put in the email. It goes to the private HQ copy only.
+          "Medical requirements": values.medicalText.trim() ? MEDICAL_EMAIL_GIVEN : MEDICAL_EMAIL_NONE,
+        }
+      : { "Medical requirements": MEDICAL_EMAIL_NOT_ASKED }),
     "Town / city": values.location.trim(),
     "How far they will travel": labelFor(TRAVEL_OPTIONS, values.travel),
     "Match fee band": feeLabelFor(values, groupMode),
@@ -275,15 +324,17 @@ const chipBase =
 const chipIdle = "border-[#1C1917]/20 bg-[#1C1917]/5 text-[#1C1917] hover:border-accent/60 hover:text-accent";
 const chipActive = "border-accent bg-accent text-white shadow-md shadow-accent/20";
 
-function isStepValid(step: number, values: QuizState, groupMode: boolean): boolean {
+function isStepValid(step: number, values: QuizState, groupMode: boolean, detail: boolean): boolean {
   switch (step) {
     case 1:
       return Boolean(values.sport);
     case 2:
-      return Boolean(values.level);
+      return Boolean(values.level) && (!detail || EXPERIENCE.some((o) => o.value === values.experience));
     case 3:
       return (
         Boolean(values.ageBand) &&
+        (!detail || values.ageBand !== UNDER_18 || parseAgeYears(values.ageYears) !== null) &&
+        (!detail || !groupMode || values.groupUnder18 === "yes" || values.groupUnder18 === "no") &&
         (values.ageBand !== UNDER_18 ||
           (values.guardianConsent &&
             Boolean(values.guardianName.trim()) &&
@@ -291,7 +342,7 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
             isEmail(values.guardianEmail)))
       );
     case 4:
-      return Boolean(values.location.trim() && values.travel);
+      return Boolean(values.location.trim() && values.travel) && (!detail || datesValid(values));
     case 5:
       if (groupMode) {
         return (
@@ -306,6 +357,7 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
     case 6:
       return (
         values.riskAck &&
+        (!detail || !values.medicalText.trim() || values.medicalConsent) &&
         Boolean(values.name.trim()) &&
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()) &&
         isUkPhone(values.phone)
@@ -427,6 +479,21 @@ export default function ContactForm() {
   const progressId = useId();
   const [step, setStep] = useState(1);
   const [values, setValues] = useState<QuizState>(initial);
+  // True only when the private database has the Stage 5D columns. Until then the form is the earlier one, and asks
+  // nothing new (including the medical box), so a booking can never be lost on a missing column.
+  const [detail, setDetail] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/enquiry-fields", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { detail?: boolean } | null) => {
+        if (live && j && j.detail === true) setDetail(true);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
 
   // Deep links such as /?sport=skydiving#enquire (used by the Guides pages)
   // pre-select that sport in step 1.
@@ -476,7 +543,7 @@ export default function ContactForm() {
     [step],
   );
 
-  const canContinue = isStepValid(step, values, groupMode);
+  const canContinue = isStepValid(step, values, groupMode, detail);
 
   const setEnquiryMode = (nextGroup: boolean) => {
     setGroupMode(nextGroup);
@@ -519,7 +586,7 @@ export default function ContactForm() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (sending) return;
-    if (!isStepValid(3, values, groupMode) || !isStepValid(5, values, groupMode) || !isStepValid(6, values, groupMode)) {
+    if (!([2, 3, 4, 5, 6] as const).every((n) => isStepValid(n, values, groupMode, detail))) {
       setEmailTouched(true);
       setTouched((t) => ({ ...t, name: true, phone: true }));
       return;
@@ -541,7 +608,7 @@ export default function ContactForm() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(buildPayload(values, honey, groupMode)),
+        body: JSON.stringify(buildPayload(values, honey, groupMode, detail)),
         signal: controller.signal,
       });
       const data: unknown = await res.json().catch(() => null);
@@ -576,14 +643,32 @@ export default function ContactForm() {
               location: values.location.trim(),
               travel: labelFor(TRAVEL_OPTIONS, values.travel),
               level: labelFor(LEVELS, values.level),
-              notes: [values.goal.trim(), values.healthNote.trim() ? `Injuries or conditions: ${values.healthNote.trim()}` : ""]
-                .filter(Boolean)
-                .join("\n"),
+              notes: values.goal.trim(),
+              dates: detail ? datesText(values.datesFrom, values.datesTo, values.datesFlexible) : "",
+              detail: detail
+                ? {
+                    experience: values.experience,
+                    goal: values.goal.trim(),
+                    ageYears: under18 ? parseAgeYears(values.ageYears) : null,
+                    groupHasUnder18: groupMode ? values.groupUnder18 === "yes" : null,
+                    postcode: values.postcode.trim(),
+                    datesFrom: values.datesFrom,
+                    datesTo: values.datesTo,
+                    datesFlexible: values.datesFlexible,
+                    budget: values.budget,
+                    callTime: values.callTime,
+                    guardianConsent: under18 ? values.guardianConsent : null,
+                    riskAcknowledged: values.riskAck,
+                    // Sent to the private HQ copy only, and only with the tick.
+                    medicalText: values.medicalConsent ? values.medicalText.trim() : "",
+                    medicalConsent: values.medicalConsent && Boolean(values.medicalText.trim()),
+                  }
+                : undefined,
               ageBand: values.ageBand,
               guardianName: under18 ? values.guardianName.trim() : "",
               guardianPhone: under18 ? values.guardianPhone.trim() : "",
               guardianEmail: under18 ? values.guardianEmail.trim() : "",
-              raw: buildPayload(values, honey, groupMode),
+              raw: buildPayload(values, honey, groupMode, detail),
               _honey: honey,
             }),
             keepalive: true,
@@ -783,7 +868,7 @@ export default function ContactForm() {
                   >
                     Step {step} of {TOTAL_STEPS}
                     <span className="ml-2 font-normal text-[#1C1917]/50">
-                      · {STEP_TITLES[step - 1]}
+                      · {detail && step === 4 ? "Location & dates" : STEP_TITLES[step - 1]}
                     </span>
                   </p>
                   <p className="text-xs font-medium text-[#1C1917]/40" aria-hidden>
@@ -866,12 +951,21 @@ export default function ContactForm() {
                       value={values.level}
                       onChange={(v) => setField("level", v)}
                     />
+                    {detail && (
+                      <ChipGroup
+                        legend="How much have you done this before?"
+                        name="experience"
+                        options={EXPERIENCE}
+                        value={values.experience}
+                        onChange={(v) => setField("experience", v)}
+                      />
+                    )}
                     <div>
                       <label
                         htmlFor="goal"
                         className="mb-1.5 block text-sm font-medium text-[#1C1917]"
                       >
-                        Short goal{" "}
+                        {detail ? "What's your goal?" : "Short goal"}{" "}
                         <span className="font-normal text-[#1C1917]/45">
                           (optional)
                         </span>
@@ -880,7 +974,7 @@ export default function ContactForm() {
                         id="goal"
                         name="goal"
                         type="text"
-                        maxLength={120}
+                        maxLength={detail ? GOAL_MAX : 120}
                         value={values.goal}
                         onChange={(e) => setField("goal", e.target.value)}
                         className={fieldClass}
@@ -1010,27 +1104,43 @@ export default function ContactForm() {
                         </label>
                       </div>
                     )}
-                    <div>
-                      <label
-                        htmlFor="healthNote"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
-                      >
-                        Any injuries or conditions a coach should know?{" "}
-                        <span className="font-normal text-[#1C1917]/45">
-                          (optional)
-                        </span>
-                      </label>
-                      <textarea
-                        id="healthNote"
-                        name="healthNote"
-                        rows={3}
-                        maxLength={400}
-                        value={values.healthNote}
-                        onChange={(e) => setField("healthNote", e.target.value)}
-                        className={`${fieldClass} resize-y`}
-                        placeholder="e.g. previous knee injury, asthma — leave blank if none"
+                    {detail && values.ageBand === UNDER_18 && (
+                      <div>
+                        <label htmlFor="ageYears" className="mb-1.5 block text-sm font-medium text-[#1C1917]">
+                          How old is the student?
+                        </label>
+                        <input
+                          id="ageYears"
+                          name="ageYears"
+                          type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          maxLength={2}
+                          autoComplete="off"
+                          value={values.ageYears}
+                          onChange={(e) => setField("ageYears", e.target.value.replace(/\D/g, "").slice(0, 2))}
+                          onBlur={() => touch("ageYears")}
+                          aria-invalid={Boolean(touched.ageYears) && parseAgeYears(values.ageYears) === null}
+                          className={`${fieldClass} max-w-[8rem]`}
+                          placeholder="Age in years"
+                        />
+                        {Boolean(touched.ageYears) && parseAgeYears(values.ageYears) === null && (
+                          <FieldError id="ageYears-error">Please enter an age from 1 to 17.</FieldError>
+                        )}
+                      </div>
+                    )}
+                    {detail && groupMode && (
+                      <ChipGroup
+                        legend="Is anyone in your group under 18?"
+                        name="groupUnder18"
+                        options={YES_NO}
+                        value={values.groupUnder18}
+                        onChange={(v) => setField("groupUnder18", v)}
                       />
-                    </div>
+                    )}
+                    {!detail && (
+                      <p className="text-sm leading-relaxed text-[#1C1917]/70">{MEDICAL_EMAIL_FALLBACK_NOTE}</p>
+                    )}
                   </div>
                 )}
 
@@ -1038,10 +1148,10 @@ export default function ContactForm() {
                   <div className="space-y-5">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1C1917]">
-                        Location
+                        {detail ? "Location & dates" : "Location"}
                       </h3>
                       <p className="mt-1 text-sm text-[#1C1917]/60">
-                        Where are you based?
+                        {detail ? "Where are you based, and when would you like to train?" : "Where are you based?"}
                       </p>
                     </div>
                     <div>
@@ -1062,6 +1172,24 @@ export default function ContactForm() {
                         placeholder="e.g. Brighton, Manchester, Snowdonia…"
                       />
                     </div>
+                    {detail && (
+                      <div>
+                        <label htmlFor="postcode" className="mb-1.5 block text-sm font-medium text-[#1C1917]">
+                          Postcode <span className="font-normal text-[#1C1917]/45">(optional)</span>
+                        </label>
+                        <input
+                          id="postcode"
+                          name="postcode"
+                          type="text"
+                          autoComplete="postal-code"
+                          maxLength={10}
+                          value={values.postcode}
+                          onChange={(e) => setField("postcode", e.target.value.toUpperCase())}
+                          className={`${fieldClass} max-w-[10rem]`}
+                          placeholder="e.g. BN1 1AA"
+                        />
+                      </div>
+                    )}
                     <ChipGroup
                       legend="How far would you travel?"
                       name="travel"
@@ -1069,6 +1197,62 @@ export default function ContactForm() {
                       value={values.travel}
                       onChange={(v) => setField("travel", v)}
                     />
+                    {detail && (
+                      <fieldset className="space-y-3">
+                        <legend className="text-sm font-medium text-[#1C1917]">When would you like to train?</legend>
+                        <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+                          <div>
+                            <label htmlFor="datesFrom" className="mb-1 block text-xs font-medium text-[#1C1917]/70">
+                              From
+                            </label>
+                            <input
+                              id="datesFrom"
+                              name="datesFrom"
+                              type="date"
+                              value={values.datesFrom}
+                              onChange={(e) => setField("datesFrom", e.target.value)}
+                              className={fieldClass}
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="datesTo" className="mb-1 block text-xs font-medium text-[#1C1917]/70">
+                              To <span className="font-normal text-[#1C1917]/45">(optional)</span>
+                            </label>
+                            <input
+                              id="datesTo"
+                              name="datesTo"
+                              type="date"
+                              min={values.datesFrom || undefined}
+                              value={values.datesTo}
+                              onChange={(e) => setField("datesTo", e.target.value)}
+                              className={fieldClass}
+                            />
+                          </div>
+                        </div>
+                        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#1C1917]/15 bg-[#1C1917]/[0.03] p-3 text-sm font-medium text-[#1C1917]">
+                          <input
+                            type="checkbox"
+                            name="datesFlexible"
+                            checked={values.datesFlexible}
+                            onChange={(e) => setField("datesFlexible", e.target.checked)}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+                          />
+                          <span>Flexible. Any dates could work</span>
+                        </label>
+                        {values.datesTo && values.datesFrom && values.datesTo < values.datesFrom && (
+                          <FieldError id="dates-error">The end date can&apos;t be before the start date.</FieldError>
+                        )}
+                      </fieldset>
+                    )}
+                    {detail && (
+                      <ChipGroup
+                        legend="Roughly what would you like to spend on the coach or club's own charge? (optional)"
+                        name="budget"
+                        options={BUDGETS}
+                        value={values.budget}
+                        onChange={(v) => setField("budget", v)}
+                      />
+                    )}
                     <p className="text-xs leading-relaxed text-[#1C1917]/55">
                       Most of these sports aren&apos;t taught locally, so we look
                       across the UK and use what we know about clubs and coaches to
@@ -1312,6 +1496,54 @@ export default function ContactForm() {
                       <p>All our coaches are UK-based.</p>
                       <p>{UNDER_18_NOTE}</p>
                     </div>
+
+                    {detail && (
+                      <details
+                        data-medical
+                        className="min-w-0 rounded-xl border border-[#1C1917]/15 bg-[#1C1917]/[0.03] p-4 open:bg-[#1C1917]/[0.05]"
+                      >
+                        <summary className="cursor-pointer text-sm font-semibold text-[#1C1917]">
+                          {MEDICAL_LABEL} <span className="font-normal text-[#1C1917]/45">(optional)</span>
+                        </summary>
+                        <div className="mt-3 space-y-3">
+                          <label htmlFor="medicalText" className="block text-sm leading-relaxed text-[#1C1917]/75">
+                            {MEDICAL_HELPER}
+                          </label>
+                          <textarea
+                            id="medicalText"
+                            name="medicalText"
+                            rows={4}
+                            maxLength={MEDICAL_MAX}
+                            value={values.medicalText}
+                            onChange={(e) => setField("medicalText", e.target.value)}
+                            className={`${fieldClass} resize-y`}
+                            aria-describedby="medical-notes"
+                          />
+                          <div id="medical-notes" className="space-y-1 text-xs leading-relaxed text-[#1C1917]/60 [overflow-wrap:anywhere]">
+                            <p>{MEDICAL_FORMS_NOTE}</p>
+                            {groupMode && <p>{MEDICAL_GROUP_NOTE}</p>}
+                            <p>{MEDICAL_PRIVATE_NOTE}</p>
+                          </div>
+                          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#1C1917]/15 p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+                            <input
+                              type="checkbox"
+                              name="medicalConsent"
+                              checked={values.medicalConsent}
+                              onChange={(e) => setField("medicalConsent", e.target.checked)}
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+                            />
+                            <span className="min-w-0 text-sm text-[#1C1917] [overflow-wrap:anywhere]">
+                              {values.ageBand === UNDER_18 ? MEDICAL_CONSENT_UNDER18 : MEDICAL_CONSENT}
+                            </span>
+                          </label>
+                          {values.medicalText.trim() && !values.medicalConsent && (
+                            <FieldError id="medical-consent-error">
+                              Please tick the box so we can pass this on, or clear the Medical requirements box.
+                            </FieldError>
+                          )}
+                        </div>
+                      </details>
+                    )}
                   </div>
                 )}
               </div>

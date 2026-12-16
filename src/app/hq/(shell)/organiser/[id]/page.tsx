@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dbConfigured } from "@/lib/db";
 import { isOwner, requireOwner } from "@/lib/hq/auth";
-import { HQ_SPORTS, KIND_LABEL as BOOKING_KIND_LABEL, getBooking } from "@/lib/hq/bookings";
+import { HQ_SPORTS, KIND_LABEL as BOOKING_KIND_LABEL, consentedMedical, getBooking } from "@/lib/hq/bookings";
 import { KIND_LABEL, cvSportLabels, cvSportCounts, getCv, listCvNotes } from "@/lib/hq/cvbank";
 import { buildChecklist } from "@/lib/hq/checklist";
 import { ukWhen, pounds } from "@/lib/hq/format";
@@ -506,7 +506,7 @@ export default async function MatchPage({
           hasDetail={pairView.hasDetail}
           cvName={chosenCv ? chosenCv.name : null}
           medical={{
-            text: m.pair.sensitive?.student ?? "",
+            text: m.pair.sensitive?.student ?? (booking ? consentedMedical(booking) : ""),
             access: m.pair.sensitive?.coachAccess ?? chosenCv?.accommodates_access ?? "",
             notes: m.pair.sensitive?.coachNotes ?? chosenCv?.access_notes ?? "",
           }}

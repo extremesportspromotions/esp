@@ -3,7 +3,16 @@
  * new entry at the end. Nothing here deletes data. Card 2 (Networking) adds its hq_c2_* tables as new
  * entries and can link to Card 1 tables (for example the CV Bank) by id.
  */
-export type Migration = { id: string; sql: string };
+export type Migration = {
+  id: string;
+  sql: string;
+  /**
+   * A held migration is NOT run by the automatic runner unless this environment variable is "1".
+   * Used for changes that need Matthew's OK before they touch the shared database. Until it is applied, the code
+   * that reads the new columns checks for them first and carries on without them.
+   */
+  holdUnlessEnv?: string;
+};
 
 export const MIGRATIONS: Migration[] = [
   {
@@ -246,6 +255,47 @@ BEGIN
       AND (price_from_pence IS NULL OR price_to_pence IS NULL OR price_from_pence <= price_to_pence)
       AND (price_unit IS NULL OR price_unit IN ('person','group'))
       AND (accommodates_access IS NULL OR accommodates_access IN ('yes','no','unknown'))
+    );
+  END IF;
+END $$;
+`,
+  },
+  {
+    id: "0005_c1_enquiry_detail",
+    holdUnlessEnv: "HQ_APPLY_0005",
+    sql: `
+-- Card 1, Stage 5D: the extra enquiry answers on a booking. ADDITIVE ONLY: 16 new nullable columns, no default,
+-- no backfill, nothing dropped or changed. NULL means "not asked or not answered". Safe to run more than once.
+ALTER TABLE hq_c1_bookings
+  ADD COLUMN IF NOT EXISTS experience                       text,
+  ADD COLUMN IF NOT EXISTS goal                             text,
+  ADD COLUMN IF NOT EXISTS age_years                        smallint,
+  ADD COLUMN IF NOT EXISTS group_has_under18                boolean,
+  ADD COLUMN IF NOT EXISTS postcode                         text,
+  ADD COLUMN IF NOT EXISTS dates_from                       date,
+  ADD COLUMN IF NOT EXISTS dates_to                         date,
+  ADD COLUMN IF NOT EXISTS dates_flexible                   boolean,
+  ADD COLUMN IF NOT EXISTS budget                           text,
+  ADD COLUMN IF NOT EXISTS call_time                        text,
+  ADD COLUMN IF NOT EXISTS guardian_consent                 boolean,
+  ADD COLUMN IF NOT EXISTS risk_acknowledged                boolean,
+  ADD COLUMN IF NOT EXISTS medical_requirements_text        text,
+  ADD COLUMN IF NOT EXISTS medical_requirements_consent     boolean,
+  ADD COLUMN IF NOT EXISTS medical_requirements_consent_at  timestamptz,
+  ADD COLUMN IF NOT EXISTS medical_requirements_cleared_at  timestamptz;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'hq_c1_bookings_enquiry_detail_check') THEN
+    ALTER TABLE hq_c1_bookings ADD CONSTRAINT hq_c1_bookings_enquiry_detail_check CHECK (
+      (experience IS NULL OR experience IN ('never','few','regularly'))
+      AND (age_years IS NULL OR age_years BETWEEN 0 AND 120)
+      AND (budget IS NULL OR budget IN ('up-to-50','50-100','100-200','200-400','over-400','not-sure'))
+      AND (call_time IS NULL OR call_time IN ('morning','afternoon','evening','any'))
+      AND (dates_from IS NULL OR dates_to IS NULL OR dates_from <= dates_to)
+      AND (goal IS NULL OR char_length(goal) <= 300)
+      AND (medical_requirements_text IS NULL OR char_length(medical_requirements_text) <= 1000)
+      AND (medical_requirements_text IS NULL OR medical_requirements_consent IS TRUE)
     );
   END IF;
 END $$;

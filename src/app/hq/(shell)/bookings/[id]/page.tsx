@@ -14,6 +14,8 @@ import {
 } from "@/lib/hq/bookings";
 import { ago, pounds, ukDay, ukWhen } from "@/lib/hq/format";
 import { logAction } from "@/lib/hq/log";
+import { detailRowsFor, medicalView } from "@/lib/hq/bookingDetailView";
+import { healthFromNotes } from "@/lib/hq/healthText";
 import { PaymentBadge, StatusBadge, TestBadge, Under18Badge } from "@/components/hq/Badges";
 import { addNoteAction, setStatusAction } from "../actions";
 import { startMatchAction } from "../../organiser/actions";
@@ -56,6 +58,9 @@ export default async function BookingDetail({
   }
   const notes = await listNotes(b.id);
   const raw = Object.entries(b.raw_enquiry ?? {});
+  const extra = detailRowsFor(b);
+  const medical = medicalView(b);
+  const oldHealth = healthFromNotes(b.notes);
   const tel = (p: string) => (p ? <a className="font-semibold text-[#0E2141] underline" href={`tel:${p.replace(/\s/g, "")}`}>{p}</a> : "");
   const mail = (e: string) => (e ? <a className="font-semibold text-[#0E2141] underline" href={`mailto:${e}`}>{e}</a> : "");
 
@@ -116,6 +121,7 @@ export default async function BookingDetail({
               {b.kind !== "individual" ? <Row k="Booked as" v={b.booker_type} /> : null}
               <Row k="Sport" v={b.sport_label} />
               <Row k="Level" v={b.level} />
+              {extra.map((r) => <Row key={r.k} k={r.k} v={r.v} />)}
               <Row k="Dates" v={b.preferred_dates || (b.days ? `${b.days} day(s), dates to agree` : "")} />
               <Row k="Location" v={b.location_text} />
               <Row k="Will travel" v={b.travel} />
@@ -131,6 +137,28 @@ export default async function BookingDetail({
               <Row k="Keep until" v={`${ukDay(b.retain_until)} (12 months after last contact)`} />
             </dl>
           </section>
+
+          {medical.state !== "none" || oldHealth ? (
+            <section className={box} aria-labelledby="medical-h" data-medical-section>
+              <h2 id="medical-h" className={h2}>Medical requirements (private)</h2>
+              {medical.state === "given" ? (
+                <>
+                  <p data-medical-text className="mt-2 whitespace-pre-line break-words rounded-lg bg-slate-50 px-3 py-2 text-base text-slate-900">{medical.text}</p>
+                  <p className="mt-2 text-sm text-slate-600">
+                    They agreed to share this with the club{medical.consentAt ? ` (ticked ${ukWhen(medical.consentAt)}, UK time)` : ""}. It is never put in the enquiry email, an alert or the copied contact. It goes only into the club email you generate.
+                  </p>
+                </>
+              ) : medical.state === "cleared" ? (
+                <p className="mt-2 text-sm text-slate-600">Cleared on {ukWhen(medical.at)} (UK time).</p>
+              ) : null}
+              {oldHealth ? (
+                <>
+                  <p className="mt-2 text-sm font-semibold text-slate-700">From the older form (no consent record)</p>
+                  <p className="mt-1 whitespace-pre-line break-words rounded-lg bg-slate-50 px-3 py-2 text-base text-slate-900">{oldHealth}</p>
+                </>
+              ) : null}
+            </section>
+          ) : null}
 
           <details className={box}>
             <summary className="flex min-h-11 cursor-pointer items-center text-base font-extrabold text-[#0E2141]">

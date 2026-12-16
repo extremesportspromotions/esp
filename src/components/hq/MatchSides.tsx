@@ -5,6 +5,8 @@ import { INSURANCE_LABEL, KIND_LABEL, VETTING_LABEL, cvSportLabels, type CvNote,
 import { ago, pounds, ukDay, ukWhen } from "@/lib/hq/format";
 import { detailFromRow, detailRows, hasDetailColumns } from "@/lib/hq/cvDetailShared";
 import { healthFromNotes, withoutHealthLines } from "@/lib/hq/healthText";
+import { detailRowsFor, medicalView } from "@/lib/hq/bookingDetailView";
+import { answeredBookingDetail } from "@/lib/hq/bookings";
 import type { ChecklistItem } from "@/lib/hq/checklist";
 import type { MatchForm } from "@/lib/hq/organiser";
 import { PaymentBadge, TestBadge, Under18Badge } from "./Badges";
@@ -90,8 +92,11 @@ export function Checklist({ items }: { items: ChecklistItem[] }) {
 
 export function StudentPanel({ b, form, isTest }: { b: BookingRow; form: MatchForm; isTest: boolean }) {
   const raw = b.raw_enquiry ?? {};
-  const goal = withoutHealthLines(b.notes);
+  const has5d = answeredBookingDetail(b);
+  const goal = (has5d && b.goal ? b.goal : withoutHealthLines(b.notes)).trim();
   const health = healthFromNotes(b.notes);
+  const extra = detailRowsFor(b);
+  const medical = medicalView(b);
   const formBooking = b.source === "enquiry_form" || b.source === "directory";
   const under18 = form.under18;
   const who = form.customerName || b.customer_name;
@@ -125,21 +130,24 @@ export function StudentPanel({ b, form, isTest }: { b: BookingRow; form: MatchFo
         <Row k="Phone">
           {val(form.customerPhone) ? <a className="inline-flex min-h-11 items-center font-semibold text-[#0E2141] underline" href={`tel:${form.customerPhone.replace(/\s/g, "")}`}>{form.customerPhone}</a> : <Blank />}
         </Row>
-        <Row k="Best time to call">{val(raw["Best time to call"] ?? "") ?? <Blank />}</Row>
+        <Row k="Best time to call">{val((has5d ? extra.find((r) => r.k === "Best time to call")?.v : "") || (raw["Best time to call"] ?? "")) ?? <Blank />}</Row>
         {under18 ? (
           <>
             <Row k="Guardian">{val(form.guardianName) ?? <Blank />}</Row>
             <Row k="Guardian email">{val(form.guardianEmail) ? <span className="break-all">{form.guardianEmail}</span> : <Blank />}</Row>
             <Row k="Guardian phone">{val(form.guardianPhone) ?? <Blank />}</Row>
-            <Row k="Guardian consent">{consent ? <span>{consent.startsWith("Yes") ? "Yes, confirmed on the form" : consent}</span> : <Blank />}</Row>
+            <Row k="Guardian consent">{has5d && b.guardian_consent != null ? (b.guardian_consent ? "Yes, confirmed on the form" : "No") : consent ? <span>{consent.startsWith("Yes") ? "Yes, confirmed on the form" : consent}</span> : <Blank />}</Row>
           </>
         ) : null}
         <Row k="Sport">{b.sport_label || <Blank />}</Row>
         <Row k="Booking type">{b.fee_label || <Blank />}</Row>
         <Row k="Level">{val(form.level) ?? <Blank />}</Row>
+        {extra.filter((r) => r.k === "Experience").map((r) => <Row key={r.k} k={r.k}>{r.v || <Blank />}</Row>)}
+        {extra.filter((r) => r.k === "Exact age" || r.k === "Anyone under 18 in the group").map((r) => <Row key={r.k} k={r.k}>{r.v || <Blank />}</Row>)}
         <Row k="Goal">{goal ? <span className="whitespace-pre-line">{goal}</span> : <Blank />}</Row>
         <Row k="Dates">{val(form.dates) ?? (formBooking ? <Blank>Not asked on the form yet</Blank> : <Blank />)}</Row>
         <Row k="Area">{val(form.location) ?? <Blank />}</Row>
+        {extra.filter((r) => r.k === "Postcode" || r.k.startsWith("Budget")).map((r) => <Row key={r.k} k={r.k}>{r.v || <Blank />}</Row>)}
         <Row k="Will travel">{b.travel || <Blank />}</Row>
         {grouped ? (
           <>
@@ -160,19 +168,34 @@ export function StudentPanel({ b, form, isTest }: { b: BookingRow; form: MatchFo
       <details className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3">
         <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-[#0E2141]">Health and access (private)</summary>
         <div className="space-y-2 pb-3 text-sm">
+          {medical.state === "given" ? (
+            <>
+              <p className="font-semibold text-slate-700">Medical requirements, in their words</p>
+              <p data-medical-text className="whitespace-pre-line break-words rounded-lg bg-white px-3 py-2 text-base text-slate-900">{medical.text}</p>
+              <p className="text-slate-600">
+                They agreed to share this with the club{medical.consentAt ? ` (ticked ${ukWhen(medical.consentAt)}, UK time)` : ""}. It goes only into the club email you generate. It is left out of the match form, the copied contact and every alert.
+              </p>
+            </>
+          ) : medical.state === "cleared" ? (
+            <p className="text-slate-600">Cleared on {ukWhen(medical.at)} (UK time).</p>
+          ) : null}
           {health ? (
-            <p className="whitespace-pre-line break-words rounded-lg bg-white px-3 py-2 text-base text-slate-900">{health}</p>
-          ) : (
-            <p className="text-slate-600">Nothing given.</p>
-          )}
-          <p className="text-slate-600">
-            Only you can see this. It is left out of the match form and the emails, because there is no consent record for it yet. If it matters, ask the club directly.
-          </p>
+            <>
+              <p className="font-semibold text-slate-700">From the older form</p>
+              <p className="whitespace-pre-line break-words rounded-lg bg-white px-3 py-2 text-base text-slate-900">{health}</p>
+              <p className="text-slate-600">
+                Only you can see this. It is left out of the match form and the emails, because there is no consent record for it. If it matters, ask the club directly.
+              </p>
+            </>
+          ) : null}
+          {medical.state === "none" && !health ? <p className="text-slate-600">Nothing given.</p> : null}
         </div>
       </details>
-      <p className="mt-3 text-sm text-slate-500">
-        Not yet collected: experience, exact age for under 18s, postcode, budget and medical requirements.
-      </p>
+      {has5d ? null : (
+        <p className="mt-3 text-sm text-slate-500">
+          Not yet collected: experience, exact age for under 18s, postcode, budget and medical requirements.
+        </p>
+      )}
       <div className="mt-3 grid grid-cols-2 gap-2">
         <CopyText text={contact} className={copyBtn} />
         <Link href={`/hq/bookings/${b.id}`} className={copyBtn}>Open the booking</Link>

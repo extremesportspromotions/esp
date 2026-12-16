@@ -162,7 +162,7 @@ export const PRIVACY: LegalDoc = {
         [
           "Coach enquiries: your name, email, phone number, best time to call, sport, level and goal, age band, town or city and how far you'll travel, the type of booking, the match fee option you choose, the web page you sent the enquiry from, and that you understand the risks of the sport.",
           "If you're under 18: your parent or guardian's name, phone number and email address, and confirmation of their consent.",
-          "Health: any injury or health condition you choose to tell us about. This is optional.",
+          "Medical requirements: anything the club should know so they can cater for you, such as medical conditions, disabilities or access needs, if you choose to tell us in the optional box at the end of the enquiry form, and a record that you agreed we could use it.",
           "Match fee payments: Stripe tells us whether you paid, the amount and your email. We never see your full card details.",
           "Shop orders: your name, delivery address, email, phone number (if given) and what you ordered.",
           "Launch sign-up: your email address and that you agreed to hear from us.",
@@ -177,7 +177,7 @@ export const PRIVACY: LegalDoc = {
         [
           "To reply to your enquiry, find and introduce a coach, and take the match fee: because it's needed for our contract with you, or to take steps you've asked for before one.",
           "To make, post and support your shop order, and handle returns: our contract with you.",
-          "Health details: only with your explicit consent, and only to pass relevant information to the coach you're introduced to so they can train you safely. You can withdraw consent at any time.",
+          "Details you give under Medical requirements may be special category data. We use them only with your explicit consent (UK GDPR Article 9(2)(a)), and only to pass them to the coach or club we introduce you to. You can withdraw your consent at any time by emailing " + EMAIL + ".",
           "Launch emails: your consent. Each email has a way to unsubscribe, or just email us.",
           "Club forms: our legitimate interest in replying to clubs and keeping the club finder accurate.",
           "Club and coach applications: we use these details only to review your application and contact you about it.",
@@ -202,6 +202,7 @@ export const PRIVACY: LegalDoc = {
           "For shop orders: the partners who make and embroider your items, and the couriers who deliver them. They get only your name, delivery address and order details.",
           "Awin, our affiliate network, if you click an affiliate link on the shop page.",
         ],
+        "We keep your enquiry in a private area of our own system that only Matthew can sign in to. Medical requirements are never put in the enquiry email we receive, in alerts, or in our activity records. The only email that carries them is the one to the coach or club you're introduced to, and only if you agreed to that.",
         "Your enquiry details are kept in our database in London, UK. Some other services we use, such as payments, email and the website chat, may store data outside the UK. Where they do, they use legal safeguards approved under UK law, such as the UK International Data Transfer Agreement or standard contractual clauses.",
         "We'll share details with the police or other authorities only where the law requires it.",
       ],
@@ -217,6 +218,7 @@ export const PRIVACY: LegalDoc = {
       body: [
         [
           "Enquiries: up to 12 months after your last contact with us.",
+          "Medical requirements: we delete them after your match is complete, and no later than 12 months after your last contact with us.",
           "Payment and shop order records: 6 years, as tax law requires.",
           "Launch sign-ups: until we've told you about the launch, or until you unsubscribe.",
           "Club forms: up to 12 months after our last contact.",

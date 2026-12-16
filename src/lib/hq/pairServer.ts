@@ -1,6 +1,7 @@
 import "server-only";
 import { geocode, getCv, type CvRow } from "@/lib/hq/cvbank";
-import { HQ_SPORTS, getBooking, type BookingRow } from "@/lib/hq/bookings";
+import { HQ_SPORTS, consentedMedical, getBooking, answeredBookingDetail, type BookingRow } from "@/lib/hq/bookings";
+import { BUDGETS, EXPERIENCE, labelOf } from "@/lib/enquiryDetail";
 import { detailFromRow, hasDetailColumns } from "@/lib/hq/cvDetailShared";
 import { getMatch, type MatchRow } from "@/lib/hq/organiser";
 import { evaluatePair, milesBetween, type CoachSource, type PairResult, type RowId, type StudentSource } from "@/lib/hq/pair";
@@ -18,6 +19,12 @@ export function studentSource(m: MatchRow, b: BookingRow): StudentSource {
     travel: b.travel,
     under_18: b.under_18,
     form: { level: m.form.level, dates: m.form.dates, location: m.form.location, groupSize: m.form.groupSize, under18: m.form.under18 },
+    detail: answeredBookingDetail(b),
+    experience: labelOf(EXPERIENCE, b.experience),
+    ageYears: b.age_years ?? null,
+    flexible: b.dates_flexible === true,
+    budgetMax: BUDGETS.find((o) => o.value === b.budget)?.max ?? null,
+    medical: consentedMedical(b),
   };
 }
 

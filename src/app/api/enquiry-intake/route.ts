@@ -1,5 +1,6 @@
 import { dbConfigured, withTimeout } from "@/lib/db";
-import { insertBooking, isUuid, HQ_SPORTS, type BookingKind, type BookingSource, type PaymentStatus } from "@/lib/hq/bookings";
+import { insertBooking, isUuid, HQ_SPORTS, type BookingDetailInput, type BookingKind, type BookingSource, type PaymentStatus } from "@/lib/hq/bookings";
+import { BUDGETS, CALL_TIME_LABEL, EXPERIENCE, GOAL_MAX, MEDICAL_EMAIL_GIVEN, MEDICAL_EMAIL_NONE, MEDICAL_EMAIL_NOT_ASKED, MEDICAL_MAX, datesText, isIsoDay } from "@/lib/enquiryDetail";
 import { MATCH_FEE_PRICES } from "@/lib/matchFees";
 import { PAYMENT_MODE } from "@/lib/payment";
 
@@ -30,7 +31,7 @@ function allowedHost(host: string): boolean {
   return false;
 }
 
-const MAX_BODY = 8 * 1024;
+const MAX_BODY = 12 * 1024;
 const EMAIL_RE = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
 const KINDS = new Set<BookingKind>(["individual", "group", "corporate"]);
 const SOURCES = new Set<BookingSource>(["directory", "enquiry_form"]);
@@ -48,14 +49,57 @@ function limited(key: string, max: number, windowMs: number): boolean {
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, max) : "");
 
+/** The only values the "Medical requirements" line of the raw copy may hold: never the health text itself. */
+const MEDICAL_RAW_OK = new Set([MEDICAL_EMAIL_GIVEN, MEDICAL_EMAIL_NONE, MEDICAL_EMAIL_NOT_ASKED]);
+/** Old-style health keys. Belt and braces: the form no longer sends them, and the raw copy must never hold health text. */
+const HEALTH_KEY = /injur|condition|health|disab|medic|allerg/i;
+
 function rawCopy(v: unknown): Record<string, string> {
   const out: Record<string, string> = {};
   if (!v || typeof v !== "object" || Array.isArray(v)) return out;
   for (const [k, val] of Object.entries(v as Record<string, unknown>).slice(0, 40)) {
     if (k.startsWith("_") || typeof val !== "string") continue;
-    out[k.slice(0, 60)] = text(val, 600);
+    const value = text(val, 600);
+    if (HEALTH_KEY.test(k) && !(k === "Medical requirements" && MEDICAL_RAW_OK.has(value))) continue;
+    out[k.slice(0, 60)] = value;
   }
   return out;
+}
+
+/** Checks the Stage 5D answers one by one. Anything odd is dropped to "not answered" rather than rejecting the booking. */
+function detailFrom(v: unknown, kind: BookingKind, under18: boolean): BookingDetailInput | undefined {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const d = v as Record<string, unknown>;
+  const pick = (val: unknown, ok: readonly string[]) => {
+    const t = text(val, 20);
+    return ok.includes(t) ? t : "";
+  };
+  const age = typeof d.ageYears === "number" ? d.ageYears : Number.NaN;
+  const bool = (x: unknown) => (typeof x === "boolean" ? x : null);
+  let from = text(d.datesFrom, 10);
+  let to = text(d.datesTo, 10);
+  if (!isIsoDay(from)) from = "";
+  if (!isIsoDay(to)) to = "";
+  if (from && to && to < from) to = "";
+  const medicalText = text(d.medicalText, MEDICAL_MAX);
+  // Consent gate: the health text is kept ONLY when the consent tick came with it. No tick, no text.
+  const medicalConsent = d.medicalConsent === true && medicalText.length > 0;
+  return {
+    experience: pick(d.experience, EXPERIENCE.map((o) => o.value)),
+    goal: text(d.goal, GOAL_MAX),
+    ageYears: under18 && Number.isInteger(age) && age >= 1 && age <= 17 ? age : null,
+    groupHasUnder18: kind !== "individual" ? bool(d.groupHasUnder18) : null,
+    postcode: text(d.postcode, 10).toUpperCase(),
+    datesFrom: from,
+    datesTo: to,
+    datesFlexible: d.datesFlexible === true,
+    budget: pick(d.budget, BUDGETS.map((o) => o.value)),
+    callTime: pick(d.callTime, Object.keys(CALL_TIME_LABEL)),
+    guardianConsent: under18 ? bool(d.guardianConsent) : null,
+    riskAcknowledged: d.riskAcknowledged === true,
+    medicalText: medicalConsent ? medicalText : "",
+    medicalConsent,
+  };
 }
 
 const done = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
@@ -100,6 +144,11 @@ export async function POST(req: Request): Promise<Response> {
   const feeKey = !quoted && MATCH_FEE_PRICES[feeKeyIn] ? feeKeyIn : "";
   const paymentStatus: PaymentStatus = quoted ? "quoted" : PAYMENT_MODE === "stripe-checkout" ? "pending" : "awaiting_link";
   const under18 = ageBand === "under-18";
+  const detail = detailFrom(body.detail, kind, under18);
+  // preferred_dates is the one line HQ already reads for dates, so the new date answers are written into it too.
+  const preferredDates = detail && (detail.datesFrom || detail.datesTo || detail.datesFlexible)
+    ? datesText(detail.datesFrom, detail.datesTo, detail.datesFlexible)
+    : text(body.dates, 200);
 
   try {
     await withTimeout(
@@ -116,11 +165,12 @@ export async function POST(req: Request): Promise<Response> {
         organisation: kind !== "individual" ? text(body.organisation, 120) : "",
         bookerType: kind !== "individual" ? text(body.booker, 60) : "",
         days: kind !== "individual" ? text(body.days, 10) : "",
-        preferredDates: text(body.dates, 200),
+        preferredDates,
         locationText: text(body.location, 120),
         travel: text(body.travel, 60),
         level: text(body.level, 40),
         notes: text(body.notes, 1500),
+        detail,
         ageBand,
         guardianName: under18 ? text(body.guardianName, 100) : "",
         guardianPhone: under18 ? text(body.guardianPhone, 40) : "",
@@ -131,8 +181,10 @@ export async function POST(req: Request): Promise<Response> {
       }),
       9000,
     );
-  } catch {
-    console.error("hq_intake_failed");
+  } catch (e) {
+    // Only the error code and the name of the column or constraint: a database message can quote the row, and a row may hold health text.
+    const x = e as { code?: string; column?: string; constraint?: string };
+    console.error("hq_intake_failed", x.code ?? "", x.column ?? "", x.constraint ?? "");
   }
   return done();
 }

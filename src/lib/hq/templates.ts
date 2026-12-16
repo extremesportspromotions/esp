@@ -27,6 +27,8 @@ export type TemplateInput = {
   location: string;
   level: string;
   specialRequirements: string;
+  /** Stage 5D: the student's own Medical requirements text, ONLY when they ticked consent to share it with the club. Club email only. */
+  medicalRequirements?: string;
   paid: boolean;
   feePence: number | null;
   club: {
@@ -134,6 +136,7 @@ export function buildTemplates(t: TemplateInput): Templates {
     dates && `Dates: ${dates}`,
     t.location.trim() && `Area: ${t.location.trim()}`,
     withoutHealthLines(t.specialRequirements) && `Special requirements: ${withoutHealthLines(t.specialRequirements)}`,
+    (t.medicalRequirements ?? "").trim() && `Medical requirements (shared with their agreement): ${(t.medicalRequirements ?? "").trim()}`,
     "",
     t.under18 ? "They're under 18. Their parent or guardian must give consent and travel with them." : false,
     "I've sent them your details, so they should be in touch soon to arrange the session.",

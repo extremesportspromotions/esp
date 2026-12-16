@@ -62,11 +62,108 @@ export type BookingInput = {
   paymentStatus: PaymentStatus;
   raw: Record<string, string>;
   isTest: boolean;
+  /** Stage 5D answers. Only written when migration 0005 has been applied; ignored otherwise. */
+  detail?: BookingDetailInput;
 };
+
+export type BookingDetailInput = {
+  experience: string;
+  goal: string;
+  ageYears: number | null;
+  groupHasUnder18: boolean | null;
+  postcode: string;
+  datesFrom: string;
+  datesTo: string;
+  datesFlexible: boolean;
+  budget: string;
+  callTime: string;
+  guardianConsent: boolean | null;
+  riskAcknowledged: boolean;
+  /** Only ever set when medicalConsent is true (the intake route enforces it). */
+  medicalText: string;
+  medicalConsent: boolean;
+};
+
+/** The 5D columns, as they come back from the database. Every one is undefined when migration 0005 is not applied. */
+export type BookingDetailColumns = {
+  experience?: string | null;
+  goal?: string | null;
+  age_years?: number | null;
+  group_has_under18?: boolean | null;
+  postcode?: string | null;
+  dates_from?: Date | null;
+  dates_to?: Date | null;
+  dates_flexible?: boolean | null;
+  budget?: string | null;
+  call_time?: string | null;
+  guardian_consent?: boolean | null;
+  risk_acknowledged?: boolean | null;
+  medical_requirements_text?: string | null;
+  medical_requirements_consent?: boolean | null;
+  medical_requirements_consent_at?: Date | null;
+  medical_requirements_cleared_at?: Date | null;
+};
+export const hasBookingDetail = (b: BookingDetailColumns) => b.experience !== undefined;
+/** True for a booking made on the 5D form (experience is a required answer there). Older bookings stay "not yet collected". */
+export const answeredBookingDetail = (b: BookingDetailColumns) => b.experience != null;
+/** The medical text, only when the student agreed to share it and it hasn't been cleared. Otherwise an empty string. */
+export const consentedMedical = (b: BookingDetailColumns): string =>
+  b.medical_requirements_consent === true && !b.medical_requirements_cleared_at ? (b.medical_requirements_text ?? "").trim() : "";
+
+const DETAIL_COLUMNS = [
+  "experience", "goal", "age_years", "group_has_under18", "postcode", "dates_from", "dates_to", "dates_flexible", "budget",
+  "call_time", "guardian_consent", "risk_acknowledged", "medical_requirements_text", "medical_requirements_consent",
+  "medical_requirements_consent_at", "medical_requirements_cleared_at",
+];
+let detailSeen: { at: number; ok: boolean } | null = null;
+/** True when all 16 columns of migration 0005 exist. Cached for a minute, so a booking never waits on it. */
+export async function bookingDetailAvailable(): Promise<boolean> {
+  if (detailSeen && Date.now() - detailSeen.at < (detailSeen.ok ? 10 * 60_000 : 30_000)) return detailSeen.ok;
+  let ok = false;
+  try {
+    const [r] = await query<{ n: number }>(
+      "SELECT count(*)::int AS n FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'hq_c1_bookings' AND column_name = ANY ($1)",
+      [DETAIL_COLUMNS],
+    );
+    ok = r?.n === DETAIL_COLUMNS.length;
+  } catch {
+    ok = false;
+  }
+  detailSeen = { at: Date.now(), ok };
+  return ok;
+}
 
 /** Creates the booking once per ref (a repeat of the same ref changes nothing). Returns the new id, or null. */
 export async function insertBooking(b: BookingInput): Promise<string | null> {
   const fee = MATCH_FEE_PRICES[b.feeKey];
+  if (b.detail && (await bookingDetailAvailable())) {
+    const d = b.detail;
+    const rows = await query<{ id: string }>(
+      `INSERT INTO hq_c1_bookings (
+         ref, source, kind, customer_name, customer_email, customer_phone, sport_id, sport_label,
+         fee_key, fee_label, fee_pence, group_size, organisation, booker_type, days, preferred_dates,
+         location_text, travel, level, notes, age_band, under_18, guardian_name, guardian_phone, guardian_email,
+         payment_status, raw_enquiry, is_test, paid_at,
+         experience, goal, age_years, group_has_under18, postcode, dates_from, dates_to, dates_flexible, budget, call_time,
+         guardian_consent, risk_acknowledged, medical_requirements_text, medical_requirements_consent, medical_requirements_consent_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,
+               CASE WHEN $26 = 'paid' THEN now() END,
+               $29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40,$41,$42,$43)
+       ON CONFLICT (ref) DO NOTHING RETURNING id`,
+      [
+        b.ref, b.source, b.kind, b.customerName, b.customerEmail, b.customerPhone, b.sportId, sportLabel(b.sportId),
+        fee ? b.feeKey : "", fee?.name ?? (b.paymentStatus === "quoted" ? "Quoted on request" : ""), fee?.pence ?? null,
+        b.groupSize, b.organisation, b.bookerType, b.days, b.preferredDates, b.locationText, b.travel, b.level,
+        b.notes, b.ageBand, b.ageBand === "under-18", b.guardianName, b.guardianPhone, b.guardianEmail,
+        b.paymentStatus, JSON.stringify(b.raw), b.isTest,
+        d.experience || null, d.goal || null, d.ageYears, d.groupHasUnder18, d.postcode || null, d.datesFrom || null, d.datesTo || null,
+        d.datesFlexible, d.budget || null, d.callTime || null, d.guardianConsent, d.riskAcknowledged,
+        d.medicalConsent && d.medicalText ? d.medicalText : null, d.medicalConsent && d.medicalText ? true : null,
+        d.medicalConsent && d.medicalText ? new Date().toISOString() : null,
+      ],
+    );
+    return rows[0]?.id ?? null;
+  }
   const rows = await query<{ id: string }>(
     `INSERT INTO hq_c1_bookings (
        ref, source, kind, customer_name, customer_email, customer_phone, sport_id, sport_label,
@@ -96,7 +193,7 @@ export async function savePaymentSession(ref: string, sessionId: string, feeKey:
   );
 }
 
-export type BookingRow = {
+export type BookingRow = BookingDetailColumns & {
   id: string;
   ref: string;
   created_at: Date;

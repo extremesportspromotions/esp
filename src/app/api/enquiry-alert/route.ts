@@ -81,7 +81,7 @@ export async function POST(req: Request): Promise<Response> {
     ["Area", textOf(body.location, 100)],
     ["Travel", textOf(body.travel, 60)],
     ["Level", textOf(body.level, 40)],
-    ["Anything else", textOf(body.notes, 400)],
+    // Free text ("notes") is deliberately NOT forwarded: health details must never reach Telegram.
     ["Match fee", textOf(body.matchFee, 160)],
     ["Age", textOf(body.age, 40)],
     ["Guardian", textOf(body.guardianName, 100)],

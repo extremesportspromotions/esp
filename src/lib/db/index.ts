@@ -52,6 +52,7 @@ async function migrate(): Promise<void> {
     const done = new Set((await client.query<{ id: string }>("SELECT id FROM hq_schema_migrations")).rows.map((r) => r.id));
     for (const m of MIGRATIONS) {
       if (done.has(m.id)) continue;
+      if (m.holdUnlessEnv && process.env[m.holdUnlessEnv] !== "1") continue; // held until Matthew has approved it
       await client.query(m.sql);
       await client.query("INSERT INTO hq_schema_migrations (id) VALUES ($1)", [m.id]);
     }
