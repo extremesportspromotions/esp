@@ -3,6 +3,7 @@ import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import SportsCarousel from "@/components/SportsCarousel";
 import SportsDirectory, { HowItWorksEnquiryCard } from "@/components/SportsDirectory";
+import ClubsMapSection from "@/components/ClubsMapSection";
 import { MATCH_FEE_ROWS } from "@/components/MatchFeeTable";
 
 // Only the canonical is set here; title, description and openGraph come from the root layout.
@@ -34,6 +35,12 @@ export default function Home() {
           </div>
           <SportsDirectory />
           <HowItWorksEnquiryCard />
+          {/* Map card under the How it works / Booking enquiry card (Matthew, 16 Dec 2026): the same
+              "Find a club" UK club finder as on /find-a-coach, unchanged, in a card with the sport cards'
+              rounded corners. It spans the full width of the sports grid so the map has room to work. */}
+          <div className="mt-12 overflow-hidden rounded-2xl border border-[#1A1A1A]/10 bg-surface">
+            <ClubsMapSection />
+          </div>
         </section>
       </main>
       <Footer />
