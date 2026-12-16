@@ -5,9 +5,10 @@
 
 export const MATCH_FEE_PER_PERSON_PENCE = 1999;
 
-/** Groups larger than this are quoted on request and never charged online. */
-export const GROUP_MAX_PEOPLE = 5;
-/** Largest group size the enquiry form accepts at all (6 to 50 are quoted on request). */
+/**
+ * Safety upper bound: largest number of people the enquiry form and server accept (Matthew, 16 Dec 2026:
+ * no 5-person limit; any number of people pays £19.99 per person). Above 50 is refused, never charged.
+ */
 export const GROUP_SIZE_LIMIT = 50;
 
 export type CorporateBand = "corporate-teams" | "corporate-company";
@@ -25,7 +26,7 @@ export const MATCH_FEE_PRICES: Record<string, { name: string; pence: number; gro
 
 export type MatchFeeCharge =
   | { ok: true; feeKey: string; name: string; unitPence: number; quantity: number; totalPence: number }
-  | { ok: false; reason: "unknown-fee" | "people-required" | "quoted" };
+  | { ok: false; reason: "unknown-fee" | "people-required" };
 
 /** Whole number from the browser's group size: a JSON number, or a short string of digits only. */
 function wholeNumber(value: unknown): number | null {
@@ -37,8 +38,8 @@ function wholeNumber(value: unknown): number | null {
 /**
  * Works out what to charge, from the server's own price list only.
  * - One-person fees (experience day, training): always 1 x £19.99. Any count sent is ignored.
- * - Group fees: the group size must be a whole number. 1 to 5 people: people x £19.99.
- *   6 to 50: quoted on request, no charge. Missing, not whole or out of range: refused, never guessed.
+ * - Group fees: the group size must be a whole number from 1 to 50: people x £19.99, whatever the size.
+ *   Missing, not whole, below 1 or above 50: refused, never guessed.
  * The browser never sends a price or a total; only the fee key and, for groups, the number of people.
  */
 export function matchFeeCharge(feeKey: string, people?: unknown): MatchFeeCharge {
@@ -48,7 +49,6 @@ export function matchFeeCharge(feeKey: string, people?: unknown): MatchFeeCharge
   if (fee.group) {
     const n = wholeNumber(people);
     if (n === null || n < 1 || n > GROUP_SIZE_LIMIT) return { ok: false, reason: "people-required" };
-    if (n > GROUP_MAX_PEOPLE) return { ok: false, reason: "quoted" };
     quantity = n;
   }
   return { ok: true, feeKey, name: fee.name, unitPence: fee.pence, quantity, totalPence: fee.pence * quantity };

@@ -95,10 +95,11 @@ export async function POST(req: Request): Promise<Response> {
 
   const n = Number.parseInt(text(body.groupSize, 3), 10);
   const groupSize = kind !== "individual" && Number.isInteger(n) && n >= 1 && n <= 50 ? n : null;
-  const quoted = kind !== "individual" && (groupSize ?? 0) > 5;
+  // Any number of people (1 to 50) pays £19.99 per person, so no group is recorded as "quoted" any more
+  // (Matthew, 16 Dec 2026: remove the 5-person limit).
   const feeKeyIn = text(body.feeKey, 40);
-  const feeKey = !quoted && MATCH_FEE_PRICES[feeKeyIn] ? feeKeyIn : "";
-  const paymentStatus: PaymentStatus = quoted ? "quoted" : PAYMENT_MODE === "stripe-checkout" ? "pending" : "awaiting_link";
+  const feeKey = MATCH_FEE_PRICES[feeKeyIn] ? feeKeyIn : "";
+  const paymentStatus: PaymentStatus = PAYMENT_MODE === "stripe-checkout" ? "pending" : "awaiting_link";
   const under18 = ageBand === "under-18";
 
   try {
