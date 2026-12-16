@@ -27,6 +27,38 @@ export default function SportsDirectory() {
   );
 }
 
+/**
+ * One picture card under the sports cards, in the same style, holding both "How it works" and
+ * "Booking enquiry" (Matthew, 16 Dec 2026: "only 1 but both in that card").
+ */
+export function HowItWorksEnquiryCard() {
+  const linkClass = `block w-fit cursor-pointer rounded text-lg font-semibold leading-snug tracking-tight text-[#1A1A1A] underline-offset-4 hover:underline sm:text-xl ${focusRing}`;
+  return (
+    <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-7">
+      <li className="group flex flex-col">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDEDED]">
+          <Image
+            src="/guides/surf-school-accreditation-uk-hero.jpg"
+            alt="A surf school group in matching rash vests running down a sunny beach to the sea"
+            fill
+            sizes="(min-width: 1280px) 23vw, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+            loading="lazy"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-1 flex-col gap-2 pt-4">
+          <Link href="/find-a-coach#how-it-works" className={linkClass}>
+            How it works
+          </Link>
+          <Link href="/find-a-coach#enquire" className={linkClass}>
+            Booking enquiry
+          </Link>
+        </div>
+      </li>
+    </ul>
+  );
+}
+
 function SportCard({ card, first }: { card: DirectoryCard; first: boolean }) {
   const alt = sports.find((s) => s.id === card.id)?.alt ?? card.title;
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import SportsCarousel from "@/components/SportsCarousel";
-import SportsDirectory from "@/components/SportsDirectory";
+import SportsDirectory, { HowItWorksEnquiryCard } from "@/components/SportsDirectory";
 import { MATCH_FEE_ROWS } from "@/components/MatchFeeTable";
 
 // Only the canonical is set here; title, description and openGraph come from the root layout.
@@ -33,6 +33,7 @@ export default function Home() {
             <p className="text-sm text-[#1A1A1A]/60 sm:text-base">From {MATCH_FEE_ROWS[0].fee}</p>
           </div>
           <SportsDirectory />
+          <HowItWorksEnquiryCard />
         </section>
       </main>
       <Footer />
