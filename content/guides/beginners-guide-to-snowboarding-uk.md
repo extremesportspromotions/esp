@@ -93,4 +93,4 @@ The safety advice above applies to skiing too. Snowsport England says a helmet i
 
 Governing body: [Snowsport England](https://snowsportengland.org.uk). It sets the standards for skiing and snowboarding in England, so it's the official place to find out more. Instructor qualifications come from [BASI](https://basi.org.uk).
 
-The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=snowboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=snowboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).

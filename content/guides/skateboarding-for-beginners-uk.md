@@ -48,4 +48,4 @@ Skateboarding: [Skateboard GB](https://skateboardgb.org) describes itself as the
 
 BMX clubs have their own [BMX club map](https://www.extremesportspromotions.com/find-a-coach?sport=bmx#find-a-club).
 
-The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=skateboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/find-a-coach#enquire).
+The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=skateboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
