@@ -8,6 +8,8 @@ import BookingInbox, { type InboxParams } from "@/components/hq/BookingInbox";
 import CvBank, { type CvParams } from "@/components/hq/CvBank";
 import Organiser from "@/components/hq/Organiser";
 import ClubsMapSection from "@/components/ClubsMapSection";
+import { HQ_EMPTY_CARDS } from "@/lib/hq/emptyCards";
+import EmptyCard from "@/components/hq/EmptyCard";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +31,30 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
   const cvParams: CvParams = Object.fromEntries(cvKeys.map((k) => [k, first(sp[k])]));
   return (
     <div className="space-y-6">
+      {/* Cards 2 to 7 (Matthew, 16 Dec 2026: "Okay let start on our HQ"): named, empty folders only. */}
+      <nav aria-label="HQ cards" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-6">
+        <h2 className="px-1 text-lg font-extrabold text-[#0E2141]">HQ cards</h2>
+        <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <li>
+            <a
+              href="#card-1-title"
+              className="flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/20 bg-[#EEF1F5] px-2 py-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]"
+            >
+              Card 1 – Bookings &amp; Matching
+            </a>
+          </li>
+          {HQ_EMPTY_CARDS.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/hq/cards/${c.slug}`}
+                className="flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/20 bg-[#EEF1F5] px-2 py-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]"
+              >
+                {c.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {HQ_CARDS.map((card) => (
         <section key={card.id} aria-labelledby={`${card.id}-title`} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="rounded-t-2xl border-b border-slate-200 px-4 py-4 sm:px-6">
@@ -93,6 +119,9 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
             ))}
           </div>
         </section>
+      ))}
+      {HQ_EMPTY_CARDS.map((c) => (
+        <EmptyCard key={c.slug} card={c} />
       ))}
     </div>
   );
