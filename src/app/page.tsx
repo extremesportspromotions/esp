@@ -12,21 +12,21 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <TopBar active="bookings" />
-      <main id="main" className="flex-1 bg-[#F6EFE3]">
-        <section aria-labelledby="directory-heading" className="mx-auto max-w-3xl px-4 pb-2 pt-6 text-center sm:px-6 sm:pt-10">
-          <div className="rounded-2xl border border-[#C9A96A]/25 bg-[#0E2141] px-6 py-6 shadow-sm sm:py-9">
-            <h1 id="directory-heading" className="font-serif text-5xl font-semibold tracking-wide text-[#C9A96A] [-webkit-text-stroke:0.7px_#C9A96A] sm:text-7xl">
+      <TopBar active="bookings" corporate />
+      <main id="main" className="flex-1 bg-[#F4F6F8]">
+        <section aria-labelledby="directory-heading" className="border-b border-[#0E2141]/10 bg-white">
+          <div className="mx-auto max-w-[90rem] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+            <h1 id="directory-heading" className="border-l-4 border-[#0E2141] pl-4 text-3xl font-semibold tracking-tight text-[#0E2141] sm:text-4xl">
               Bookings
             </h1>
           </div>
         </section>
 
-        <section aria-label="Sports directory" className="mx-auto max-w-[90rem] px-4 pb-14 pt-4 sm:px-6 sm:pb-20 lg:px-8">
+        <section aria-label="Sports directory" className="mx-auto max-w-[90rem] px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
           <SportsDirectory />
         </section>
       </main>
-      <Footer />
+      <Footer corporate />
     </>
   );
 }

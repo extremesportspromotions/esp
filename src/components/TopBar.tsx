@@ -44,6 +44,8 @@ const pageLinks = [
 type TopBarProps = {
   /** Highlights the current section in the nav */
   active?: (typeof pageLinks)[number]["key"];
+  /** Corporate restyle (preview): plain sans wordmark, square menu button, white menu text. Logo unchanged. */
+  corporate?: boolean;
 };
 
 const linkBase =
@@ -53,7 +55,12 @@ function NavLinks({
   active,
   onNavigate,
   stacked,
+  corporate,
 }: TopBarProps & { onNavigate?: () => void; stacked?: boolean }) {
+  const base = corporate
+    ? "shrink-0 whitespace-nowrap rounded-md py-1.5 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    : linkBase;
+  const activeCls = corporate ? "bg-white/10 font-semibold text-white" : "bg-white/10 font-semibold text-[#E3CD98]";
   return (
     <>
       {pageLinks.map(({ label, href, key }) => {
@@ -66,15 +73,11 @@ function NavLinks({
             onClick={onNavigate}
             className={
               stacked
-                ? `${linkBase} block w-full px-4 py-3 text-base ${
-                    isActive
-                      ? "bg-white/10 font-semibold text-[#E3CD98]"
-                      : "text-[#F6EFE3]/90"
+                ? `${base} block w-full px-4 py-3 text-base ${
+                    isActive ? activeCls : corporate ? "text-white/90" : "text-[#F6EFE3]/90"
                   }`
-                : `${linkBase} px-2 text-xs xl:px-2.5 xl:text-sm ${
-                    isActive
-                      ? "bg-white/10 font-semibold text-[#E3CD98]"
-                      : "text-[#F6EFE3]/85"
+                : `${base} px-2 text-xs xl:px-2.5 xl:text-sm ${
+                    isActive ? activeCls : corporate ? "text-white/90" : "text-[#F6EFE3]/85"
                   }`
             }
           >
@@ -86,7 +89,7 @@ function NavLinks({
   );
 }
 
-function SocialLinks({ compact }: { compact?: boolean }) {
+function SocialLinks({ compact, corporate }: { compact?: boolean; corporate?: boolean }) {
   return (
     <nav aria-label="Social media" className="flex items-center gap-0.5 sm:gap-1">
       {socials.map(({ name, href, Icon }) => (
@@ -96,7 +99,7 @@ function SocialLinks({ compact }: { compact?: boolean }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={name}
-          className={`inline-flex items-center justify-center rounded-full text-[#F6EFE3]/80 transition hover:bg-white/10 hover:text-[#E3CD98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A] ${
+          className={`inline-flex items-center justify-center ${corporate ? "rounded-md text-white/85 hover:text-white focus-visible:outline-white" : "rounded-full text-[#F6EFE3]/80 hover:text-[#E3CD98] focus-visible:outline-[#C9A96A]"} transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
             compact ? "h-8 w-8" : "h-9 w-9"
           }`}
         >
@@ -112,7 +115,7 @@ function SocialLinks({ compact }: { compact?: boolean }) {
  * Phone and computer: hamburger opens a stacked panel of every primary link.
  * Social icons stay in the top row beside the hamburger, so the bar is one tidy row.
  */
-export default function TopBar({ active }: TopBarProps = {}) {
+export default function TopBar({ active, corporate }: TopBarProps = {}) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -149,12 +152,12 @@ export default function TopBar({ active }: TopBarProps = {}) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#C9A96A]/25 bg-[#0E2141] text-[#F6EFE3]">
+    <header className={`sticky top-0 z-50 border-b bg-[#0E2141] ${corporate ? "border-white/10 text-white" : "border-[#C9A96A]/25 text-[#F6EFE3]"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
           aria-label="Extreme Sports Promotions home"
-          className="flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96A]"
+          className={`flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 ${corporate ? "focus-visible:outline-white" : "focus-visible:outline-[#C9A96A]"}`}
         >
           <Image
             src="/brand/stag-navy.jpg"
@@ -165,10 +168,10 @@ export default function TopBar({ active }: TopBarProps = {}) {
             className="h-11 w-auto"
           />
           <span className="flex flex-col leading-none">
-            <span className="font-serif text-[1.7rem] font-semibold tracking-[0.08em] text-[#C9A96A]">
+            <span className={corporate ? "text-[1.45rem] font-bold tracking-[0.04em] text-white sm:text-[1.55rem]" : "font-serif text-[1.7rem] font-semibold tracking-[0.08em] text-[#C9A96A]"}>
               ESP
             </span>
-            <span className="mt-1 border-t border-[#C9A96A]/40 pt-1 text-[10px] font-medium leading-[1.2] tracking-[0.14em] text-[#E6E1D6] sm:text-[11px] sm:tracking-[0.16em]">
+            <span className={corporate ? "mt-1 border-t border-white/30 pt-1 text-[10px] font-semibold leading-[1.2] tracking-[0.14em] text-white/85 sm:text-[11px] sm:tracking-[0.16em]" : "mt-1 border-t border-[#C9A96A]/40 pt-1 text-[10px] font-medium leading-[1.2] tracking-[0.14em] text-[#E6E1D6] sm:text-[11px] sm:tracking-[0.16em]"}>
               EXTREME SPORTS
               <br className="sm:hidden" /> PROMOTIONS
             </span>
@@ -180,18 +183,18 @@ export default function TopBar({ active }: TopBarProps = {}) {
           aria-label="Primary"
           className="hidden"
         >
-          <NavLinks active={active} />
+          <NavLinks active={active} corporate={corporate} />
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* Socials stay in the top row, next to the hamburger, on phone and computer */}
           <div>
-            <SocialLinks compact />
+            <SocialLinks compact corporate={corporate} />
           </div>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#F6EFE3] transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A]"
+            className={`inline-flex h-10 w-10 items-center justify-center transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${corporate ? "rounded-md text-white focus-visible:outline-white" : "rounded-full text-[#F6EFE3] focus-visible:outline-[#C9A96A]"}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls={panelId}
@@ -228,10 +231,10 @@ export default function TopBar({ active }: TopBarProps = {}) {
           ref={panelRef}
           id={panelId}
           aria-label="Primary (mobile)"
-          className="border-t border-[#C9A96A]/25 bg-[#0E2141]"
+          className={`border-t bg-[#0E2141] ${corporate ? "border-white/10" : "border-[#C9A96A]/25"}`}
         >
           <div className="mx-auto flex max-w-7xl flex-col px-2 py-2">
-            <NavLinks active={active} stacked onNavigate={close} />
+            <NavLinks active={active} stacked onNavigate={close} corporate={corporate} />
           </div>
         </nav>
       )}
