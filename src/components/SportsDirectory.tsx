@@ -10,6 +10,8 @@ import { directoryCards, type DirectoryCard } from "@/data/sportsDirectory";
  * "Book now" on each card goes straight to the existing enquiry form on
  * /find-a-coach with that sport selected: /find-a-coach?sport=<id>#enquire
  * (The "Choose your option" sheet was removed at Matthew's request, 16 Dec 2026.)
+ * The photo, title and description of each card open that sport's guides page, /guides/sport/<id>
+ * (Matthew, 16 Dec 2026). Book now stays a separate link.
  */
 
 const focusRing =
@@ -29,6 +31,11 @@ function SportCard({ card, first }: { card: DirectoryCard; first: boolean }) {
   const alt = sports.find((s) => s.id === card.id)?.alt ?? card.title;
   return (
     <li className="group flex flex-col">
+      <Link
+        href={`/guides/sport/${card.id}`}
+        aria-label={`${card.title} guides`}
+        className={`flex flex-1 cursor-pointer flex-col rounded-2xl ${focusRing}`}
+      >
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDEDED]">
         <Image
           src={card.image}
@@ -43,6 +50,8 @@ function SportCard({ card, first }: { card: DirectoryCard; first: boolean }) {
       <div className="flex flex-1 flex-col pt-4">
         <h3 className="text-lg font-semibold leading-snug tracking-tight text-[#1A1A1A] sm:text-xl">{card.title}</h3>
         <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#1A1A1A]/65">{card.description}</p>
+      </div>
+      </Link>
         <Link
           href={`/find-a-coach?sport=${card.id}#enquire`}
           aria-label={`Book now: ${card.title}`}
@@ -50,7 +59,6 @@ function SportCard({ card, first }: { card: DirectoryCard; first: boolean }) {
         >
           Book now
         </Link>
-      </div>
     </li>
   );
 }
