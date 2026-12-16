@@ -1,11 +1,12 @@
-// Old links such as /#enquire, /#find-a-club and /#how-it-works pointed at sections that now live on /find-a-coach.
+// /#enquire and /#how-it-works open those sections on the homepage again (enquiry removal prep, 16 Dec 2026).
+// Only the public club map links, /#find-a-club and /#map, still go on to the map on /find-a-coach.
 // A server redirect can't see the part after the #, so the browser sends those visitors on here.
 // Plain inline script, loaded before Next.js code, so it runs as the page is parsed (no hydration needed).
 // It also listens for later hash changes and for client-side navigation back to /.
 const CODE = `(function(){
 if(window.__espHashForward)return;window.__espHashForward=1;
 // There is no #map section; the map is #find-a-club.
-var MOVED={"enquire":"enquire","find-a-club":"find-a-club","how-it-works":"how-it-works","map":"find-a-club"};
+var MOVED={"find-a-club":"find-a-club","map":"find-a-club"};
 function go(){
   var p=window.location.pathname;
   if(p!=="/"&&p!=="")return;

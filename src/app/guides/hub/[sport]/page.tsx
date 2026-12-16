@@ -182,7 +182,7 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
               club map
             </Link>{" "}
             lists some of the UK clubs for this sport, or use the{" "}
-            <Link href={`/find-a-coach?sport=${hub.sport}#enquire`} className={linkCls}>
+            <Link href={`/?sport=${hub.sport}#enquire`} className={linkCls}>
               enquiry form
             </Link>{" "}
             to have a coach found for you.

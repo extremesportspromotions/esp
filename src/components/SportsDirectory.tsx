@@ -52,13 +52,15 @@ function SportCard({ card, first }: { card: DirectoryCard; first: boolean }) {
         <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#1A1A1A]/65">{card.description}</p>
       </div>
       </Link>
-        <Link
-          href={`/find-a-coach?sport=${card.id}#enquire`}
+        {/* A plain link, so the homepage reloads and the booking form reads ?sport= and preselects it
+            (a Next.js Link would change the address without reloading the form). Enquiry removal prep, 16 Dec 2026. */}
+        <a
+          href={`/?sport=${card.id}#enquire`}
           aria-label={`Book now: ${card.title}`}
           className={`mt-5 inline-flex h-11 items-center justify-center self-start rounded-lg bg-[#0E2141] px-7 text-[15px] font-semibold text-white transition hover:bg-[#1B3A6B] ${focusRing}`}
         >
           Book now
-        </Link>
+        </a>
     </li>
   );
 }

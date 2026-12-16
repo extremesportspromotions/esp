@@ -123,4 +123,4 @@ Weekend bookings and longer packages are quoted on request.
 
 You pay the match fee when you enquire. Full refund if we can't find you a coach within 14 days, or if your health stops you training. We check every coach's qualifications, insurance and references.
 
-[Send an enquiry](https://www.extremesportspromotions.com/find-a-coach#enquire)
+[Send an enquiry](https://www.extremesportspromotions.com/#enquire)

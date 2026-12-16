@@ -41,7 +41,7 @@ export default function AboutPage() {
             <p>Extreme sports carry real risks, so we put safety first. We match you to a coach who fits your sport, level and goals, and we pass on any health details you choose to share so they can train you safely. Under-18s need a parent or guardian&apos;s consent.</p>
           </div>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/find-a-coach#enquire" className="inline-flex h-12 items-center justify-center rounded-lg bg-[#0E2141] px-7 text-[15px] font-semibold text-white hover:bg-[#1B3A6B]">Get matched with a coach</Link>
+            <Link href="/#enquire" className="inline-flex h-12 items-center justify-center rounded-lg bg-[#0E2141] px-7 text-[15px] font-semibold text-white hover:bg-[#1B3A6B]">Get matched with a coach</Link>
             <Link href="/find-a-coach#find-a-club" className="inline-flex h-12 items-center justify-center rounded-lg border border-[#1A1A1A]/20 bg-white px-7 text-[15px] font-semibold text-[#1A1A1A] hover:border-[#1A1A1A]/40">Find a club near me</Link>
           </div>
         </div>

@@ -18,10 +18,8 @@ if (hide.status !== 0) {
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      // The old homepage content now lives on /find-a-coach. Old /?sport=… and /?type=… links follow it
-      // (the browser keeps any #section).
-      { source: "/", has: [{ type: "query", key: "sport" }], destination: "/find-a-coach", permanent: false },
-      { source: "/", has: [{ type: "query", key: "type" }], destination: "/find-a-coach", permanent: false },
+      // The homepage now shows the booking enquiry form again, which reads ?sport= and ?type=,
+      // so /?sport=… and /?type=… stay on the homepage (enquiry removal prep, 16 Dec 2026).
       // /group-bookings has been removed; the old corporate page follows it to the Bookings homepage.
       { source: "/corporate-teams", destination: "/", permanent: true },
       { source: "/corporate-teams/", destination: "/", permanent: true },

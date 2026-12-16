@@ -147,7 +147,7 @@ export default function SportsCarousel() {
         ) : null}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
-            href="/find-a-coach#enquire"
+            href="/#enquire"
             className="hidden lg:inline-flex items-center gap-3 rounded-lg bg-white px-6 py-3 text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Get matched with a coach <span aria-hidden>→</span>
