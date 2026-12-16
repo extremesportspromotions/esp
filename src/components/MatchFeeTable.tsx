@@ -2,7 +2,6 @@ import { REFUND_LINE, FEE_COVERS } from "@/lib/payment";
 
 export const MATCH_FEE_ROWS = [
   { want: "Experience day, one person, one day", fee: "£19.99 per person" },
-  { want: "Training, one person, one course", fee: "£19.99 per person" },
 ] as const;
 
 /** The match fees as clean, easy-to-read lines: what you want on the left, the fee on the right. */
