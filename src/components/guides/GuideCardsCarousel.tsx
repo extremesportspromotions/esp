@@ -53,7 +53,7 @@ export default function GuideCardsCarousel({ children }: { children: ReactNode }
           aria-label="Show previous guides"
           disabled={!canPrev}
           onClick={() => scrollByCard(-1)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1C1917]/25 bg-[#1C1917]/5 text-[#1C1917] transition hover:border-accent hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1A1A1A]/25 bg-[#1A1A1A]/5 text-[#1A1A1A] transition hover:border-accent hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -64,7 +64,7 @@ export default function GuideCardsCarousel({ children }: { children: ReactNode }
           aria-label="Show next guides"
           disabled={!canNext}
           onClick={() => scrollByCard(1)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1C1917]/25 bg-[#1C1917]/5 text-[#1C1917] transition hover:border-accent hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1A1A1A]/25 bg-[#1A1A1A]/5 text-[#1A1A1A] transition hover:border-accent hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

@@ -31,7 +31,7 @@ export default function GuidesBrowser({ guides, featuredSlug }: Props) {
       ) : null}
 
       <section aria-labelledby="latest-guides-heading" className="mb-12">
-        <h2 id="latest-guides-heading" className="font-display mb-6 text-2xl font-bold text-[#1C1917] sm:text-3xl">
+        <h2 id="latest-guides-heading" className="font-display mb-6 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
           Latest guides
         </h2>
         <GuideCardsCarousel>

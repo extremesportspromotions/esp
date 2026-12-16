@@ -42,8 +42,8 @@ function Tile({ p }: { p: Product }) {
   }
   if (p.sub && kitIcons[p.sub]) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[#EDE4D3]">
-        <svg viewBox="0 0 24 24" className="h-12 w-12 text-[#1C1917]/55" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <div className="flex h-full w-full items-center justify-center bg-[#F7F7F7]">
+        <svg viewBox="0 0 24 24" className="h-12 w-12 text-[#1A1A1A]/55" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d={kitIcons[p.sub]} />
         </svg>
       </div>
@@ -58,16 +58,16 @@ function Tile({ p }: { p: Product }) {
 
 function Card({ p }: { p: Product }) {
   return (
-    <li className="group flex flex-col overflow-hidden rounded-xl border border-[#1C1917]/10 bg-white">
+    <li className="group flex flex-col overflow-hidden rounded-xl border border-[#1A1A1A]/10 bg-white">
       <div className="relative aspect-square overflow-hidden">
         <Tile p={p} />
       </div>
       <div className="flex flex-1 flex-col gap-1 p-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold leading-snug text-[#1C1917] sm:text-[15px]">{p.name}</h3>
-          {p.price && <span className="shrink-0 text-sm font-bold text-[#1C1917] sm:text-[15px]">{p.price}</span>}
+          <h3 className="text-sm font-semibold leading-snug text-[#1A1A1A] sm:text-[15px]">{p.name}</h3>
+          {p.price && <span className="shrink-0 text-sm font-bold text-[#1A1A1A] sm:text-[15px]">{p.price}</span>}
         </div>
-        <p className="text-xs leading-snug text-[#1C1917] sm:text-[13px]">{p.note}</p>
+        <p className="text-xs leading-snug text-[#1A1A1A] sm:text-[13px]">{p.note}</p>
       </div>
     </li>
   );
@@ -175,7 +175,7 @@ function LandingCards() {
             >
               <Image src={c.img} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: c.pos }} priority={c.id === "mens"} />
               <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-[#0E2141]/80 to-transparent" aria-hidden />
-              <span className="font-serif absolute inset-x-0 bottom-6 text-center text-4xl font-medium leading-none tracking-wide text-[#F6EFE3] sm:bottom-8 sm:text-5xl lg:text-6xl">{c.label}</span>
+              <span className="font-serif absolute inset-x-0 bottom-6 text-center text-4xl font-medium leading-none tracking-wide text-[#FFFFFF] sm:bottom-8 sm:text-5xl lg:text-6xl">{c.label}</span>
             </Link>
           </li>
         ))}
@@ -234,7 +234,7 @@ export default function ShopBrowser({
 
   const active = tabs.find((t) => t.id === tab);
   const chip = (on: boolean) =>
-    `shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] font-medium tracking-wide transition ${on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-[#1C1917]/20 bg-transparent text-[#1C1917] hover:border-[#1C1917]"}`;
+    `shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] font-medium tracking-wide transition ${on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-[#1A1A1A]/20 bg-transparent text-[#1A1A1A] hover:border-[#1A1A1A]"}`;
 
   if (!section) {
     return (
@@ -275,12 +275,12 @@ export default function ShopBrowser({
         </Link>
         <div className="mt-5 mb-2 flex items-baseline justify-between sm:mt-6">
           <h1 id={`h-${tab}`} className="font-display text-3xl font-medium tracking-tight text-[#0E2141] sm:text-4xl">{title}</h1>
-          <span className="text-sm text-[#1C1917]">{count} items</span>
+          <span className="text-sm text-[#1A1A1A]">{count} items</span>
         </div>
       </div>
 
       {active && active.subs.length > 0 && (
-        <div className="sticky top-[101px] z-40 border-b border-[#1C1917]/10 bg-[#F6EFE3]/95 backdrop-blur-md lg:top-[61px]">
+        <div className="sticky top-[101px] z-40 border-b border-[#1A1A1A]/10 bg-[#FFFFFF]/95 backdrop-blur-md lg:top-[61px]">
           <div className="mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-6">
             <button type="button" className={chip(sub === null)} onClick={() => setSub(null)}>All</button>
             {active.subs.map((s) => (
@@ -321,7 +321,7 @@ export default function ShopBrowser({
                 <div id="recommended" className={`${branded.length > 0 ? "mt-8" : ""} scroll-mt-[220px] lg:scroll-mt-[170px]`}>
                   <span id="gear" className="sr-only" />
                   <h2 className="font-display mb-3 text-lg font-medium text-[#0E2141] sm:text-xl">Recommended equipment</h2>
-                  <p data-affiliate-note className="-mt-1 mb-4 text-[13px] leading-snug text-[#1C1917]/70">These are recommendations only and are not purchase links yet. We will say clearly if any we add are affiliate links.</p>
+                  <p data-affiliate-note className="-mt-1 mb-4 text-[13px] leading-snug text-[#1A1A1A]/70">These are recommendations only and are not purchase links yet. We will say clearly if any we add are affiliate links.</p>
                   <ul className={grid}>
                     {recs.map((p) => <Card key={`${p.sub}-${p.name}`} p={p} />)}
                   </ul>

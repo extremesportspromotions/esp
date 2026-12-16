@@ -22,7 +22,7 @@ import { formatUkPhone, ukPhoneHref } from "@/lib/phone";
 const ClubsMapInner = dynamic(() => import("./ClubsMapInner"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full min-h-[420px] items-center justify-center rounded-xl border border-[#1C1917]/10 bg-surface text-sm text-[#1C1917]/60">
+    <div className="flex h-full min-h-[420px] items-center justify-center rounded-xl border border-[#1A1A1A]/10 bg-surface text-sm text-[#1A1A1A]/60">
       Loading map…
     </div>
   ),
@@ -108,13 +108,13 @@ export default function ClubsMapSection() {
     <section id="find-a-club" className="relative bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-8 max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">
             UK club finder
           </p>
-          <h2 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl lg:text-5xl">
+          <h2 className="font-display mt-2 text-3xl font-bold text-[#1A1A1A] sm:text-4xl lg:text-5xl">
             Find a club
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#1C1917]/70 sm:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-[#1A1A1A]/70 sm:text-lg">
             Explore {CLUB_COUNT.toLocaleString()} UK clubs, centres, and schools
             that offer coaching, lessons, or courses. Every venue listed has a
             website. Filter by sport to focus the
@@ -132,7 +132,7 @@ export default function ClubsMapSection() {
             className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               sportFilter === ALL
                 ? "bg-accent text-white"
-                : "bg-[#1C1917]/10 text-[#1C1917]/80 hover:bg-[#1C1917]/15"
+                : "bg-[#1A1A1A]/10 text-[#1A1A1A]/80 hover:bg-[#1A1A1A]/15"
             }`}
           >
             All{" "}<span className="opacity-70">{CLUB_COUNT}</span>
@@ -150,8 +150,8 @@ export default function ClubsMapSection() {
                   sportFilter === s.id
                     ? "bg-accent text-white"
                     : n === 0
-                      ? "bg-[#1C1917]/5 text-[#1C1917]/35"
-                      : "bg-[#1C1917]/10 text-[#1C1917]/80 hover:bg-[#1C1917]/15"
+                      ? "bg-[#1A1A1A]/5 text-[#1A1A1A]/35"
+                      : "bg-[#1A1A1A]/10 text-[#1A1A1A]/80 hover:bg-[#1A1A1A]/15"
                 }`}
               >
                 {s.mapLabel ?? s.name}{" "}
@@ -162,7 +162,7 @@ export default function ClubsMapSection() {
         </div>
 
         <div className="mb-5 max-w-md">
-          <label htmlFor={searchId} className="mb-1.5 block text-sm font-medium text-[#1C1917]">
+          <label htmlFor={searchId} className="mb-1.5 block text-sm font-medium text-[#1A1A1A]">
             Search clubs
           </label>
           <input
@@ -177,16 +177,16 @@ export default function ClubsMapSection() {
             placeholder="Club name, town or region"
             autoComplete="off"
             enterKeyHint="search"
-            className="w-full rounded-xl border border-[#1C1917]/20 bg-white px-4 py-2.5 text-base text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-xl border border-[#1A1A1A]/20 bg-white px-4 py-2.5 text-base text-[#1A1A1A] placeholder:text-[#1A1A1A]/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           />
         </div>
 
         {sportFilter !== ALL && bySport.length === 0 ? (
           <div
             role="status"
-            className="mb-4 rounded-lg border border-[#1C1917]/10 bg-white px-4 py-3 text-sm text-[#1C1917]/70"
+            className="mb-4 rounded-lg border border-[#1A1A1A]/10 bg-white px-4 py-3 text-sm text-[#1A1A1A]/70"
           >
-            <p className="font-semibold text-[#1C1917]">
+            <p className="font-semibold text-[#1A1A1A]">
               No listed coaching venues yet for {sportLabel(sportFilter)}.
             </p>
             <p className="mt-1">
@@ -205,19 +205,19 @@ export default function ClubsMapSection() {
         ) : null}
 
         <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-          <div className="h-[52vh] min-h-[420px] overflow-hidden rounded-2xl border border-[#1C1917]/10 shadow-2xl shadow-black/30 lg:h-[640px]">
+          <div className="h-[52vh] min-h-[420px] overflow-hidden rounded-2xl border border-[#1A1A1A]/10 shadow-2xl shadow-black/30 lg:h-[640px]">
             <ClubsMapInner clubs={filtered} />
           </div>
 
           {!listOpen ? (
-            <div className="flex flex-col items-start gap-3 self-start rounded-2xl border border-[#1C1917]/10 bg-white px-4 py-4">
-              <p className="text-sm text-[#1C1917]/70">
+            <div className="flex flex-col items-start gap-3 self-start rounded-2xl border border-[#1A1A1A]/10 bg-white px-4 py-4">
+              <p className="text-sm text-[#1A1A1A]/70">
                 Pick a sport or search to see the club list.
               </p>
               <button
                 type="button"
                 onClick={() => chooseSport(ALL)}
-                className="rounded-full border border-[#1C1917]/20 px-4 py-2 text-sm font-semibold text-[#1C1917] transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-full border border-[#1A1A1A]/20 px-4 py-2 text-sm font-semibold text-[#1A1A1A] transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Show all {CLUB_COUNT} in a list
               </button>
@@ -225,21 +225,21 @@ export default function ClubsMapSection() {
           ) : (
           <div
             id="club-list"
-            className="flex max-h-[52vh] flex-col rounded-2xl border border-[#1C1917]/10 bg-white lg:max-h-[640px]"
+            className="flex max-h-[52vh] flex-col rounded-2xl border border-[#1A1A1A]/10 bg-white lg:max-h-[640px]"
           >
-            <div className="border-b border-[#1C1917]/10 px-4 py-3">
-              <p className="text-sm font-semibold text-[#1C1917]">
+            <div className="border-b border-[#1A1A1A]/10 px-4 py-3">
+              <p className="text-sm font-semibold text-[#1A1A1A]">
                 {sportFilter === ALL ? "All sports" : sportLabel(sportFilter)}
                 {query.trim() ? ` · “${query.trim()}”` : ""}
               </p>
-              <p className="text-xs text-[#1C1917]/50" aria-live="polite">
+              <p className="text-xs text-[#1A1A1A]/50" aria-live="polite">
                 Showing {listClubs.length} of {sortedClubs.length}{" "}
                 {sortedClubs.length === 1 ? "location" : "locations"}
               </p>
             </div>
             <ul className="flex-1 space-y-1 overflow-y-auto p-2" role="list">
               {listClubs.length === 0 ? (
-                <li className="px-3 py-6 text-center text-sm text-[#1C1917]/50">
+                <li className="px-3 py-6 text-center text-sm text-[#1A1A1A]/50">
                   {query.trim() ? "No clubs match that search." : "No listed coaching venues yet."}
                 </li>
               ) : (
@@ -248,30 +248,30 @@ export default function ClubsMapSection() {
                     <button
                       type="button"
                       onClick={() => setSelectedId(c.id)}
-                      className={`w-full rounded-lg px-3 py-2.5 text-left transition hover:bg-[#1C1917]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                        selectedId === c.id ? "bg-[#1C1917]/10" : ""
+                      className={`w-full rounded-lg px-3 py-2.5 text-left transition hover:bg-[#1A1A1A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                        selectedId === c.id ? "bg-[#1A1A1A]/10" : ""
                       }`}
                     >
-                      <p className="text-sm font-medium text-[#1C1917]">{c.name}</p>
+                      <p className="text-sm font-medium text-[#1A1A1A]">{c.name}</p>
                       <p className="text-xs text-accent/90">{sportLabel(c.sportId)}</p>
                       {isIndoorSkydiving(c) ? <p data-indoor className="mt-0.5 inline-block rounded bg-accent/10 px-1.5 py-0.5 text-[11px] font-semibold text-accent">{INDOOR_SKYDIVING}</p> : null}
               {isDualFlyingClub(c) ? (
-                        <p className="mt-0.5 inline-block rounded bg-[#1C1917]/5 px-1.5 py-0.5 text-[11px] font-semibold text-[#1C1917]/75">
+                        <p className="mt-0.5 inline-block rounded bg-[#1A1A1A]/5 px-1.5 py-0.5 text-[11px] font-semibold text-[#1A1A1A]/75">
                           {DUAL_FLYING_NOTE}
                         </p>
                       ) : null}
-                      <p className="text-xs text-[#1C1917]/55">
+                      <p className="text-xs text-[#1A1A1A]/55">
                         {c.town}
                         {c.region ? ` · ${c.region}` : ""}
                 {c.postcode ? ` ${c.postcode}` : ""}
                       </p>
                       {clubNotesLabels(c).map((label) => (
-                        <p key={label} className="mt-0.5 inline-block rounded bg-[#1C1917]/5 px-1.5 py-0.5 text-[11px] font-semibold text-[#1C1917]/75">
+                        <p key={label} className="mt-0.5 inline-block rounded bg-[#1A1A1A]/5 px-1.5 py-0.5 text-[11px] font-semibold text-[#1A1A1A]/75">
                           {label}
                         </p>
                       ))}
                       {clubRatingText(c) ? (
-                        <p className="mt-0.5 text-[11px] text-[#1C1917]/60">{clubRatingText(c)}</p>
+                        <p className="mt-0.5 text-[11px] text-[#1A1A1A]/60">{clubRatingText(c)}</p>
                       ) : null}
                       <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
                         {c.url ? (
@@ -280,7 +280,7 @@ export default function ClubsMapSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-xs text-[#1C1917]/80 underline hover:text-accent"
+                            className="text-xs text-[#1A1A1A]/80 underline hover:text-accent"
                           >
                             Visit website
                           </a>
@@ -289,7 +289,7 @@ export default function ClubsMapSection() {
                           <a
                             href={ukPhoneHref(c.phone)}
                             onClick={(e) => e.stopPropagation()}
-                            className="text-xs text-[#1C1917]/80 underline hover:text-accent"
+                            className="text-xs text-[#1A1A1A]/80 underline hover:text-accent"
                           >
                             {formatUkPhone(c.phone)}
                           </a>
@@ -298,7 +298,7 @@ export default function ClubsMapSection() {
                           <a
                             href={`mailto:${c.email}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="text-xs text-[#1C1917]/80 underline hover:text-accent"
+                            className="text-xs text-[#1A1A1A]/80 underline hover:text-accent"
                           >
                             Email
                           </a>
@@ -313,7 +313,7 @@ export default function ClubsMapSection() {
                   <button
                     type="button"
                     onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                    className="w-full rounded-lg border border-[#1C1917]/15 px-3 py-2 text-sm font-semibold text-[#1C1917] transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="w-full rounded-lg border border-[#1A1A1A]/15 px-3 py-2 text-sm font-semibold text-[#1A1A1A] transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Show {Math.min(PAGE_SIZE, remaining)} more ({remaining} left)
                   </button>

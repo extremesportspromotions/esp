@@ -2,24 +2,22 @@ export default function ValueProposition() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F6EFE3] via-[#EDE4D3] to-[#F6EFE3]"
+      className="relative overflow-hidden border-y border-[#1A1A1A]/10 bg-[#F7F7F7]"
     >
-      <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
-      <div className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-navy/40 blur-3xl" />
-
+            
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">
             Why ESP
           </p>
-          <h2 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">
+          <h2 className="font-display mt-2 text-3xl font-bold text-[#1A1A1A] sm:text-4xl">
             Get trained by a pro.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#1C1917]/75 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-[#1A1A1A]/75 sm:text-lg">
             Extreme Sports Promotions connects students with professional
             extreme-sports coaches.
           </p>
-          <ul className="mt-6 space-y-3 text-[#1C1917]/80">
+          <ul className="mt-6 space-y-3 text-[#1A1A1A]/80">
             {[
               "UK-based coaches across land, air, and water sports",
             ].map((item) => (
@@ -36,7 +34,7 @@ export default function ValueProposition() {
           </ul>
           <a
             href="#enquire"
-            className="mt-8 inline-flex items-center justify-center rounded-full bg-accent px-7 py-3 text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-accent/30 transition hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-8 inline-flex items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1B3A6B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Send an enquiry
           </a>
@@ -59,12 +57,12 @@ export default function ValueProposition() {
           ].map((card) => (
             <article
               key={card.title}
-              className="rounded-2xl border border-[#1C1917]/10 bg-[#1C1917]/5 p-5 backdrop-blur transition hover:border-accent/40"
+              className="rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 transition hover:border-[#1A1A1A]/25"
             >
-              <h3 className="font-display text-lg font-semibold text-[#1C1917]">
+              <h3 className="font-display text-lg font-semibold text-[#1A1A1A]">
                 {card.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/65">
+              <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/65">
                 {card.body}
               </p>
             </article>

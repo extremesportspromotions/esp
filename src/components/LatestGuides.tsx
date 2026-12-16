@@ -38,21 +38,21 @@ export default function LatestGuides() {
   const guides = getHomepageGuides();
   if (guides.length === 0) return null;
   return (
-    <section aria-labelledby="latest-guides-heading" className="bg-[#F6EFE3]">
+    <section aria-labelledby="latest-guides-heading" className="bg-[#FFFFFF]">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 lg:px-8 lg:pt-20 lg:pb-16">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-accent">ESP Guides</p>
-            <h2 id="latest-guides-heading" className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">ESP Guides</p>
+            <h2 id="latest-guides-heading" className="font-display mt-2 text-3xl font-bold text-[#1A1A1A] sm:text-4xl">
               Never leap alone.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#1C1917]/70 sm:text-lg">
+            <p className="mt-3 text-base leading-relaxed text-[#1A1A1A]/70 sm:text-lg">
               Let&apos;s find the right coach for you.
             </p>
           </div>
           <Link
             href="/guides"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-[#1C1917]/25 bg-[#1C1917]/5 px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1C1917] transition hover:border-accent hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-lg border border-[#1A1A1A]/25 bg-[#1A1A1A]/5 px-5 py-2.5 text-sm font-semibold text-[#1A1A1A] transition hover:border-accent hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:self-auto"
           >
             All guides →
           </Link>

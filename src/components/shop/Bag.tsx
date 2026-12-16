@@ -133,18 +133,18 @@ export function BagButton() {
       </button>
       {open && (
         <div className="fixed inset-0 z-[60] flex justify-end bg-black/40" onClick={() => setOpen(false)}>
-          <aside role="dialog" aria-label="Your bag" className="flex h-full w-full max-w-sm flex-col bg-white text-[#1C1917]" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-[#1C1917]/10 p-4">
+          <aside role="dialog" aria-label="Your bag" className="flex h-full w-full max-w-sm flex-col bg-white text-[#1A1A1A]" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-[#1A1A1A]/10 p-4">
               <h2 className="font-display text-lg font-bold">Your bag</h2>
               <button type="button" onClick={() => setOpen(false)} className="text-sm font-semibold underline">Close</button>
             </div>
-            <ul className="flex-1 divide-y divide-[#1C1917]/10 overflow-y-auto px-4">
+            <ul className="flex-1 divide-y divide-[#1A1A1A]/10 overflow-y-auto px-4">
               {items.length === 0 && (
                 <li className="flex flex-col items-center gap-3 py-12 text-center">
-                  <svg viewBox="0 0 24 24" className="h-10 w-10 text-[#1C1917]/40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+                  <svg viewBox="0 0 24 24" className="h-10 w-10 text-[#1A1A1A]/40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2" /></svg>
                   <p className="text-base font-semibold">Your bag is empty</p>
                   <p className="text-sm">Pick a size and tap Add to bag.</p>
-                  <button type="button" onClick={() => setOpen(false)} className="mt-1 rounded-md border border-[#1C1917] px-4 py-2 text-sm font-semibold">Keep shopping</button>
+                  <button type="button" onClick={() => setOpen(false)} className="mt-1 rounded-md border border-[#1A1A1A] px-4 py-2 text-sm font-semibold">Keep shopping</button>
                 </li>
               )}
               {items.map((i) => (
@@ -154,9 +154,9 @@ export function BagButton() {
                     <span className="font-semibold">{i.p.name}</span>
                     {variantName(i.p, i.v) && <span className="text-[13px]">{variantName(i.p, i.v)}</span>}
                     <div className="mt-1 flex items-center gap-2">
-                      <button type="button" aria-label="One fewer" className="h-7 w-7 rounded border border-[#1C1917]/25" onClick={() => set(i.id, i.qty - 1)}>−</button>
+                      <button type="button" aria-label="One fewer" className="h-7 w-7 rounded border border-[#1A1A1A]/25" onClick={() => set(i.id, i.qty - 1)}>−</button>
                       <span className="w-5 text-center">{i.qty}</span>
-                      <button type="button" aria-label="One more" disabled={i.qty >= MAX_QTY} className="h-7 w-7 rounded border border-[#1C1917]/25 disabled:opacity-30" onClick={() => set(i.id, i.qty + 1)}>+</button>
+                      <button type="button" aria-label="One more" disabled={i.qty >= MAX_QTY} className="h-7 w-7 rounded border border-[#1A1A1A]/25 disabled:opacity-30" onClick={() => set(i.id, i.qty + 1)}>+</button>
                       <button type="button" className="ml-auto text-[13px] underline" onClick={() => set(i.id, 0)}>Remove</button>
                     </div>
                   </div>
@@ -164,7 +164,7 @@ export function BagButton() {
                 </li>
               ))}
             </ul>
-            {items.length > 0 && <div className="border-t border-[#1C1917]/10 p-4">
+            {items.length > 0 && <div className="border-t border-[#1A1A1A]/10 p-4">
               <div className="flex justify-between text-sm font-semibold"><span>Subtotal</span><span>{gbp(subtotal)}</span></div>
               {items.length > 0 && (
                 <div className="mt-1 flex justify-between text-sm">

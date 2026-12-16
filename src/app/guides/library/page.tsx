@@ -36,7 +36,7 @@ export default function GuidesLibraryPage() {
           tagline="A tidy shelf for every sport."
           intro="Every published guide, organised by sport. Start with getting started, then qualifications, competitions and the rest."
         >
-          <nav aria-label="Breadcrumb" className="mt-6 text-sm font-medium text-[#1C1917]">
+          <nav aria-label="Breadcrumb" className="mt-6 text-sm font-medium text-[#1A1A1A]">
             <Link
               href="/guides"
               className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F7BFF]"

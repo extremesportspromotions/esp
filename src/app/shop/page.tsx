@@ -13,14 +13,14 @@ export default function ShopPage() {
   return (
     <>
       <TopBar active="shop" />
-      <main id="main" className="flex-1 bg-[#F6EFE3] text-[#1C1917]">
+      <main id="main" className="flex-1 bg-[#FFFFFF] text-[#1A1A1A]">
         <header className="relative isolate overflow-hidden text-center lg:flex lg:min-h-[82vh] lg:items-start lg:justify-center">
           {/*
             On phones the title sits on a cream band above the photo, so the
             stag and wording never overlap the couple at short viewport heights.
             From lg up, the wordmark stays overlaid on the sky as before.
           */}
-          <div className="relative z-10 bg-[#F6EFE3] px-5 pb-5 pt-5 sm:pt-6 lg:absolute lg:inset-x-0 lg:top-0 lg:bg-transparent lg:pb-8 lg:pt-6 2xl:pt-4">
+          <div className="relative z-10 bg-[#FFFFFF] px-5 pb-5 pt-5 sm:pt-6 lg:absolute lg:inset-x-0 lg:top-0 lg:bg-transparent lg:pb-8 lg:pt-6 2xl:pt-4">
             <Image
               src="/brand/stag.png"
               alt=""
@@ -42,7 +42,7 @@ export default function ShopPage() {
 
           {/* Soft gradient only behind the overlaid wordmark on larger screens. */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[12rem] bg-gradient-to-b from-[#F6EFE3]/80 via-[#F6EFE3]/40 to-transparent lg:block 2xl:h-[10rem]"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[12rem] bg-gradient-to-b from-[#FFFFFF]/80 via-[#FFFFFF]/40 to-transparent lg:block 2xl:h-[10rem]"
             aria-hidden
           />
 

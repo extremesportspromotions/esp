@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "ESP",
     start_url: "/",
     display: "standalone",
-    background_color: "#F6EFE3",
+    background_color: "#FFFFFF",
     theme_color: "#0E2141",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import HashRedirect from "@/components/HashRedirect";
@@ -8,12 +8,6 @@ import ThirdPartyScripts from "@/components/ThirdPartyScripts";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-});
-
-const serif = Cormorant_Garamond({
-  variable: "--font-serif-face",
-  subsets: ["latin"],
-  weight: ["500", "600"],
 });
 
 const geistMono = Geist_Mono({
@@ -49,9 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F6EFE3] text-foreground">
+      <body className="min-h-full flex flex-col bg-white text-foreground">
         <HashRedirect />
         {children}
         <ThirdPartyScripts />

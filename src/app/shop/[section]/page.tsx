@@ -29,7 +29,7 @@ export default async function ShopSectionPage({ params }: PageProps<"/shop/[sect
   return (
     <>
       <TopBar active="shop" />
-      <main id="main" className="flex-1 bg-[#F6EFE3] text-[#1C1917]">
+      <main id="main" className="flex-1 bg-[#FFFFFF] text-[#1A1A1A]">
         <ShopBrowser section={parsed.tab} initialSub={parsed.sub} initialAnchor={parsed.anchor} />
       </main>
       <Footer />

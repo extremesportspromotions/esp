@@ -40,13 +40,13 @@ function fd(e: FormEvent<HTMLFormElement>) {
 }
 
 function Message({ status, sent, dark }: { status: Status; sent: string; dark?: boolean }) {
-  if (status === "sent") return <p role="status" data-form-status="sent" className={`text-sm font-semibold ${dark ? "text-white" : "text-[#1C1917]"}`}>{sent}</p>;
+  if (status === "sent") return <p role="status" data-form-status="sent" className={`text-sm font-semibold ${dark ? "text-white" : "text-[#1A1A1A]"}`}>{sent}</p>;
   if (status === "invalid") return <p role="alert" data-form-status="invalid" className={`text-sm ${dark ? "text-red-300" : "text-red-700"}`}>Please check the highlighted boxes and try again.</p>;
   if (status === "error") return <p role="alert" data-form-status="error" className={`text-sm ${dark ? "text-red-300" : "text-red-700"}`}>Sorry, that didn&apos;t send. Please try again, or email enquiries@extremesportspromotions.com.</p>;
   return null;
 }
 
-const lightInput = "w-full rounded-lg border border-[#1C1917]/20 bg-white px-3 py-2.5 text-base text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-accent focus:outline-none aria-[invalid=true]:border-red-600";
+const lightInput = "w-full rounded-lg border border-[#1A1A1A]/20 bg-white px-3 py-2.5 text-base text-[#1A1A1A] placeholder:text-[#1A1A1A]/40 focus:border-accent focus:outline-none aria-[invalid=true]:border-red-600";
 
 /** "Notify me at launch" email sign-up. */
 export function LaunchSignup({ compact }: { compact?: boolean }) {
@@ -75,7 +75,7 @@ export function LaunchSignup({ compact }: { compact?: boolean }) {
           {status === "sending" ? "Sending…" : "Notify me at launch"}
         </button>
       </div>
-      <label className={`flex items-start gap-2 text-xs leading-relaxed text-[#1C1917]/70 ${bad.includes("consent") ? "text-red-700" : ""}`}>
+      <label className={`flex items-start gap-2 text-xs leading-relaxed text-[#1A1A1A]/70 ${bad.includes("consent") ? "text-red-700" : ""}`}>
         <input type="checkbox" name="consent" className="mt-0.5" aria-invalid={bad.includes("consent")} />
         <span>
           Email me when ESP launches in March 2027. I can unsubscribe at any time. See our{" "}
@@ -90,10 +90,10 @@ export function LaunchSignup({ compact }: { compact?: boolean }) {
 /** Homepage block around the launch sign-up. */
 export function LaunchSignupSection() {
   return (
-    <section id="launch" className="border-t border-[#1C1917]/10 bg-[#F6EFE3]">
+    <section id="launch" className="border-t border-[#1A1A1A]/10 bg-white">
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <h2 className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">Be first to hear when we launch in March 2027</h2>
-        <p className="mt-2 text-base text-[#1C1917]/75">Leave your email and we&apos;ll tell you when coach matching opens. One email, no spam.</p>
+        <h2 className="font-display text-2xl font-bold text-[#1A1A1A] sm:text-3xl">Be first to hear when we launch in March 2027</h2>
+        <p className="mt-2 text-base text-[#1A1A1A]/75">Leave your email and we&apos;ll tell you when coach matching opens. One email, no spam.</p>
         <div className="mt-5"><LaunchSignup /></div>
       </div>
     </section>
@@ -104,7 +104,7 @@ const darkInput = "w-full rounded-lg border border-white/25 bg-white/10 px-3 py-
 
 function Field({ label, children, dark }: { label: ReactNode; children: ReactNode; dark?: boolean }) {
   return (
-    <label className={`flex flex-col gap-1 text-left text-sm font-semibold ${dark ? "text-white/85" : "text-[#1C1917]/80"}`}>
+    <label className={`flex flex-col gap-1 text-left text-sm font-semibold ${dark ? "text-white/85" : "text-[#1A1A1A]/80"}`}>
       <span>{label}</span>
       {children}
     </label>
@@ -399,7 +399,7 @@ export function ClubRequest() {
       {open && (status === "sent" ? (
         <div className="mt-3"><Message status="sent" sent="Thanks. We'll look into that club and add it if it fits." /></div>
       ) : (
-        <form noValidate onSubmit={onSubmit} data-form="club-request" className="relative mt-3 grid gap-3 rounded-xl border border-[#1C1917]/10 bg-white p-4 sm:grid-cols-2">
+        <form noValidate onSubmit={onSubmit} data-form="club-request" className="relative mt-3 grid gap-3 rounded-xl border border-[#1A1A1A]/10 bg-white p-4 sm:grid-cols-2">
           <Honeypot />
           <Field label="Club name"><input name="club" aria-invalid={bad.includes("club")} className={lightInput} /></Field>
           <Field label="Sport">
@@ -429,7 +429,7 @@ export function FooterLaunchSignup() {
   if (pathname === "/") return null;
   return (
     <div className="max-w-md">
-      <p className="mb-2 font-semibold text-[#1C1917]/70">Notify me at launch (March 2027)</p>
+      <p className="mb-2 font-semibold text-[#1A1A1A]/70">Notify me at launch (March 2027)</p>
       <LaunchSignup compact />
     </div>
   );

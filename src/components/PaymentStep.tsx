@@ -7,13 +7,13 @@ import { PAYMENT_NOTE } from "@/lib/payment";
  */
 export default function PaymentStep({ feeLabel }: { feeLabel: string }) {
   return (
-    <div id="payment-step" className="rounded-xl border border-[#1C1917]/10 bg-[#F6EFE3] p-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-[#1C1917]/55">Your match fee</p>
-      <p className="mt-1 font-semibold text-[#1C1917]">{feeLabel || "Not chosen yet"}</p>
-      <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/75">
+    <div id="payment-step" className="rounded-xl border border-[#1A1A1A]/10 bg-[#FFFFFF] p-4">
+      <p className="text-xs font-bold uppercase tracking-wide text-[#1A1A1A]/55">Your match fee</p>
+      <p className="mt-1 font-semibold text-[#1A1A1A]">{feeLabel || "Not chosen yet"}</p>
+      <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/75">
         This is the ESP match fee, paid up front. The coach or club bills you separately for the training. Full refund if we can&apos;t match you within 14 days.
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/75">{PAYMENT_NOTE}</p>
+      <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/75">{PAYMENT_NOTE}</p>
     </div>
   );
 }

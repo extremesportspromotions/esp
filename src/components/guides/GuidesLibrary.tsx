@@ -82,7 +82,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
       scroll={false}
       aria-current={active ? "page" : undefined}
       className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F7BFF] ${
-        active ? "bg-[#2F7BFF] text-white" : "bg-[#1C1917]/10 text-[#1C1917]/85 hover:bg-[#1C1917]/15"
+        active ? "bg-[#2F7BFF] text-white" : "bg-[#1A1A1A]/10 text-[#1A1A1A]/85 hover:bg-[#1A1A1A]/15"
       }`}
     >
       {children}
@@ -104,8 +104,8 @@ export function GuidesLibraryView({ guides, category }: { guides: GuideSummary[]
 
   return (
     <div>
-      <div className="rounded-2xl border border-[#1C1917]/10 bg-surface/60 p-4 sm:p-5">
-        <p id="library-category-label" className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#1C1917]/55">
+      <div className="rounded-2xl border border-[#1A1A1A]/10 bg-surface/60 p-4 sm:p-5">
+        <p id="library-category-label" className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]/55">
           Category
         </p>
         <nav aria-labelledby="library-category-label" className="-mx-1 flex flex-wrap gap-2 px-1">
@@ -123,23 +123,23 @@ export function GuidesLibraryView({ guides, category }: { guides: GuideSummary[]
       {shelves.length > 0 ? (
         <>
           <nav aria-label="Jump to a sport" className="mt-8">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1C1917]/55">Jump to a sport</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]/55">Jump to a sport</p>
             <ul className="flex flex-wrap gap-x-3 gap-y-2">
               {shelves.map((s) => (
                 <li key={s.id}>
                   <a
                     href={`#shelf-${s.id}`}
-                    className="text-sm font-medium text-[#1C1917] underline-offset-2 hover:text-[#2F7BFF] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F7BFF]"
+                    className="text-sm font-medium text-[#1A1A1A] underline-offset-2 hover:text-[#2F7BFF] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F7BFF]"
                   >
                     {s.name}
-                    <span className="ml-1 text-[#1C1917]/50">{s.guides.length}</span>
+                    <span className="ml-1 text-[#1A1A1A]/50">{s.guides.length}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <p className="mt-6 text-sm text-[#1C1917]/60" aria-live="polite">
+          <p className="mt-6 text-sm text-[#1A1A1A]/60" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? "guide" : "guides"}
             {categoryName ? ` in ${categoryName}` : ""}
           </p>
@@ -151,7 +151,7 @@ export function GuidesLibraryView({ guides, category }: { guides: GuideSummary[]
           </div>
         </>
       ) : (
-        <p className="mt-8 text-[#1C1917]/60">No guides in that category yet. Try another category, or view all guides.</p>
+        <p className="mt-8 text-[#1A1A1A]/60">No guides in that category yet. Try another category, or view all guides.</p>
       )}
     </div>
   );
@@ -166,11 +166,11 @@ function ShelfSection({ shelf }: { shelf: Shelf }) {
 
   return (
     <section id={`shelf-${shelf.id}`} aria-labelledby={`shelf-heading-${shelf.id}`} className="scroll-mt-24">
-      <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-[#C9A96A] pb-2">
-        <h2 id={`shelf-heading-${shelf.id}`} className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">
+      <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-[#1A1A1A]/15 pb-2">
+        <h2 id={`shelf-heading-${shelf.id}`} className="font-display text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
           {shelf.name}
         </h2>
-        <p className="shrink-0 text-sm text-[#1C1917]/60">
+        <p className="shrink-0 text-sm text-[#1A1A1A]/60">
           {shelf.guides.length} {shelf.guides.length === 1 ? "guide" : "guides"}
         </p>
       </div>

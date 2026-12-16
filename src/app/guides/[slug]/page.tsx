@@ -191,9 +191,9 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 dangerouslySetInnerHTML={{ __html: guide.html }}
               />
               <GuideClosingLine />
-              <div data-guide-cta className="mt-10 max-w-[70ch] rounded-2xl border border-[#1C1917]/10 bg-surface p-6">
-                <p className="font-display text-xl font-bold text-[#1C1917]">Ready to start{guide.sport !== GENERAL_SPORT ? ` ${guide.sportName.toLowerCase()}` : ""}?</p>
-                <p className="mt-1 text-sm text-[#1C1917]/70">We match you with a qualified UK coach. Qualified coaches only.</p>
+              <div data-guide-cta className="mt-10 max-w-[70ch] rounded-2xl border border-[#1A1A1A]/10 bg-surface p-6">
+                <p className="font-display text-xl font-bold text-[#1A1A1A]">Ready to start{guide.sport !== GENERAL_SPORT ? ` ${guide.sportName.toLowerCase()}` : ""}?</p>
+                <p className="mt-1 text-sm text-[#1A1A1A]/70">We match you with a qualified UK coach. Qualified coaches only.</p>
                 <a
                   href={guide.sport !== GENERAL_SPORT ? `/find-a-coach?sport=${guide.sport}#enquire` : "/find-a-coach#enquire"}
                   className="mt-4 inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:bg-[#0E2141] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -201,7 +201,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                   Get matched with a coach
                 </a>
               </div>
-              <div className="mt-12 max-w-[70ch] border-t border-[#1C1917]/10 pt-8">
+              <div className="mt-12 max-w-[70ch] border-t border-[#1A1A1A]/10 pt-8">
                 <ShareLinks url={url} title={guide.title} />
               </div>
             </div>
@@ -210,7 +210,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 <TableOfContents items={guide.toc} variant="sidebar" />
                 <a
                   href={guide.sport !== GENERAL_SPORT ? `/find-a-coach?sport=${guide.sport}#enquire` : "/find-a-coach#enquire"}
-                  className="flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-accent/30 transition hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="flex w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#1B3A6B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Get matched
                 </a>
@@ -223,12 +223,12 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           {related.length > 0 ? (
             <section aria-labelledby="related-heading">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-                <h2 id="related-heading" className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">
+                <h2 id="related-heading" className="font-display text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
                   Related guides
                 </h2>
                 <Link
                   href="/guides"
-                  className="text-sm font-semibold text-accent-soft underline-offset-4 hover:text-[#1C1917] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="text-sm font-semibold text-accent-soft underline-offset-4 hover:text-[#1A1A1A] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   All guides →
                 </Link>

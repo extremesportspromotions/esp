@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { FooterLaunchSignup } from "./SiteForms";
-export default function Footer({ corporate }: { corporate?: boolean } = {}) {
+export default function Footer({ corporate = true }: { corporate?: boolean } = {}) {
   return (
-    <footer className={corporate ? "border-t border-[#0E2141]/10 bg-white" : "border-t border-[#1C1917]/10 bg-[#F6EFE3]"}>
-      <div className={`mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 ${corporate ? "text-sm text-[#1C1917]/65" : "text-sm text-[#1C1917]/50"} sm:px-6`}>
+    <footer className={corporate ? "border-t border-[#1A1A1A]/10 bg-[#F7F7F7]" : "border-t border-[#1A1A1A]/10 bg-[#FFFFFF]"}>
+      <div className={`mx-auto flex max-w-[90rem] flex-col gap-5 px-5 py-10 sm:py-12 ${corporate ? "text-sm text-[#1A1A1A]/65" : "text-sm text-[#1A1A1A]/50"} sm:px-6`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Extreme Sports Promotions. All rights

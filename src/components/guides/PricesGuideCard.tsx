@@ -11,10 +11,10 @@ import HeroCredit from "./HeroCredit";
 export default function PricesGuideCard({ guide }: { guide: GuideSummary }) {
   return (
     <section aria-labelledby="prices-heading" className="mb-12">
-      <h2 id="prices-heading" className="font-display mb-4 text-2xl font-bold text-[#1C1917] sm:text-3xl">
+      <h2 id="prices-heading" className="font-display mb-4 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
         Prices
       </h2>
-      <article className="group relative grid overflow-hidden rounded-2xl border border-[#1C1917]/10 bg-surface shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#1C1917]/25 focus-within:ring-2 focus-within:ring-accent grid-cols-[7.5rem_1fr] sm:grid-cols-[14rem_1fr] lg:grid-cols-[18rem_1fr]">
+      <article className="group relative grid overflow-hidden rounded-2xl border border-[#1A1A1A]/10 bg-surface shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#1A1A1A]/25 focus-within:ring-2 focus-within:ring-accent grid-cols-[7.5rem_1fr] sm:grid-cols-[14rem_1fr] lg:grid-cols-[18rem_1fr]">
         <div className="relative min-h-[8.5rem] overflow-hidden bg-ink">
           <Image
             src={guide.heroImage}
@@ -27,7 +27,7 @@ export default function PricesGuideCard({ guide }: { guide: GuideSummary }) {
           />
         </div>
         <div className="flex flex-col justify-center p-4 sm:p-6">
-          <h3 className="font-display text-lg font-bold leading-snug text-[#1C1917] sm:text-xl">
+          <h3 className="font-display text-lg font-bold leading-snug text-[#1A1A1A] sm:text-xl">
             <Link
               href={`/guides/${guide.slug}`}
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -35,7 +35,7 @@ export default function PricesGuideCard({ guide }: { guide: GuideSummary }) {
               {guide.title}
             </Link>
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#1C1917]/70">
+          <p className="mt-1.5 text-sm leading-relaxed text-[#1A1A1A]/70">
             What courses cost at UK clubs and schools for every sport, plus our match fee.
           </p>
           <span className="mt-2 block text-xs font-semibold text-accent-soft sm:text-sm">See the prices →</span>

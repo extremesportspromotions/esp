@@ -30,7 +30,7 @@ export default function GuideTags({ sport, sportName, category, linked, classNam
         <span className={sportTagClass}>{sportName}</span>
       )}
       {linked ? (
-        <Link href={categoryHref} className={`${categoryTagClass} hover:text-[#1C1917] ${focus}`}>
+        <Link href={categoryHref} className={`${categoryTagClass} hover:text-[#1A1A1A] ${focus}`}>
           {category}
         </Link>
       ) : (

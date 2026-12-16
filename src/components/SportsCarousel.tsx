@@ -132,13 +132,13 @@ export default function SportsCarousel() {
         );
       })}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E2141]/85 via-[#0E2141]/25 to-[#0E2141]/30" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" aria-hidden />
 
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        <p className="text-xs tracking-[0.3em] text-[#E3CD98] sm:text-sm">EXTREME SPORTS COACHING, UK-WIDE</p>
-        <span className="mt-3 block h-px w-16 bg-[#C9A96A]" aria-hidden />
+        <p className="text-xs font-semibold tracking-[0.18em] text-white/85 sm:text-sm">EXTREME SPORTS COACHING, UK-WIDE</p>
+        <span className="mt-3 block h-px w-16 bg-white" aria-hidden />
         <h1 className="sr-only">Extreme Sports Promotions</h1>
-        <h2 key={sport.id} className="font-serif mt-4 text-5xl font-medium leading-[1.02] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl" aria-live="polite">
+        <h2 key={sport.id} className="mt-4 text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl" aria-live="polite">
           {sport.name}
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{sport.description}</p>
@@ -148,11 +148,11 @@ export default function SportsCarousel() {
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
             href="/find-a-coach#enquire"
-            className="hidden lg:inline-flex items-center gap-3 border border-white/80 px-6 py-3 text-sm tracking-[0.2em] text-white transition hover:bg-white hover:text-[#0E2141] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A]"
+            className="hidden lg:inline-flex items-center gap-3 rounded-lg bg-white px-6 py-3 text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Get matched with a coach <span aria-hidden>→</span>
           </Link>
-          <Link href={sport.guide} className="text-sm text-white/90 underline decoration-white/50 underline-offset-4 hover:text-[#E3CD98]">
+          <Link href={sport.guide} className="text-sm text-white/90 underline decoration-white/50 underline-offset-4 hover:text-white">
             Read the {sport.name} guide
           </Link>
         </div>
@@ -168,7 +168,7 @@ export default function SportsCarousel() {
             aria-selected={i === index}
             aria-label={`Show ${s.name}`}
             onClick={() => goTo(i)}
-            className={`h-2 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96A] ${i === index ? "w-7 bg-[#C9A96A]" : "w-2 bg-white/50 hover:bg-white/80"}`}
+            className={`h-2 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${i === index ? "w-7 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`}
           />
         ))}
       </div>

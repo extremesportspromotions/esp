@@ -8,8 +8,8 @@ import { MADE_DELIVERY_PENCE, MADE_LEAD, scKey } from "./smartCasual";
 import { Lightbox, viewWord } from "./Lightbox";
 import { lockScroll } from "./scrollLock";
 
-const field = "rounded-md border border-[#1C1917]/25 bg-white px-2 py-1.5 text-[13px] text-[#1C1917]";
-const ink = "text-[#1C1917]";
+const field = "rounded-md border border-[#1A1A1A]/25 bg-white px-2 py-1.5 text-[13px] text-[#1A1A1A]";
+const ink = "text-[#1A1A1A]";
 
 /* ---------- URL hash, so the phone back button closes the product view ---------- */
 
@@ -96,7 +96,7 @@ function BuyForm({ k, big, onAdded }: { k: Pick; big?: boolean; onAdded?: () => 
   const { p, variants, soldOut, notYet, vid, setVid, qty, setQty, added, needSize, setNeedSize, addNow } = k;
   const single = variants.length === 1;
   const sizeWord = isSize(variants[0].label) ? "Size" : "Option";
-  const f = big ? "rounded-md border border-[#1C1917]/25 bg-white px-3 py-2.5 text-[15px] text-[#1C1917]" : field;
+  const f = big ? "rounded-md border border-[#1A1A1A]/25 bg-white px-3 py-2.5 text-[15px] text-[#1A1A1A]" : field;
   return (
     <form
       className={big ? "flex flex-col gap-3" : "mt-auto flex scroll-mb-24 scroll-mt-48 flex-col gap-2 lg:scroll-mb-20 lg:scroll-mt-40"}
@@ -142,7 +142,7 @@ function BuyForm({ k, big, onAdded }: { k: Pick; big?: boolean; onAdded?: () => 
         </select>
       </div>
       {needSize && <p role="alert" className={`-mt-1 ${big ? "text-sm" : "text-[12px]"} font-medium text-red-700`}>Choose an option first.</p>}
-      <button type="submit" disabled={soldOut || notYet} data-notyet={notYet || undefined} className={`rounded-md bg-[#0E2141] font-semibold text-white transition hover:bg-[#4E6B4F] disabled:opacity-40 ${big ? "px-4 py-3 text-[15px]" : "px-3 py-2 text-sm"}`}>
+      <button type="submit" disabled={soldOut || notYet} data-notyet={notYet || undefined} className={`rounded-md bg-[#0E2141] font-semibold text-white transition hover:bg-[#1B3A6B] disabled:opacity-40 ${big ? "px-4 py-3 text-[15px]" : "px-3 py-2 text-sm"}`}>
         {notYet ? NOT_YET : soldOut ? "Out of stock" : added ? "Added to bag" : "Add to bag"}
       </button>
     </form>
@@ -155,17 +155,17 @@ export function MerchCard({ p }: { p: Merch }) {
   const k = usePick(p);
   const open = useHash() === hashFor(p);
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border border-[#1C1917]/10 bg-white">
-      <button type="button" onClick={() => openView(p)} aria-label={`View ${p.name}: photos and details`} className="group relative block aspect-square overflow-hidden bg-[#F4F6F8] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1C1917]">
+    <li className="flex flex-col overflow-hidden rounded-xl border border-[#1A1A1A]/10 bg-white">
+      <button type="button" onClick={() => openView(p)} aria-label={`View ${p.name}: photos and details`} className="group relative block aspect-square overflow-hidden bg-[#F4F6F8] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1A1A1A]">
         <Image src={k.colors.length > 1 && k.color !== k.colors[0].name ? k.photos[0].src : p.img} alt={`ESP ${p.name}, ${(k.color ?? "black").toLowerCase()}, with the Devonshire stag logo`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px" loading="lazy" className="object-contain p-2 transition duration-300 group-hover:scale-[1.03]" />
         {!p.browseOnly && (k.allNotYet || k.notYet) && (
           <span data-notyet-badge className="absolute left-2 top-2 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 shadow-sm ring-1 ring-amber-700/30">{NOT_YET}</span>
         )}
         {k.colors.length > 1 && (
-          <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#1C1917] shadow-sm">{k.colors.length} colours</span>
+          <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#1A1A1A] shadow-sm">{k.colors.length} colours</span>
         )}
         {(p.gallery?.length ?? 0) > 1 && k.colors.length <= 1 && (
-          <span className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#1C1917] shadow-sm">{p.gallery!.length} photos</span>
+          <span className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#1A1A1A] shadow-sm">{p.gallery!.length} photos</span>
         )}
       </button>
       <div className="flex flex-1 flex-col gap-2 p-3">
@@ -220,7 +220,7 @@ function ProductView({ k }: { k: Pick }) {
           type="button"
           onClick={closeView}
           aria-label="Close"
-          className="fixed right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1C1917] shadow-md ring-1 ring-[#1C1917]/10 lg:absolute"
+          className="fixed right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1A1A1A] shadow-md ring-1 ring-[#1A1A1A]/10 lg:absolute"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
@@ -252,7 +252,7 @@ function ProductView({ k }: { k: Pick }) {
           ))}
           {!p.browseOnly && <BuyForm k={k} big onAdded={() => setJustAdded(true)} />}
           {!p.browseOnly && justAdded && (
-            <div className="flex items-center justify-between gap-3 rounded-lg bg-[#F6EFE3] px-3 py-2.5 text-sm text-[#1C1917]" role="status">
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#1A1A1A]" role="status">
               <span>Added to your bag.</span>
               <button
                 type="button"
@@ -292,7 +292,7 @@ function Swatches({ k }: { k: Pick }) {
               type="button"
               aria-pressed={on}
               onClick={() => k.setColor(c.name)}
-              className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-[13px] ${ink} ${on ? "border-[#1C1917] ring-1 ring-[#1C1917]" : "border-[#1C1917]/20 hover:border-[#1C1917]/50"}`}
+              className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-[13px] ${ink} ${on ? "border-[#1A1A1A] ring-1 ring-[#1A1A1A]" : "border-[#1A1A1A]/20 hover:border-[#1A1A1A]/50"}`}
             >
               <span aria-hidden className="h-6 w-6 rounded-full ring-1 ring-inset ring-black/15" style={{ backgroundColor: c.hex }} />
               {c.name}
@@ -324,7 +324,7 @@ function Gallery({ photos, name }: { photos: MerchPhoto[]; name: string }) {
   const many = photos.length > 1;
 
   return (
-    <div className="flex flex-col border-b border-[#1C1917]/10 bg-white lg:h-full lg:min-h-0 lg:border-b-0 lg:border-r">
+    <div className="flex flex-col border-b border-[#1A1A1A]/10 bg-white lg:h-full lg:min-h-0 lg:border-b-0 lg:border-r">
       <div className="relative">
         <div
           ref={track}
@@ -352,19 +352,19 @@ function Gallery({ photos, name }: { photos: MerchPhoto[]; name: string }) {
             </div>
           </>
         )}
-        <span aria-hidden className="pointer-events-none absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-semibold text-[#1C1917] shadow-sm ring-1 ring-[#1C1917]/10">
+        <span aria-hidden className="pointer-events-none absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-semibold text-[#1A1A1A] shadow-sm ring-1 ring-[#1A1A1A]/10">
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
           {many ? `${i + 1} / ${photos.length}` : "Tap to enlarge"}{viewWord(photos[i]) ? ` \u00b7 ${viewWord(photos[i])}` : ""}
         </span>
       </div>
-      <p data-photo-note className={`min-h-[1.5rem] px-3 pt-1.5 text-[12px] italic text-[#1C1917]/75 ${photos.some((x) => x.note) ? "" : "hidden"}`} aria-live="polite">
+      <p data-photo-note className={`min-h-[1.5rem] px-3 pt-1.5 text-[12px] italic text-[#1A1A1A]/75 ${photos.some((x) => x.note) ? "" : "hidden"}`} aria-live="polite">
         {photos[i]?.note ?? ""}
       </p>
       {many && (
         <div className="flex gap-2 overflow-x-auto bg-white p-3">
           {photos.map((ph, n) => (
             <button key={ph.src} type="button" onClick={() => go(n)} aria-label={`Show photo ${n + 1} of ${photos.length}${viewWord(ph) ? `, ${viewWord(ph)!.toLowerCase()}` : ""}`} aria-current={n === i || undefined}
-              className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-inset lg:h-16 lg:w-16 ${n === i ? "ring-2 ring-[#1C1917]" : "ring-[#1C1917]/15 hover:ring-[#1C1917]/40"}`}>
+              className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-inset lg:h-16 lg:w-16 ${n === i ? "ring-2 ring-[#1A1A1A]" : "ring-[#1A1A1A]/15 hover:ring-[#1A1A1A]/40"}`}>
               <Image src={ph.src} alt="" fill sizes="64px" className="object-contain" />
             </button>
           ))}
@@ -391,7 +391,7 @@ function Arrow({ dir, hidden, onClick }: { dir: 1 | -1; hidden: boolean; onClick
       type="button"
       onClick={onClick}
       aria-label={dir < 0 ? "Previous photo" : "Next photo"}
-      className={`absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#1C1917] shadow ring-1 ring-[#1C1917]/10 lg:flex ${dir < 0 ? "left-3" : "right-3"} ${hidden ? "invisible" : ""}`}
+      className={`absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#1A1A1A] shadow ring-1 ring-[#1A1A1A]/10 lg:flex ${dir < 0 ? "left-3" : "right-3"} ${hidden ? "invisible" : ""}`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d={dir < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} /></svg>
     </button>

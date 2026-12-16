@@ -13,11 +13,15 @@ export default function AboutPage() {
   return (
     <>
       <TopBar />
-      <main id="main" className="flex-1 bg-[#F6EFE3]">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">About ESP</p>
-          <h1 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">Our approach</h1>
-          <p data-qualified className="mt-4 text-lg font-semibold text-[#1C1917]">Qualified coaches only.</p>
+      <main id="main" className="flex-1 bg-white">
+        <header className="border-b border-[#1A1A1A]/10 bg-[#F7F7F7]">
+          <div className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">About ESP</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#1A1A1A] sm:text-5xl">Our approach</h1>
+          <p data-qualified className="mt-4 text-lg font-semibold text-[#1A1A1A]">Qualified coaches only.</p>
+          </div>
+        </header>
+        <div className="mx-auto max-w-3xl px-5 pb-16 pt-2 sm:px-6 sm:pb-20">
           <div className="guide-prose prose mt-8">
             <h2>Who runs ESP</h2>
             <p style={{ fontSize: "1em", lineHeight: "inherit", color: "inherit" }}>
@@ -37,8 +41,8 @@ export default function AboutPage() {
             <p>Extreme sports carry real risks, so we put safety first. We match you to a coach who fits your sport, level and goals, and we pass on any health details you choose to share so they can train you safely. Under-18s need a parent or guardian&apos;s consent.</p>
           </div>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/find-a-coach#enquire" className="inline-flex justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-white hover:bg-[#0E2141]">Get matched with a coach</Link>
-            <Link href="/find-a-coach#find-a-club" className="inline-flex justify-center rounded-full border border-[#0E2141]/40 px-7 py-3.5 text-sm font-bold text-[#0E2141] hover:bg-[#0E2141] hover:text-white">Find a club near me</Link>
+            <Link href="/find-a-coach#enquire" className="inline-flex h-12 items-center justify-center rounded-lg bg-[#0E2141] px-7 text-[15px] font-semibold text-white hover:bg-[#1B3A6B]">Get matched with a coach</Link>
+            <Link href="/find-a-coach#find-a-club" className="inline-flex h-12 items-center justify-center rounded-lg border border-[#1A1A1A]/20 bg-white px-7 text-[15px] font-semibold text-[#1A1A1A] hover:border-[#1A1A1A]/40">Find a club near me</Link>
           </div>
         </div>
       </main>

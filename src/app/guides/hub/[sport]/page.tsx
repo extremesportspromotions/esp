@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: PageProps<"/guides/hub/[sport
 
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const linkCls = `font-semibold text-accent-soft underline-offset-4 hover:text-[#1C1917] hover:underline ${focus}`;
-const card = "rounded-2xl border border-[#1C1917]/10 bg-surface shadow-xl shadow-black/10";
+const linkCls = `font-semibold text-accent-soft underline-offset-4 hover:text-[#1A1A1A] hover:underline ${focus}`;
+const card = "rounded-2xl border border-[#1A1A1A]/10 bg-surface shadow-xl shadow-black/10";
 
 export default async function SportHubPage({ params }: PageProps<"/guides/hub/[sport]">) {
   const { sport } = await params;
@@ -96,25 +96,25 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
 
         <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <section aria-labelledby="quick-links-heading">
-            <h2 id="quick-links-heading" className="font-display mb-5 text-2xl font-bold text-[#1C1917] sm:text-3xl">
+            <h2 id="quick-links-heading" className="font-display mb-5 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
               Quick links
             </h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {hub.quickLinks.map((group) => (
                 <div key={group.id} className={`${card} p-5 sm:p-6`}>
-                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1C1917]/60">{group.heading}</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]/60">{group.heading}</h3>
                   {group.priceRows && group.priceRows.length > 0 ? (
                     <div className="mb-4">
-                      <p className="mb-2 text-sm font-semibold text-[#1C1917]">{hub.priceTitle}</p>
+                      <p className="mb-2 text-sm font-semibold text-[#1A1A1A]">{hub.priceTitle}</p>
                       <dl className="space-y-2.5">
                         {group.priceRows.map((row) => (
                           <div key={row.label}>
-                            <dt className="text-sm font-semibold text-[#1C1917]">{row.label}</dt>
-                            <dd className="text-sm text-[#1C1917]/75">{row.text.replace(/^Typical UK price:\s*/, "")}</dd>
+                            <dt className="text-sm font-semibold text-[#1A1A1A]">{row.label}</dt>
+                            <dd className="text-sm text-[#1A1A1A]/75">{row.text.replace(/^Typical UK price:\s*/, "")}</dd>
                           </div>
                         ))}
                       </dl>
-                      <p className="mt-2.5 text-xs text-[#1C1917]/60">{hub.priceNote}</p>
+                      <p className="mt-2.5 text-xs text-[#1A1A1A]/60">{hub.priceNote}</p>
                     </div>
                   ) : null}
                   <ul className="space-y-2.5 text-sm">
@@ -141,16 +141,16 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
             const id = `hub-section-${i + 1}`;
             return (
               <section key={id} aria-labelledby={id}>
-                <h2 id={id} className="font-display mb-2 text-2xl font-bold text-[#1C1917] sm:text-3xl">
+                <h2 id={id} className="font-display mb-2 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
                   {section.title ?? "Every step, in order"}
                 </h2>
-                {section.intro ? <p className="mb-2 text-[#1C1917]/75">{section.intro}</p> : null}
+                {section.intro ? <p className="mb-2 text-[#1A1A1A]/75">{section.intro}</p> : null}
                 <ol className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {section.steps.map((step) => (
                     <li key={step.guide.slug} className="flex">
                       <Link
                         href={`/guides/${step.guide.slug}`}
-                        className={`group flex w-full flex-col ${card} p-5 transition hover:-translate-y-0.5 hover:border-[#1C1917]/25 sm:p-6 ${focus}`}
+                        className={`group flex w-full flex-col ${card} p-5 transition hover:-translate-y-0.5 hover:border-[#1A1A1A]/25 sm:p-6 ${focus}`}
                       >
                         <span className="flex items-start gap-4">
                           <span
@@ -161,8 +161,8 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
                           </span>
                           <span className="min-w-0">
                             <span className="sr-only">Step {step.number}: </span>
-                            <span className="font-display block text-lg font-bold leading-snug text-[#1C1917]">{step.guide.title}</span>
-                            <span className="mt-1.5 block text-sm leading-relaxed text-[#1C1917]/70">{step.summary}</span>
+                            <span className="font-display block text-lg font-bold leading-snug text-[#1A1A1A]">{step.guide.title}</span>
+                            <span className="mt-1.5 block text-sm leading-relaxed text-[#1A1A1A]/70">{step.summary}</span>
                           </span>
                         </span>
                         <span className="mt-4 pl-14 text-sm font-semibold text-accent-soft group-hover:underline">
@@ -176,7 +176,7 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
             );
           })}
 
-          <p className="max-w-[70ch] border-t border-[#1C1917]/10 pt-8 text-[#1C1917]/80">
+          <p className="max-w-[70ch] border-t border-[#1A1A1A]/10 pt-8 text-[#1A1A1A]/80">
             Ready to start? The{" "}
             <Link href={`/find-a-coach?sport=${hub.sport}#find-a-club`} className={linkCls}>
               club map

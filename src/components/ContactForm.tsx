@@ -277,12 +277,12 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
 }
 
 const fieldClass =
-  "w-full rounded-xl border border-[#1C1917]/15 bg-[#1C1917]/5 px-4 py-3 text-[#1C1917] placeholder:text-[#1C1917]/35 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40";
+  "w-full rounded-xl border border-[#1A1A1A]/15 bg-white px-4 py-3 text-[#1A1A1A] placeholder:text-[#1A1A1A]/35 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40";
 
 const chipBase =
   "rounded-full border px-4 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const chipIdle = "border-[#1C1917]/20 bg-[#1C1917]/5 text-[#1C1917] hover:border-accent/60 hover:text-accent";
+const chipIdle = "border-[#1A1A1A]/20 bg-white text-[#1A1A1A] hover:border-accent/60 hover:text-accent";
 const chipActive = "border-accent bg-accent text-white shadow-md shadow-accent/20";
 
 function isStepValid(step: number, values: QuizState, groupMode: boolean): boolean {
@@ -340,7 +340,7 @@ function ChipGroup({
 }) {
   return (
     <fieldset>
-      <legend className="mb-3 text-sm font-medium text-[#1C1917]">{legend}</legend>
+      <legend className="mb-3 text-sm font-medium text-[#1A1A1A]">{legend}</legend>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={legend}>
         {options.map((opt) => {
           const selected = value === opt.value;
@@ -403,7 +403,7 @@ function PhoneField({
   const hintId = `${id}-hint`;
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-[#1C1917]">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-[#1A1A1A]">
         {label}
       </label>
       <input
@@ -425,7 +425,7 @@ function PhoneField({
       {showError ? (
         <FieldError id={errorId}>{PHONE_ERROR}</FieldError>
       ) : hint ? (
-        <p id={hintId} className="mt-1.5 text-xs text-[#1C1917]/50">
+        <p id={hintId} className="mt-1.5 text-xs text-[#1A1A1A]/50">
           {hint}
         </p>
       ) : null}
@@ -673,35 +673,35 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="enquire" className="bg-gradient-to-b from-[#F6EFE3] to-[#EDE4D3]">
+    <section id="enquire" className="border-t border-[#1A1A1A]/10 bg-[#F7F7F7]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">
             Enquire
           </p>
-          <h2 className="font-display mt-2 text-3xl font-bold text-[#1C1917] sm:text-4xl">
+          <h2 className="font-display mt-2 text-3xl font-bold text-[#1A1A1A] sm:text-4xl">
             Ready to train with a pro?
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#1C1917]/75">
+          <p className="mt-4 text-base leading-relaxed text-[#1A1A1A]/75">
             Answer a few quick questions so we can match you with the right
             coach. Takes about a minute.
           </p>
-          <p data-qualified className="mt-3 text-sm font-semibold text-[#1C1917]">
+          <p data-qualified className="mt-3 text-sm font-semibold text-[#1A1A1A]">
             Qualified coaches only. We check every coach&apos;s qualifications, insurance and references before we introduce you.
           </p>
-          <p className="mt-3 rounded-lg border border-accent/25 bg-accent/10 px-4 py-3 text-sm text-[#1C1917]/75">
+          <p className="mt-3 rounded-lg border border-accent/25 bg-accent/10 px-4 py-3 text-sm text-[#1A1A1A]/75">
             <span className="font-semibold text-accent">Find a coach</span>{" "}
             = send an enquiry below, then get matched. Not looking
             for a coach?{" "}
             <a
               href="#find-a-club"
-              className="font-semibold text-[#1C1917] underline-offset-2 hover:underline"
+              className="font-semibold text-[#1A1A1A] underline-offset-2 hover:underline"
             >
               Browse clubs near you
             </a>{" "}
             instead.
           </p>
-          <p className="mt-4 text-sm text-[#1C1917]/50">
+          <p className="mt-4 text-sm text-[#1A1A1A]/50">
             Prefer email?{" "}
             <a
               href={enquiryMailto(values)}
@@ -713,15 +713,15 @@ export default function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <p className="text-base leading-relaxed text-[#1C1917]/75">
+          <p className="text-base leading-relaxed text-[#1A1A1A]/75">
             You pay the match fee up front, when you enquire.
           </p>
-          <p className="text-sm leading-relaxed text-[#1C1917]/70">
+          <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
             You choose the exact match fee later in this form. Individual fees are listed in How it works above. Group bookings of up to 5 use{" "}
             <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>{" "}
             fees.
           </p>
-          <div className="rounded-2xl border border-[#1C1917]/10 bg-white p-6 shadow-xl shadow-black/30 backdrop-blur sm:p-8">
+          <div className="rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 shadow-sm sm:p-8">
           {submitted ? (
             <div
               role="status"
@@ -731,13 +731,13 @@ export default function ContactForm() {
                 Thanks — we&apos;ll be in touch!
               </p>
               {payRedirect ? (
-                <p className="text-[#1C1917]/75">
+                <p className="text-[#1A1A1A]/75">
                   Your enquiry has been sent
                   {values.name.trim() ? `, ${values.name.trim()}` : ""}. Taking
                   you to secure payment for your match fee&hellip;
                 </p>
               ) : (
-                <p className="text-[#1C1917]/75">
+                <p className="text-[#1A1A1A]/75">
                   Your enquiry has been sent
                   {values.name.trim() ? `, ${values.name.trim()}` : ""}. We&apos;ll
                   email you a secure payment link for your match fee. We start
@@ -788,20 +788,20 @@ export default function ContactForm() {
                 <div className="flex items-center justify-between gap-3">
                   <p
                     id={progressId}
-                    className="text-sm font-semibold text-[#1C1917]/80"
+                    className="text-sm font-semibold text-[#1A1A1A]/80"
                     aria-live="polite"
                   >
                     Step {step} of {TOTAL_STEPS}
-                    <span className="ml-2 font-normal text-[#1C1917]/50">
+                    <span className="ml-2 font-normal text-[#1A1A1A]/50">
                       · {STEP_TITLES[step - 1]}
                     </span>
                   </p>
-                  <p className="text-xs font-medium text-[#1C1917]/40" aria-hidden>
+                  <p className="text-xs font-medium text-[#1A1A1A]/40" aria-hidden>
                     {progressPct}%
                   </p>
                 </div>
                 <div
-                  className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#1C1917]/10"
+                  className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#1A1A1A]/10"
                   role="progressbar"
                   aria-valuemin={1}
                   aria-valuemax={TOTAL_STEPS}
@@ -818,14 +818,14 @@ export default function ContactForm() {
               <div className="min-h-[220px]">
                 {step === 1 && (
                   <fieldset>
-                    <legend className="mb-1 font-display text-xl font-bold text-[#1C1917]">
+                    <legend className="mb-1 font-display text-xl font-bold text-[#1A1A1A]">
                       Which sport?
                     </legend>
-                    <p className="mb-4 text-sm text-[#1C1917]/60">
+                    <p className="mb-4 text-sm text-[#1A1A1A]/60">
                       Pick the sport you want to train in. Related activities sit under the closest sport, for example skiing under snowboarding and indoor skydiving under skydiving.
                     </p>
-                    <div data-step1-refund className="mb-4 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-[#1C1917]/80">
-                      <p className="font-semibold text-[#1C1917]">{REFUND_LINE}</p>
+                    <div data-step1-refund className="mb-4 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-[#1A1A1A]/80">
+                      <p className="font-semibold text-[#1A1A1A]">{REFUND_LINE}</p>
                       <p className="mt-1">{FEE_COVERS} Qualified coaches only.</p>
                     </div>
                     <div
@@ -844,8 +844,8 @@ export default function ContactForm() {
                             onClick={() => setField("sport", s.id)}
                             className={`rounded-xl border px-3 py-3 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                               selected
-                                ? "border-accent bg-accent/15 text-accent"
-                                : "border-[#1C1917]/15 bg-[#1C1917]/5 text-[#1C1917] hover:border-accent/50"
+                                ? "border-accent bg-accent text-white"
+                                : "border-[#1A1A1A]/15 bg-white text-[#1A1A1A] hover:border-accent/50"
                             }`}
                           >
                             {s.mapLabel ?? s.name}
@@ -853,7 +853,7 @@ export default function ContactForm() {
                         );
                       })}
                     </div>
-                    <p aria-live="polite" className="mt-3 text-xs leading-snug text-[#1C1917]/70">
+                    <p aria-live="polite" className="mt-3 text-xs leading-snug text-[#1A1A1A]/70">
                       {sports.find((s) => s.id === values.sport)?.notice ?? ""}
                     </p>
                   </fieldset>
@@ -862,10 +862,10 @@ export default function ContactForm() {
                 {step === 2 && (
                   <div className="space-y-5">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#1C1917]">
+                      <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
                         Level &amp; goal
                       </h3>
-                      <p className="mt-1 text-sm text-[#1C1917]/60">
+                      <p className="mt-1 text-sm text-[#1A1A1A]/60">
                         Where are you starting, and what do you want to achieve?
                       </p>
                     </div>
@@ -879,10 +879,10 @@ export default function ContactForm() {
                     <div>
                       <label
                         htmlFor="goal"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                        className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                       >
                         Short goal{" "}
-                        <span className="font-normal text-[#1C1917]/45">
+                        <span className="font-normal text-[#1A1A1A]/45">
                           (optional)
                         </span>
                       </label>
@@ -903,10 +903,10 @@ export default function ContactForm() {
                 {step === 3 && (
                   <div className="space-y-5">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#1C1917]">
+                      <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
                         About you
                       </h3>
-                      <p className="mt-1 text-sm text-[#1C1917]/60">
+                      <p className="mt-1 text-sm text-[#1A1A1A]/60">
                         Helps us match an appropriate coach — not a medical form.
                       </p>
                     </div>
@@ -917,21 +917,21 @@ export default function ContactForm() {
                       value={values.ageBand}
                       onChange={(v) => setField("ageBand", v)}
                     />
-                    <p className="text-sm font-medium leading-relaxed text-[#1C1917]">
+                    <p className="text-sm font-medium leading-relaxed text-[#1A1A1A]">
                       {UNDER_18_MUST_ENQUIRE}
                     </p>
                     {values.ageBand === UNDER_18 && (
                       <div className="space-y-3 rounded-xl border border-accent/40 bg-accent/10 p-4">
                         <p
                           id="under-18-note"
-                          className="text-sm font-medium leading-relaxed text-[#1C1917]"
+                          className="text-sm font-medium leading-relaxed text-[#1A1A1A]"
                         >
                           {UNDER_18_NOTE}
                         </p>
                         <div>
                           <label
                             htmlFor="guardianName"
-                            className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                            className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                           >
                             Parent/guardian full name
                           </label>
@@ -971,7 +971,7 @@ export default function ContactForm() {
                         <div>
                           <label
                             htmlFor="guardianEmail"
-                            className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                            className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                           >
                             Parent/guardian email
                           </label>
@@ -1008,12 +1008,12 @@ export default function ContactForm() {
                             onChange={(e) =>
                               setField("guardianConsent", e.target.checked)
                             }
-                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#1C1917]/30 bg-[#1C1917]/5 text-accent accent-accent focus:ring-2 focus:ring-accent/40"
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#1A1A1A]/30 bg-[#1A1A1A]/5 text-accent accent-accent focus:ring-2 focus:ring-accent/40"
                           />
-                          <span className="text-sm font-medium text-[#1C1917]">
+                          <span className="text-sm font-medium text-[#1A1A1A]">
                             My parent or guardian consents to this enquiry and
                             will travel with me to the club{" "}
-                            <span className="font-normal text-[#1C1917]/60">
+                            <span className="font-normal text-[#1A1A1A]/60">
                               (required for under 18s)
                             </span>
                           </span>
@@ -1023,10 +1023,10 @@ export default function ContactForm() {
                     <div>
                       <label
                         htmlFor="healthNote"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                        className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                       >
                         Any injuries or conditions a coach should know?{" "}
-                        <span className="font-normal text-[#1C1917]/45">
+                        <span className="font-normal text-[#1A1A1A]/45">
                           (optional)
                         </span>
                       </label>
@@ -1047,17 +1047,17 @@ export default function ContactForm() {
                 {step === 4 && (
                   <div className="space-y-5">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#1C1917]">
+                      <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
                         Location
                       </h3>
-                      <p className="mt-1 text-sm text-[#1C1917]/60">
+                      <p className="mt-1 text-sm text-[#1A1A1A]/60">
                         Where are you based?
                       </p>
                     </div>
                     <div>
                       <label
                         htmlFor="location"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                        className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                       >
                         Town / city
                       </label>
@@ -1079,7 +1079,7 @@ export default function ContactForm() {
                       value={values.travel}
                       onChange={(v) => setField("travel", v)}
                     />
-                    <p className="text-xs leading-relaxed text-[#1C1917]/55">
+                    <p className="text-xs leading-relaxed text-[#1A1A1A]/55">
                       Most of these sports aren&apos;t taught locally, so we look
                       across the UK and use what we know about clubs and coaches to
                       find the best training, not just the nearest. Nearer is a
@@ -1092,10 +1092,10 @@ export default function ContactForm() {
                 {step === 5 && (
                   <div className="space-y-5">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#1C1917]">
+                      <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
                         Match fee
                       </h3>
-                      <p className="mt-1 text-sm text-[#1C1917]/60">
+                      <p className="mt-1 text-sm text-[#1A1A1A]/60">
                         What are you looking for? This is the ESP match fee, paid
                         up front when you enquire. It isn&apos;t the training fee.
                       </p>
@@ -1109,7 +1109,7 @@ export default function ContactForm() {
                           value={values.matchFee}
                           onChange={(v) => setField("matchFee", v)}
                         />
-                        <p className="text-sm leading-relaxed text-[#1C1917]/70">
+                        <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
                           For a group of up to 5, or a company or team booking, choose Group above. The fee is £19.99 per person for a group booking of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
@@ -1125,7 +1125,7 @@ export default function ContactForm() {
                           onChange={(v) => setField("matchFee", v)}
                         />
                         <div>
-                          <label htmlFor="organisation" className="mb-1 block text-sm font-semibold text-[#1C1917]">
+                          <label htmlFor="organisation" className="mb-1 block text-sm font-semibold text-[#1A1A1A]">
                             Organisation name
                           </label>
                           <input
@@ -1139,7 +1139,7 @@ export default function ContactForm() {
                           />
                         </div>
                         <div>
-                          <label htmlFor="groupSize" className="mb-1 block text-sm font-semibold text-[#1C1917]">
+                          <label htmlFor="groupSize" className="mb-1 block text-sm font-semibold text-[#1A1A1A]">
                             Group size
                           </label>
                           <input
@@ -1162,22 +1162,22 @@ export default function ContactForm() {
                           onChange={(v) => setField("days", v)}
                         />
                         <div>
-                          <p className="text-sm font-semibold text-[#1C1917]">
+                          <p className="text-sm font-semibold text-[#1A1A1A]">
                             {parseGroupSize(values.groupSize) > 5
                               ? "Quoted on request"
                               : "Group booking, up to 5 people: £19.99 per person"}
                           </p>
-                          <p className="mt-2 text-sm leading-relaxed text-[#1C1917]/70">
+                          <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/70">
                             You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.
                           </p>
                         </div>
-                        <p className="text-sm leading-relaxed text-[#1C1917]/70">
+                        <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
                           Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
                       </>
                     )}
-                    <p className="text-xs leading-relaxed text-[#1C1917]/55">
+                    <p className="text-xs leading-relaxed text-[#1A1A1A]/55">
                       The coach or club bills you separately for the training.
                     </p>
                   </div>
@@ -1186,16 +1186,16 @@ export default function ContactForm() {
                 {step === 6 && (
                   <div className="space-y-5">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#1C1917]">
+                      <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
                         Safety + contact
                       </h3>
-                      <p className="mt-1 text-sm text-[#1C1917]/60">
+                      <p className="mt-1 text-sm text-[#1A1A1A]/60">
                         Almost done — confirm you understand the risks, then leave
                         your details so we can call you about your match.
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#1C1917]/10 bg-[#1C1917]/5 p-4 text-sm leading-relaxed text-[#1C1917]/75">
+                    <div className="rounded-xl border border-[#1A1A1A]/10 bg-[#1A1A1A]/5 p-4 text-sm leading-relaxed text-[#1A1A1A]/75">
                       <p>
                         Extreme sports carry inherent risk of injury. Training with
                         a professional coach does not remove that risk, but it
@@ -1204,15 +1204,15 @@ export default function ContactForm() {
                       </p>
                     </div>
 
-                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#1C1917]/15 bg-[#1C1917]/[0.03] p-4 transition hover:border-accent/40 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#1A1A1A]/15 bg-[#1A1A1A]/[0.03] p-4 transition hover:border-accent/40 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
                       <input
                         type="checkbox"
                         name="riskAck"
                         checked={values.riskAck}
                         onChange={(e) => setField("riskAck", e.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#1C1917]/30 bg-[#1C1917]/5 text-accent accent-accent focus:ring-2 focus:ring-accent/40"
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#1A1A1A]/30 bg-[#1A1A1A]/5 text-accent accent-accent focus:ring-2 focus:ring-accent/40"
                       />
-                      <span className="text-sm font-medium text-[#1C1917]">
+                      <span className="text-sm font-medium text-[#1A1A1A]">
                         I understand the risks and want a professional coach
                       </span>
                     </label>
@@ -1220,7 +1220,7 @@ export default function ContactForm() {
                     <div>
                       <label
                         htmlFor="name"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                        className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                       >
                         Full name
                       </label>
@@ -1247,7 +1247,7 @@ export default function ContactForm() {
                     <div>
                       <label
                         htmlFor="email"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                        className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                       >
                         Email address
                       </label>
@@ -1289,10 +1289,10 @@ export default function ContactForm() {
                     <div>
                       <label
                         htmlFor="callTime"
-                        className="mb-1.5 block text-sm font-medium text-[#1C1917]"
+                        className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
                       >
                         Best time to call{" "}
-                        <span className="font-normal text-[#1C1917]/45">(optional)</span>
+                        <span className="font-normal text-[#1A1A1A]/45">(optional)</span>
                       </label>
                       <select
                         id="callTime"
@@ -1305,11 +1305,11 @@ export default function ContactForm() {
                             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23ffffff99'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z'/%3E%3C/svg%3E\")",
                         }}
                       >
-                        <option value="" className="bg-[#F6EFE3] text-[#1C1917]">
+                        <option value="" className="bg-[#FFFFFF] text-[#1A1A1A]">
                           No preference
                         </option>
                         {CALL_TIMES.map((t) => (
-                          <option key={t.value} value={t.value} className="bg-[#F6EFE3] text-[#1C1917]">
+                          <option key={t.value} value={t.value} className="bg-[#FFFFFF] text-[#1A1A1A]">
                             {t.label}
                           </option>
                         ))}
@@ -1318,7 +1318,7 @@ export default function ContactForm() {
 
                     <PaymentStep feeLabel={displayFeeLabelFor(values, groupMode)} />
 
-                    <div id="fee-note" className="space-y-2 text-sm text-[#1C1917]/55">
+                    <div id="fee-note" className="space-y-2 text-sm text-[#1A1A1A]/55">
                       <p>All our coaches are UK-based.</p>
                       <p>{UNDER_18_NOTE}</p>
                     </div>
@@ -1326,12 +1326,12 @@ export default function ContactForm() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-[#1C1917]/10 pt-5">
+              <div className="flex flex-wrap items-center gap-3 border-t border-[#1A1A1A]/10 pt-5">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={goBack}
-                    className="inline-flex items-center justify-center rounded-full border border-[#1C1917]/25 bg-[#1C1917]/5 px-6 py-3 text-sm font-bold uppercase tracking-wide text-[#1C1917] transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex items-center justify-center rounded-lg border border-[#1A1A1A]/25 bg-[#1A1A1A]/5 px-6 py-3 text-sm font-semibold text-[#1A1A1A] transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Back
                   </button>
@@ -1345,7 +1345,7 @@ export default function ContactForm() {
                       type="button"
                       onClick={goNext}
                       disabled={!canContinue}
-                      className="inline-flex items-center justify-center rounded-full bg-accent px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
+                      className="inline-flex items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1B3A6B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
                     >
                       Continue
                     </button>
@@ -1353,7 +1353,7 @@ export default function ContactForm() {
                     <button
                       type="submit"
                       disabled={!canContinue || sending}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1B3A6B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
                     >
                       {sending && (
                         <span
@@ -1370,7 +1370,7 @@ export default function ContactForm() {
               {step === TOTAL_STEPS && (
                 <div className="-mt-2 space-y-3">
                   {sending && (
-                    <p role="status" className="text-sm text-[#1C1917]/70">
+                    <p role="status" className="text-sm text-[#1A1A1A]/70">
                       Sending your enquiry…
                     </p>
                   )}
@@ -1394,7 +1394,7 @@ export default function ContactForm() {
                       </p>
                     </div>
                   )}
-                  <p className="text-xs leading-relaxed text-[#1C1917]/50">
+                  <p className="text-xs leading-relaxed text-[#1A1A1A]/50">
                     We&apos;ll only use your details to reply to your enquiry.
                     See our{" "}
                     <Link

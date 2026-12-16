@@ -3,7 +3,7 @@ import Link from "next/link";
 /** The one closing line at the end of every guide. */
 export default function GuideClosingLine() {
   return (
-    <p className="mt-10 max-w-[70ch] text-base leading-relaxed text-[#1C1917]/80 sm:text-lg">
+    <p className="mt-10 max-w-[70ch] text-base leading-relaxed text-[#1A1A1A]/80 sm:text-lg">
       Ready to start?{" "}
       <Link
         href="/find-a-coach#how-it-works"

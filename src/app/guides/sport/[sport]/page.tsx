@@ -64,10 +64,10 @@ export default async function SportGuidesPage({ params }: PageProps<"/guides/spo
           {guides.length > 0 ? (
             <section aria-labelledby="sport-guides-heading">
               <div className="mb-6 flex items-baseline justify-between gap-3">
-                <h2 id="sport-guides-heading" className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">
+                <h2 id="sport-guides-heading" className="font-display text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
                   {sport.name} guides
                 </h2>
-                <p className="text-sm text-[#1C1917]/60">
+                <p className="text-sm text-[#1A1A1A]/60">
                   {guides.length} {guides.length === 1 ? "guide" : "guides"}
                 </p>
               </div>
