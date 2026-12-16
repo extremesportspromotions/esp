@@ -36,7 +36,8 @@ export function paymentStatusLabel(): string {
     : "Sent to Stripe Checkout — check Stripe for the payment";
 }
 
-export type PaymentDetails = { name: string; email: string; phone: string; sport: string; ref?: string };
+/** people: number of people, for group bookings only. The server checks it and works out the amount itself. */
+export type PaymentDetails = { name: string; email: string; phone: string; sport: string; ref?: string; people?: number };
 
 /**
  * Called after the enquiry has been sent. Returns true when the browser is

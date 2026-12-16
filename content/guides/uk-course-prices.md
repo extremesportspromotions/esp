@@ -118,9 +118,8 @@ You pay these prices to the club or coach. Our match fee is separate and paid on
 
 - Experience day, one person, one day: **£19.99 per person**
 - Training, one person, one course: **£19.99 per person**
-- Group booking, up to 5 people: **£19.99 per person**
 
-The group fee is for a [Group booking](/) of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request.
+Weekend bookings, longer packages and groups of more than 5 are quoted on request.
 
 You pay the match fee when you enquire. Full refund if we can't find you a coach within 14 days, or if your health stops you training. We check every coach's qualifications, insurance and references.
 

@@ -1,10 +1,12 @@
-import { MATCH_FEE_PRICES } from "@/lib/matchFees";
+import { matchFeeCharge } from "@/lib/matchFees";
 import { dbConfigured, withTimeout } from "@/lib/db";
 import { isUuid, savePaymentSession } from "@/lib/hq/bookings";
 
 /**
  * Creates a Stripe Checkout Session for the ESP match fee, after the enquiry
- * has been sent. The price comes from MATCH_FEE_PRICES, never the browser.
+ * has been sent. The price comes from MATCH_FEE_PRICES via matchFeeCharge, never the browser:
+ * the browser sends only the fee key and, for group bookings, the number of people, which is
+ * validated here and multiplied by the server's own £19.99 (1999 pence) per person.
  * Needs STRIPE_SECRET_KEY (a restricted key with Checkout Sessions: Write).
  */
 export const runtime = "nodejs";
@@ -55,9 +57,10 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   const feeKey = textOf(body.fee, 40);
-  const fee = MATCH_FEE_PRICES[feeKey];
+  const charge = matchFeeCharge(feeKey, body.people);
   const email = textOf(body.email, 254);
-  if (!fee || !EMAIL_RE.test(email)) return Response.json({ ok: false }, { status: 400 });
+  if (!charge.ok) return Response.json({ ok: false, reason: charge.reason }, { status: 400 });
+  if (!EMAIL_RE.test(email)) return Response.json({ ok: false }, { status: 400 });
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (limited(`ip:${ip}`, 8, 10 * 60_000)) return Response.json({ ok: false }, { status: 429 });
@@ -73,10 +76,11 @@ export async function POST(req: Request): Promise<Response> {
   const form = new URLSearchParams({
     mode: "payment",
     customer_email: email,
-    "line_items[0][quantity]": "1",
+    // quantity = number of people (always 1 for one-person fees); unit_amount = the server's own per-person price.
+    "line_items[0][quantity]": String(charge.quantity),
     "line_items[0][price_data][currency]": "gbp",
-    "line_items[0][price_data][unit_amount]": String(fee.pence),
-    "line_items[0][price_data][product_data][name]": `ESP match fee: ${fee.name}`,
+    "line_items[0][price_data][unit_amount]": String(charge.unitPence),
+    "line_items[0][price_data][product_data][name]": `ESP match fee: ${charge.name}`,
     "line_items[0][price_data][product_data][description]":
       "Finding and introducing your UK coach. Training is billed separately by the coach or club.",
     success_url: `${base}/enquiry/paid?session_id={CHECKOUT_SESSION_ID}`,
@@ -84,9 +88,10 @@ export async function POST(req: Request): Promise<Response> {
     "metadata[name]": name,
     "metadata[sport]": sport,
     "metadata[phone]": phone,
-    "metadata[fee]": fee.name,
+    "metadata[fee]": charge.name,
+    "metadata[people]": String(charge.quantity),
     ...(hasRef ? { "metadata[ref]": ref } : {}),
-    "payment_intent_data[description]": `ESP match fee: ${fee.name}${sport ? ` (${sport})` : ""}${name ? ` for ${name}` : ""}`,
+    "payment_intent_data[description]": `ESP match fee: ${charge.name}${charge.quantity > 1 ? ` x ${charge.quantity} people` : ""}${sport ? ` (${sport})` : ""}${name ? ` for ${name}` : ""}`,
   });
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -105,7 +110,7 @@ export async function POST(req: Request): Promise<Response> {
   }
   // Best effort: remember the session for HQ. Never delays the student by more than 1.5 seconds, never fails the payment.
   if (hasRef && data.id && dbConfigured()) {
-    await withTimeout(savePaymentSession(ref, data.id, feeKey, fee.pence), 1500).catch(() => console.error("hq_payment_link_failed"));
+    await withTimeout(savePaymentSession(ref, data.id, feeKey, charge.totalPence), 1500).catch(() => console.error("hq_payment_link_failed"));
   }
   return Response.json({ ok: true, url: data.url });
 }

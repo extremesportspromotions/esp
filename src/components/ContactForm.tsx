@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useId, useMemo, useState } from "react";
 import { sports } from "@/data/sports";
 import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
 import { paymentStatusLabel, startPayment, REFUND_LINE, FEE_COVERS } from "@/lib/payment";
-import { MATCH_FEE_PRICES } from "@/lib/matchFees";
+import { MATCH_FEE_PRICES, MATCH_FEE_PER_PERSON_PENCE, GROUP_MAX_PEOPLE, poundsFromPence } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
 
 const TOTAL_STEPS = 6;
@@ -118,7 +118,7 @@ function feeLabelFor(values: QuizState, groupMode: boolean): string {
     return (band && MATCH_FEE_PRICES[band]?.name) || labelFor(PRIVATE_MATCH_FEES, values.matchFee);
   }
   if (parseGroupSize(values.groupSize) > 5) return "Quoted on request";
-  return MATCH_FEE_PRICES[values.matchFee]?.name || "Group booking, up to 5 people: £99";
+  return MATCH_FEE_PRICES[values.matchFee]?.name || "Group booking, £19.99 per person";
 }
 
 /** Display only (test version): the fee label shown on the final payment step, with the new £19.99 per person price. */
@@ -128,7 +128,14 @@ function displayFeeLabelFor(values: QuizState, groupMode: boolean): string {
     const shown = labelFor(PRIVATE_MATCH_FEES, values.matchFee);
     return shown || label;
   }
-  return label.replace("(£99)", "(£19.99 per person)").replace(": £99", ": £19.99 per person");
+  const n = parseGroupSize(values.groupSize);
+  if (n >= 1 && n <= GROUP_MAX_PEOPLE) return groupTotalLine(n);
+  return label;
+}
+
+/** "3 people x £19.99 = £59.97". Display only; the server works out the real charge itself. */
+function groupTotalLine(n: number): string {
+  return `${n} ${n === 1 ? "person" : "people"} x ${poundsFromPence(MATCH_FEE_PER_PERSON_PENCE)} = ${poundsFromPence(MATCH_FEE_PER_PERSON_PENCE * n)}`;
 }
 
 type QuizState = {
@@ -272,7 +279,7 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     "Who's booking": labelFor(CORPORATE_MATCH_FEES, values.matchFee),
     "Organisation name": values.organisation.trim(),
     "Number of days": values.days.trim(),
-    "Match fee": parseGroupSize(values.groupSize) > 5 ? "Quoted on request" : "Group booking, up to 5 people: £99",
+    "Match fee": parseGroupSize(values.groupSize) > GROUP_MAX_PEOPLE ? "Quoted on request" : parseGroupSize(values.groupSize) >= 1 ? groupTotalLine(parseGroupSize(values.groupSize)) : "£19.99 per person",
   };
 }
 
@@ -640,7 +647,8 @@ export default function ContactForm() {
       }
       if (delivered) {
         // Send the student to Stripe Checkout; if that isn't possible, we email a payment link.
-        // Groups of more than 5 are quoted on request, so we do not charge the £99 fee.
+        // Groups of more than 5 are quoted on request, so we do not charge. Groups of up to 5 pay £19.99 per person:
+        // the server checks the number of people and works out the amount from its own price list.
         const quoteOnly = groupMode && parseGroupSize(values.groupSize) > 5;
         const picked = sports.find((s) => s.id === values.sport);
         const redirecting = quoteOnly
@@ -651,6 +659,7 @@ export default function ContactForm() {
               phone: values.phone,
               sport: picked ? (picked.mapLabel ?? picked.name) : "",
               ref: ref || undefined,
+              people: groupMode ? parseGroupSize(values.groupSize) : undefined,
             });
         setPayRedirect(redirecting);
       }
@@ -1110,7 +1119,7 @@ export default function ContactForm() {
                           onChange={(v) => setField("matchFee", v)}
                         />
                         <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
-                          For a group of up to 5, or a company or team booking, choose Group above. The fee is £19.99 per person for a group booking of up to 5 people. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
+                          For a group of up to 5, or a company or team booking, choose Group above. Weekend bookings, longer packages and groups of more than 5 are quoted on request. See{" "}
                           <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
                         </p>
                       </>
@@ -1140,7 +1149,7 @@ export default function ContactForm() {
                         </div>
                         <div>
                           <label htmlFor="groupSize" className="mb-1 block text-sm font-semibold text-[#1A1A1A]">
-                            Group size
+                            How many people?
                           </label>
                           <input
                             id="groupSize"
@@ -1163,9 +1172,11 @@ export default function ContactForm() {
                         />
                         <div>
                           <p className="text-sm font-semibold text-[#1A1A1A]">
-                            {parseGroupSize(values.groupSize) > 5
+                            {parseGroupSize(values.groupSize) > GROUP_MAX_PEOPLE
                               ? "Quoted on request"
-                              : "Group booking, up to 5 people: £19.99 per person"}
+                              : parseGroupSize(values.groupSize) >= 1
+                                ? `Total: ${groupTotalLine(parseGroupSize(values.groupSize))}`
+                                : "£19.99 per person"}
                           </p>
                           <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/70">
                             You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.

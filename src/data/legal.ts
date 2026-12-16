@@ -35,7 +35,6 @@ export const TERMS: LegalDoc = {
         [
           "Experience day, one person, one day: £19.99 per person",
           "Training, one person, one course: £19.99 per person",
-          "Group booking, up to 5 people: £19.99 per person",
         ],
         "Company bookings can have one named contact and an invoice for your accounts, at the same rate. Weekend bookings, longer packages and groups of more than 5 are quoted on request.",
         "Your training is a separate agreement between you and the coach or club, on their terms, and they bill you for it directly. The match fee is paid to ESP on top of that.",
