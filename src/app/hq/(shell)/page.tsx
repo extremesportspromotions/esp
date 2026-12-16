@@ -7,6 +7,7 @@ import { HQ_CARDS } from "@/lib/hq/cards";
 import BookingInbox, { type InboxParams } from "@/components/hq/BookingInbox";
 import CvBank, { type CvParams } from "@/components/hq/CvBank";
 import Organiser from "@/components/hq/Organiser";
+import ClubsMapSection from "@/components/ClubsMapSection";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
           </div>
           <nav
             aria-label="Jump to a section"
-            className="sticky top-0 z-10 grid grid-cols-3 gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur sm:px-6"
+            className="sticky top-0 z-10 grid grid-cols-2 gap-2 sm:grid-cols-4 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur sm:px-6"
           >
             {card.sections.map((s) => (
               <a
@@ -75,6 +76,10 @@ export default async function HqHome({ searchParams }: { searchParams: Promise<R
                     <CvBank params={cvParams} />
                   ) : s.id === "s3-organiser" ? (
                     <Organiser />
+                  ) : s.id === "s4-map" ? (
+                    <div className="overflow-hidden rounded-xl border border-slate-200">
+                      <ClubsMapSection />
+                    </div>
                   ) : (
                     <>
                       <p className="text-base text-slate-700">{s.empty}</p>

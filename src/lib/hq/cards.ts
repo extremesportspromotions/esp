@@ -31,6 +31,15 @@ export const HQ_CARDS: HqCard[] = [
         empty: "Pick a booking, find a club, fill the match form and copy the introduction email. Nothing is sent from here.",
         stage: "Live",
       },
+      {
+        // The same UK club finder as /hq/find-a-club, shown on Card 1 itself behind the HQ sign-in
+        // (Matthew, 16 Dec 2026: "add our map to HQ Card 1 ... saved on the hq page itself").
+        id: "s4-map",
+        label: "Find a club",
+        short: "Map",
+        empty: "",
+        stage: "Live",
+      },
     ],
   },
 ];
