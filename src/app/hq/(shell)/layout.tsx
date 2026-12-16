@@ -24,6 +24,9 @@ export default async function HqShellLayout({ children }: { children: React.Reac
             <Link href="/" prefetch={false} className="flex min-h-11 items-center rounded-lg px-2.5 hover:bg-white/10 sm:px-3">
               Website
             </Link>
+            <Link href="/hq/find-a-club" className="flex min-h-11 items-center rounded-lg px-2.5 hover:bg-white/10 sm:px-3">
+              Find a club
+            </Link>
             <Link href="/hq/activity" className="flex min-h-11 items-center rounded-lg px-2.5 hover:bg-white/10 sm:px-3">
               Activity
             </Link>
