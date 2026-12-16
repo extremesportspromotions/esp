@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { sports } from "@/data/sports";
 import { directoryCards, type DirectoryCard } from "@/data/sportsDirectory";
-import { MATCH_FEE_ROWS } from "@/components/MatchFeeTable";
 
 /**
  * Sports Directory: a picture-led grid (large photo, title, price, short description, Book now).
@@ -12,8 +11,6 @@ import { MATCH_FEE_ROWS } from "@/components/MatchFeeTable";
  * /find-a-coach with that sport selected: /find-a-coach?sport=<id>#enquire
  * (The "Choose your option" sheet was removed at Matthew's request, 16 Dec 2026.)
  */
-
-const LOWEST_FEE = MATCH_FEE_ROWS[0].fee;
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]";
@@ -45,11 +42,7 @@ function SportCard({ card, first }: { card: DirectoryCard; first: boolean }) {
       </div>
       <div className="flex flex-1 flex-col pt-4">
         <h3 className="text-lg font-semibold leading-snug tracking-tight text-[#1A1A1A] sm:text-xl">{card.title}</h3>
-        <p className="mt-0.5 text-[15px] text-[#1A1A1A]">
-          <span className="font-semibold">From {LOWEST_FEE}</span>{" "}
-          <span className="text-[#1A1A1A]/55">· ESP match fee</span>
-        </p>
-        <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-[#1A1A1A]/65">{card.description}</p>
+        <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#1A1A1A]/65">{card.description}</p>
         <Link
           href={`/find-a-coach?sport=${card.id}#enquire`}
           aria-label={`Book now: ${card.title}`}
