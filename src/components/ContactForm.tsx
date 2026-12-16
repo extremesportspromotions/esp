@@ -726,7 +726,7 @@ export default function ContactForm() {
             You pay the match fee up front, when you enquire.
           </p>
           <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
-            You choose the exact match fee later in this form. Individual fees are listed in How it works above.           </p>
+            You choose the exact match fee later in this form. Individual fees are listed in How it works above.</p>
           <div className="rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 shadow-sm sm:p-8">
           {submitted ? (
             <div
