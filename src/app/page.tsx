@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import SportsCarousel from "@/components/SportsCarousel";
-import SportsDirectory, { HowItWorksEnquiryCard } from "@/components/SportsDirectory";
+import SportsDirectory from "@/components/SportsDirectory";
+import HowItWorks from "@/components/HowItWorks";
+import ContactForm from "@/components/ContactForm";
 import { MATCH_FEE_ROWS } from "@/components/MatchFeeTable";
 
 // Only the canonical is set here; title, description and openGraph come from the root layout.
@@ -33,8 +35,13 @@ export default function Home() {
             <p className="text-sm text-[#1A1A1A]/60 sm:text-base">From {MATCH_FEE_ROWS[0].fee}</p>
           </div>
           <SportsDirectory />
-          <HowItWorksEnquiryCard />
         </section>
+
+        {/* Directly under the sport cards: the full "How it works" section and then the full booking enquiry
+            form, always open (Matthew, 16 Dec 2026: "remove the picture card you put in for enquiries and leave
+            how it works and booking enquiries out in full underneath the cards"). Same components as /find-a-coach. */}
+        <HowItWorks />
+        <ContactForm />
       </main>
       <Footer />
     </>
