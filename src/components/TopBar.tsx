@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { FacebookIcon, TikTokIcon, XIcon, YouTubeIcon } from "./SocialIcons";
@@ -44,7 +43,7 @@ const pageLinks = [
 type TopBarProps = {
   /** Highlights the current section in the nav */
   active?: (typeof pageLinks)[number]["key"];
-  /** Corporate restyle (preview): plain sans wordmark, square menu button, white menu text. Logo unchanged. */
+  /** Corporate restyle (preview): plain sans wordmark, square menu button, white menu text. Logo unchanged apart from the stag removal. */
   corporate?: boolean;
 };
 
@@ -111,7 +110,7 @@ function SocialLinks({ compact, corporate }: { compact?: boolean; corporate?: bo
 }
 
 /**
- * Solid navy top bar with the stag ESP mark (public/brand/stag-navy.jpg).
+ * Solid navy top bar with the "ESP / EXTREME SPORTS PROMOTIONS" text logo (stag removed, Matthew 16 Dec 2026).
  * Phone and computer: hamburger opens a stacked panel of every primary link.
  * Social icons stay in the top row beside the hamburger, so the bar is one tidy row.
  */
@@ -157,21 +156,13 @@ export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
         <Link
           href="/"
           aria-label="Extreme Sports Promotions home"
-          className={`flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 ${corporate ? "focus-visible:outline-white" : "focus-visible:outline-white"}`}
+          className={`flex min-w-0 shrink-0 items-center focus-visible:outline focus-visible:outline-2 ${corporate ? "focus-visible:outline-white" : "focus-visible:outline-white"}`}
         >
-          <Image
-            src="/brand/stag-navy.jpg"
-            alt=""
-            width={34}
-            height={45}
-            priority
-            className="h-11 w-auto"
-          />
           <span className="flex flex-col leading-none">
-            <span className={corporate ? "text-[1.45rem] font-bold tracking-[0.04em] text-white sm:text-[1.55rem]" : "font-serif text-[1.7rem] font-semibold tracking-[0.08em] text-[#C9A96A]"}>
+            <span className={corporate ? "text-[1.75rem] font-bold tracking-[0.04em] text-white sm:text-[1.9rem]" : "font-serif text-[1.7rem] font-semibold tracking-[0.08em] text-[#C9A96A]"}>
               ESP
             </span>
-            <span className={corporate ? "mt-1 border-t border-white/30 pt-1 text-[10px] font-semibold leading-[1.2] tracking-[0.14em] text-white/85 sm:text-[11px] sm:tracking-[0.16em]" : "mt-1 border-t border-[#1A1A1A]/15 pt-1 text-[10px] font-medium leading-[1.2] tracking-[0.14em] text-[#E5E5E5] sm:text-[11px] sm:tracking-[0.16em]"}>
+            <span className={corporate ? "mt-1 border-t border-white/30 pt-1 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] text-white/85 sm:text-[13px] sm:tracking-[0.16em]" : "mt-1 border-t border-[#1A1A1A]/15 pt-1 text-[10px] font-medium leading-[1.2] tracking-[0.14em] text-[#E5E5E5] sm:text-[11px] sm:tracking-[0.16em]"}>
               EXTREME SPORTS
               <br className="sm:hidden" /> PROMOTIONS
             </span>
