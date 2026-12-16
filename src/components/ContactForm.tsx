@@ -251,6 +251,22 @@ function labelFor(
  */
 const NOT_APPLICABLE = "Not applicable (18 or over)";
 
+/**
+ * Shows the consent sentence unchanged, but adds a <wbr> just after the "@" of the email address, so that if the
+ * address does not fit on the line it moves to the next line whole (or breaks only at the @), never mid-word.
+ */
+function ConsentWithBreak({ text }: { text: string }) {
+  const at = text.indexOf("@");
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at + 1)}
+      <wbr />
+      {text.slice(at + 1)}
+    </>
+  );
+}
+
 function buildPayload(values: QuizState, honey: string, groupMode: boolean, detail: boolean) {
   const sport = sports.find((s) => s.id === values.sport);
   const sportName = sport ? (sport.mapLabel ?? sport.name) : values.sport;
@@ -1532,8 +1548,8 @@ export default function ContactForm() {
                               onChange={(e) => setField("medicalConsent", e.target.checked)}
                               className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
                             />
-                            <span className="min-w-0 text-sm text-[#1C1917] [overflow-wrap:anywhere]">
-                              {values.ageBand === UNDER_18 ? MEDICAL_CONSENT_UNDER18 : MEDICAL_CONSENT}
+                            <span className="min-w-0 text-sm text-[#1C1917] [overflow-wrap:normal] [word-break:normal]">
+                              <ConsentWithBreak text={values.ageBand === UNDER_18 ? MEDICAL_CONSENT_UNDER18 : MEDICAL_CONSENT} />
                             </span>
                           </label>
                           {values.medicalText.trim() && !values.medicalConsent && (
