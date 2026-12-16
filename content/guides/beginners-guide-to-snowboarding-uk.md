@@ -45,8 +45,6 @@ One example is **Midlothian Snowsports Centre** at Hillend, near Edinburgh, whic
 
 For real mountain snow without leaving the UK, Scotland has five ski centres: Cairngorm Mountain, Glencoe Mountain, Nevis Range, The Lecht 2090 and Glenshee. VisitScotland says all five have beginner-friendly slopes and offer lessons with qualified instructors, and describes The Lecht as ideal for novices. The season typically runs from December to April, depending on snowfall and weather, so always check each centre's conditions report before you travel.
 
-Want to see what's near you? Our club map shows [some of the UK centres that offer coaching](https://www.extremesportspromotions.com/find-a-coach?sport=snowboarding#find-a-club), including snowboarding venues. It's a starting point rather than a complete list, so confirm details with a venue before you go.
-
 ## Your first lesson
 
 At The Snow Centre, the first adult group lesson (Stage 1) lasts two hours, with up to six people per group (ages 17+). You'll learn about your equipment and slope etiquette, practise moving with one foot strapped in, work on your balance and learn to side-slip on your heel edge. Expect to spend a fair bit of time sitting in the snow. That's completely normal in the early stages.
@@ -93,4 +91,4 @@ The safety advice above applies to skiing too. Snowsport England says a helmet i
 
 Governing body: [Snowsport England](https://snowsportengland.org.uk). It sets the standards for skiing and snowboarding in England, so it's the official place to find out more. Instructor qualifications come from [BASI](https://basi.org.uk).
 
-The [club map](https://www.extremesportspromotions.com/find-a-coach?sport=snowboarding#find-a-club) lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).
+The club map lists some of the UK clubs for this sport. It is a starting point, so check with the club before you travel. To have a coach found for you, use the [enquiry form](https://www.extremesportspromotions.com/#enquire).

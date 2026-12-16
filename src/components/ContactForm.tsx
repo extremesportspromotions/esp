@@ -696,15 +696,7 @@ export default function ContactForm() {
           </p>
           <p className="mt-3 rounded-lg border border-accent/25 bg-accent/10 px-4 py-3 text-sm text-[#1A1A1A]/75">
             <span className="font-semibold text-accent">Find a coach</span>{" "}
-            = send an enquiry below, then get matched. Not looking
-            for a coach?{" "}
-            <a
-              href="#find-a-club"
-              className="font-semibold text-[#1A1A1A] underline-offset-2 hover:underline"
-            >
-              Browse clubs near you
-            </a>{" "}
-            instead.
+            = send an enquiry below, then get matched.
           </p>
           <p className="mt-4 text-sm text-[#1A1A1A]/50">
             Prefer email?{" "}

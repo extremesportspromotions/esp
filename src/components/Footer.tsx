@@ -23,12 +23,6 @@ export default function Footer({ corporate = true }: { corporate?: boolean } = {
               Guides
             </Link>
             <Link
-              href="/find-a-coach#find-a-club"
-              className={corporate ? "hover:text-[#0E2141] hover:underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]" : "hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"}
-            >
-              Find a club
-            </Link>
-            <Link
               href="/#how-it-works"
               className={corporate ? "hover:text-[#0E2141] hover:underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]" : "hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"}
             >
