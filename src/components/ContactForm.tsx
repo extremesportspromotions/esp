@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useId, useMemo, useState } from "react";
 import { sports } from "@/data/sports";
 import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
-import { paymentStatusLabel, startPayment, REFUND_LINE, FEE_COVERS } from "@/lib/payment";
+import { paymentStatusLabel, startPayment } from "@/lib/payment";
 import { MATCH_FEE_PRICES, MATCH_FEE_PER_PERSON_PENCE, GROUP_SIZE_LIMIT, poundsFromPence } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
 import BookingCalendar, { formatSelectedDates } from "@/components/BookingCalendar";
@@ -808,16 +808,9 @@ export default function ContactForm() {
               <div className="min-h-[220px]">
                 {step === 1 && (
                   <fieldset>
-                    <legend className="mb-1 font-display text-xl font-bold text-[#1A1A1A]">
-                      Which sport?
+                    <legend className="mb-3 font-display text-xl font-bold text-[#1A1A1A]">
+                      Choose your sport
                     </legend>
-                    <p className="mb-4 text-sm text-[#1A1A1A]/60">
-                      Pick the sport you want to train in. Related activities sit under the closest sport, for example skiing under snowboarding.
-                    </p>
-                    <div data-step1-refund className="mb-4 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-[#1A1A1A]/80">
-                      <p className="font-semibold text-[#1A1A1A]">{REFUND_LINE}</p>
-                      <p className="mt-1">{FEE_COVERS} Qualified coaches only.</p>
-                    </div>
                     <div
                       className="grid grid-cols-2 gap-2 sm:grid-cols-3"
                       role="radiogroup"
