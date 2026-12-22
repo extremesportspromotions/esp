@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useId, useMemo, useState } from "react";
 import { sports } from "@/data/sports";
 import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
 import { paymentStatusLabel, startPayment } from "@/lib/payment";
-import { MATCH_FEE_PRICES, MATCH_FEE_PER_PERSON_PENCE, GROUP_SIZE_LIMIT, poundsFromPence } from "@/lib/matchFees";
+import { MATCH_FEE_PER_PERSON_PENCE, GROUP_SIZE_LIMIT, poundsFromPence } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
 import BookingCalendar, { formatSelectedDates } from "@/components/BookingCalendar";
 
@@ -102,24 +102,26 @@ function resolvedFeeBand(values: QuizState, groupMode: boolean): string {
   return "";
 }
 
-function feeLabelFor(values: QuizState, groupMode: boolean): string {
-  if (!groupMode) {
-    const band = resolvedFeeBand(values, false);
-    return (band && MATCH_FEE_PRICES[band]?.name) || labelFor(PRIVATE_MATCH_FEES, values.matchFee);
+/** Fee key sent to Stripe Checkout and HQ. Step 5 no longer asks for a fee choice (Matthew, 22 Dec 2026:
+ * "its simply £19.99 pp"), so fall back to the standard £19.99-per-person key for one person or a group. */
+function checkoutFeeKey(values: QuizState, groupMode: boolean): string {
+  if (groupMode) {
+    const band = resolvedFeeBand(values, true);
+    return band || "corporate-teams";
   }
-  return MATCH_FEE_PRICES[values.matchFee]?.name || "Group booking, £19.99 per person";
+  return PRIVATE_FEE_VALUES.has(values.matchFee) ? values.matchFee : "experience-day";
+}
+
+function feeLabelFor(values: QuizState, groupMode: boolean): string {
+  // Always £19.99 per person; groups show the total (Matthew, 22 Dec 2026).
+  const n = parseGroupSize(values.groupSize);
+  if (groupMode && n >= 1) return groupTotalLine(n);
+  return "£19.99 per person";
 }
 
 /** Display only (test version): the fee label shown on the final payment step, with the new £19.99 per person price. */
 function displayFeeLabelFor(values: QuizState, groupMode: boolean): string {
-  const label = feeLabelFor(values, groupMode);
-  if (!groupMode) {
-    const shown = labelFor(PRIVATE_MATCH_FEES, values.matchFee);
-    return shown || label;
-  }
-  const n = parseGroupSize(values.groupSize);
-  if (n >= 1) return groupTotalLine(n);
-  return label;
+  return feeLabelFor(values, groupMode);
 }
 
 /** "3 people x £19.99 = £59.97". Display only; the server works out the real charge itself. */
@@ -131,6 +133,8 @@ type QuizState = {
   sport: string;
   level: string;
   goal: string;
+  /** Step 5 notepad: what the client is looking for (optional) (Matthew, 22 Dec 2026). */
+  details: string;
   ageBand: string;
   healthNote: string;
   location: string;
@@ -155,6 +159,7 @@ const initial: QuizState = {
   sport: "",
   level: "",
   goal: "",
+  details: "",
   ageBand: "",
   healthNote: "",
   location: "",
@@ -180,7 +185,7 @@ const STEP_TITLES = [
   "Level & goal",
   "About you",
   "Location",
-  "Match fee",
+  "Details",
   "Safety + contact",
 ] as const;
 
@@ -252,6 +257,7 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     Sport: sportName,
     Level: labelFor(LEVELS, values.level),
     Goal: values.goal.trim() || "—",
+    "What you're looking for": values.details.trim() || "—",
     "Injuries or conditions": values.healthNote.trim() || "—",
     "Town / city": values.location.trim(),
     "How far they will travel": labelFor(TRAVEL_OPTIONS, values.travel),
@@ -299,14 +305,8 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
     case 4:
       return Boolean(values.location.trim() && values.travel);
     case 5:
-      if (groupMode) {
-        return (
-          Boolean(values.organisation.trim()) &&
-          parseGroupSize(values.groupSize) >= 1 &&
-          Boolean(resolvedFeeBand(values, true))
-        );
-      }
-      return Boolean(values.matchFee) && PRIVATE_FEE_VALUES.has(values.matchFee);
+      // Optional notepad: always fine to continue.
+      return true;
     case 6:
       return (
         values.riskAck &&
@@ -578,7 +578,7 @@ export default function ContactForm() {
               email: values.email.trim(),
               phone: values.phone.trim(),
               sportId: picked ? picked.id : "",
-              feeKey: resolvedFeeBand(values, groupMode) || values.matchFee,
+              feeKey: checkoutFeeKey(values, groupMode),
               groupSize: groupMode ? values.groupSize.trim() : "",
               organisation: groupMode ? values.organisation.trim() : "",
               booker: groupMode ? labelFor(CORPORATE_MATCH_FEES, values.matchFee) : "",
@@ -586,7 +586,7 @@ export default function ContactForm() {
               location: values.location.trim(),
               travel: labelFor(TRAVEL_OPTIONS, values.travel),
               level: labelFor(LEVELS, values.level),
-              notes: [values.goal.trim(), values.healthNote.trim() ? `Injuries or conditions: ${values.healthNote.trim()}` : ""]
+              notes: [values.goal.trim(), values.details.trim() ? `What you're looking for: ${values.details.trim()}` : "", values.healthNote.trim() ? `Injuries or conditions: ${values.healthNote.trim()}` : ""]
                 .filter(Boolean)
                 .join("\n"),
               ageBand: values.ageBand,
@@ -633,6 +633,7 @@ export default function ContactForm() {
             organisation: groupMode ? values.organisation.trim() : "",
             groupSize: groupMode ? values.groupSize.trim() : "",
             days: values.dates.length ? String(values.dates.length) : "",
+            notes: values.details.trim(),
             _honey: honey,
           }),
           keepalive: true,
@@ -643,7 +644,7 @@ export default function ContactForm() {
         // Any number of people (1 to 50) pays £19.99 per person:
         // the server checks the number of people and works out the amount from its own price list.
         const picked = sports.find((s) => s.id === values.sport);
-        const redirecting = await startPayment(resolvedFeeBand(values, groupMode) || values.matchFee, {
+        const redirecting = await startPayment(checkoutFeeKey(values, groupMode), {
               name: values.name,
               email: values.email,
               phone: values.phone,
@@ -1073,73 +1074,28 @@ export default function ContactForm() {
                 )}
 
                 {step === 5 && (
-                  <div className="space-y-5">
+                  <div className="space-y-4">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
-                        Match fee
+                        Tell us what you&apos;re looking for
                       </h3>
-                      <p className="mt-1 text-sm text-[#1A1A1A]/60">
-                        What are you looking for? This is the ESP match fee, paid
-                        up front when you enquire. It isn&apos;t the training fee.
-                      </p>
                     </div>
-                    {!groupMode && (
-                      <>
-                        <ChipGroup
-                          legend="What are you looking for?"
-                          name="matchFee"
-                          options={PRIVATE_MATCH_FEES}
-                          value={values.matchFee}
-                          onChange={(v) => setField("matchFee", v)}
-                        />
-                        <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
-                          For a group, or a company or team booking, enter the number of people above. Weekend bookings and longer packages are quoted on request. See{" "}
-                          <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
-                        </p>
-                      </>
-                    )}
-                    {groupMode && (
-                      <>
-                        <ChipGroup
-                          legend="Team or company"
-                          name="matchFee"
-                          options={CORPORATE_MATCH_FEES}
-                          value={values.matchFee}
-                          onChange={(v) => setField("matchFee", v)}
-                        />
-                        <div>
-                          <label htmlFor="organisation" className="mb-1 block text-sm font-semibold text-[#1A1A1A]">
-                            Organisation name
-                          </label>
-                          <input
-                            id="organisation"
-                            name="organisation"
-                            type="text"
-                            autoComplete="organization"
-                            value={values.organisation}
-                            onChange={(e) => setField("organisation", e.target.value)}
-                            className={fieldClass}
-                          />
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-[#1A1A1A]">
-                            {parseGroupSize(values.groupSize) >= 1
-                              ? `Total: ${groupTotalLine(parseGroupSize(values.groupSize))}`
-                              : "£19.99 per person"}
-                          </p>
-                          <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/70">
-                            You pay the match fee up front, when you enquire. Full refund if we can&apos;t match you within 14 days.
-                          </p>
-                        </div>
-                        <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
-                          Weekend bookings and longer packages are quoted on request. See{" "}
-                          <Link href="/" className="font-semibold text-accent underline-offset-2 hover:underline">Bookings</Link>.
-                        </p>
-                      </>
-                    )}
-                    <p className="text-xs leading-relaxed text-[#1A1A1A]/55">
-                      The coach or club bills you separately for the training.
-                    </p>
+                    <div>
+                      <label htmlFor="details" className="sr-only">
+                        Tell us what you&apos;re looking for
+                      </label>
+                      <textarea
+                        id="details"
+                        name="details"
+                        rows={7}
+                        maxLength={1500}
+                        value={values.details}
+                        onChange={(e) => setField("details", e.target.value)}
+                        className={`${fieldClass} min-h-[180px] resize-y leading-relaxed`}
+                        placeholder="Describe the experience, group, dates, or anything you'd like us to arrange..."
+                      />
+                      <p className="mt-1.5 text-xs text-[#1A1A1A]/50">Optional</p>
+                    </div>
                   </div>
                 )}
 
