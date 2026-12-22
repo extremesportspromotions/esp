@@ -681,17 +681,6 @@ export default function ContactForm() {
           <h2 className="font-display mt-2 text-3xl font-bold text-[#1A1A1A] sm:text-4xl">
             Ready to train with a pro?
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#1A1A1A]/75">
-            Answer a few quick questions so we can match you with the right
-            coach. Takes about a minute.
-          </p>
-          <p data-qualified className="mt-3 text-sm font-semibold text-[#1A1A1A]">
-            Qualified coaches only. We check every coach&apos;s qualifications, insurance and references before we introduce you.
-          </p>
-          <p className="mt-3 rounded-lg border border-accent/25 bg-accent/10 px-4 py-3 text-sm text-[#1A1A1A]/75">
-            <span className="font-semibold text-accent">Find a coach</span>{" "}
-            = send an enquiry below, then get matched.
-          </p>
           <p className="mt-4 text-sm text-[#1A1A1A]/50">
             Prefer email?{" "}
             <a
@@ -704,11 +693,6 @@ export default function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <p className="text-base leading-relaxed text-[#1A1A1A]/75">
-            You pay the match fee up front, when you enquire.
-          </p>
-          <p className="text-sm leading-relaxed text-[#1A1A1A]/70">
-            You choose the exact match fee later in this form. Individual fees are listed in How it works above.</p>
           <div className="rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 shadow-sm sm:p-8">
           {submitted ? (
             <div
