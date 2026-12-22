@@ -124,7 +124,8 @@ function groupTotalLine(n: number): string {
 }
 
 type QuizState = {
-  sport: string;
+  /** Step 1: one or more sport ids, in the order they were tapped (Matthew, 22 Dec 2026: "Choose your sports"). */
+  sports: string[];
   level: string;
   goal: string;
   /** Step 5 notepad: what the client is looking for (optional) (Matthew, 22 Dec 2026). */
@@ -150,7 +151,7 @@ type QuizState = {
 };
 
 const initial: QuizState = {
-  sport: "",
+  sports: [],
   level: "",
   goal: "",
   details: "",
@@ -175,7 +176,7 @@ const initial: QuizState = {
 };
 
 const STEP_TITLES = [
-  "Sport",
+  "Sports",
   "Dates",
   "Level & goal",
   "About you",
@@ -193,9 +194,17 @@ const SEND_TIMEOUT_MS = 20000;
  * form (FormSubmit's _subject) and by the "email us" mailto links, so emails
  * from either route arrive with the same subject.
  */
-function enquirySubject(sportId: string): string {
-  const sportName = sports.find((s) => s.id === sportId)?.name;
-  return sportName ? `New ESP enquiry — ${sportName}` : "New ESP enquiry";
+function enquirySubject(sportIds: string[]): string {
+  const names = sportIds.map((id) => sports.find((s) => s.id === id)?.name).filter(Boolean);
+  return names.length ? `New ESP enquiry — ${names.join(", ")}` : "New ESP enquiry";
+}
+
+/** Readable names of the chosen sports, e.g. "Skydiving, Scuba Diving". */
+function sportNamesFor(ids: string[]): string[] {
+  return ids
+    .map((id) => sports.find((s) => s.id === id))
+    .filter((s): s is (typeof sports)[number] => Boolean(s))
+    .map((s) => s.mapLabel ?? s.name);
 }
 
 function enquiryMailto(values: QuizState): string {
@@ -204,7 +213,7 @@ function enquiryMailto(values: QuizState): string {
     values.phone.trim() && `Phone: ${values.phone.trim()}`,
   ].filter(Boolean);
   const body = lines.length ? `&body=${encodeURIComponent(`${lines.join("\n")}\n\n`)}` : "";
-  return `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(enquirySubject(values.sport))}${body}`;
+  return `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(enquirySubject(values.sports))}${body}`;
 }
 
 function labelFor(
@@ -222,12 +231,11 @@ function labelFor(
 const NOT_APPLICABLE = "Not applicable (18 or over)";
 
 function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
-  const sport = sports.find((s) => s.id === values.sport);
-  const sportName = sport ? (sport.mapLabel ?? sport.name) : values.sport;
+  const sportName = sportNamesFor(values.sports).join(", ");
   const pageUrl = typeof window === "undefined" ? "" : window.location.href;
   const under18 = values.ageBand === UNDER_18;
   const base = {
-    _subject: (groupMode ? "[Group] " : "") + enquirySubject(values.sport),
+    _subject: (groupMode ? "[Group] " : "") + enquirySubject(values.sports),
     "Enquiry type": groupMode ? "Group" : "Individual",
     _replyto: values.email.trim(),
     _template: "table",
@@ -249,7 +257,7 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
         ? "Yes — confirmed a parent or guardian consents and will travel with them"
         : "No"
       : NOT_APPLICABLE,
-    Sport: sportName,
+    [values.sports.length > 1 ? "Sports" : "Sport"]: sportName,
     Level: labelFor(LEVELS, values.level),
     Goal: values.goal.trim() || "—",
     "What you're looking for": values.details.trim() || "—",
@@ -285,7 +293,7 @@ const chipActive = "border-accent bg-accent text-white shadow-md shadow-accent/2
 function isStepValid(step: number, values: QuizState, groupMode: boolean): boolean {
   switch (step) {
     case 1:
-      return Boolean(values.sport);
+      return values.sports.length > 0;
     case 2:
       // Dates are optional: continue with or without dates.
       return true;
@@ -436,7 +444,7 @@ export default function ContactForm() {
     const requested = new URLSearchParams(window.location.search).get("sport");
     if (requested && sports.some((s) => s.id === requested)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setValues((v) => (v.sport ? v : { ...v, sport: requested }));
+      setValues((v) => (v.sports.length ? v : { ...v, sports: [requested] }));
     }
     // /find-a-coach?sport=surfing&fee=experience-day#enquire (Bookings page offers) pre-selects the one-person
     // match fee in step 5. "fee" takes the same values as the fee chips: experience-day or become-qualified.
@@ -511,6 +519,14 @@ export default function ContactForm() {
   const guardianEmailInvalid =
     Boolean(touched.guardianEmail) && !isEmail(values.guardianEmail);
 
+  /** Step 1 multi-select: tapping a sport adds it; tapping it again removes it. */
+  const toggleSport = (id: string) => {
+    setValues((v) => ({
+      ...v,
+      sports: v.sports.includes(id) ? v.sports.filter((x) => x !== id) : [...v.sports, id],
+    }));
+  };
+
   const setField = <K extends keyof QuizState>(key: K, value: QuizState[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
   };
@@ -563,7 +579,7 @@ export default function ContactForm() {
       if (delivered && ref) {
         try {
           const params = new URLSearchParams(window.location.search);
-          const picked = sports.find((s) => s.id === values.sport);
+          const picked = sports.find((s) => s.id === values.sports[0]);
           const under18 = values.ageBand === UNDER_18;
           void fetch("/api/enquiry-intake", {
             method: "POST",
@@ -584,7 +600,7 @@ export default function ContactForm() {
               location: values.location.trim(),
               travel: labelFor(TRAVEL_OPTIONS, values.travel),
               level: labelFor(LEVELS, values.level),
-              notes: [values.goal.trim(), values.details.trim() ? `What you're looking for: ${values.details.trim()}` : "", values.healthNote.trim() ? `Injuries or conditions: ${values.healthNote.trim()}` : ""]
+              notes: [values.sports.length > 1 ? `Sports chosen: ${sportNamesFor(values.sports).join(", ")}` : "", values.goal.trim(), values.details.trim() ? `What you're looking for: ${values.details.trim()}` : "", values.healthNote.trim() ? `Injuries or conditions: ${values.healthNote.trim()}` : ""]
                 .filter(Boolean)
                 .join("\n"),
               ageBand: values.ageBand,
@@ -602,7 +618,7 @@ export default function ContactForm() {
       }
       if (delivered) {
         // Instant confirmation email to the student; never blocks the success message.
-        const picked = sports.find((s) => s.id === values.sport);
+        const picked = sports.find((s) => s.id === values.sports[0]);
         const sportName = picked ? (picked.mapLabel ?? picked.name) : "";
         void fetch("/api/autoreply", {
           method: "POST",
@@ -620,6 +636,7 @@ export default function ContactForm() {
             phone: values.phone,
             email: values.email,
             sport: sportName,
+            sports: sportNamesFor(values.sports).join(", "),
             location: values.location,
             travel: labelFor(TRAVEL_OPTIONS, values.travel),
             matchFee: feeLabelFor(values, groupMode),
@@ -641,12 +658,11 @@ export default function ContactForm() {
         // Send the student to Stripe Checkout; if that isn't possible, we email a payment link.
         // Any number of people (1 to 50) pays £19.99 per person:
         // the server checks the number of people and works out the amount from its own price list.
-        const picked = sports.find((s) => s.id === values.sport);
         const redirecting = await startPayment(checkoutFeeKey(values, groupMode), {
               name: values.name,
               email: values.email,
               phone: values.phone,
-              sport: picked ? (picked.mapLabel ?? picked.name) : "",
+              sport: sportNamesFor(values.sports).join(", "),
               ref: ref || undefined,
               people: groupMode ? parseGroupSize(values.groupSize) : undefined,
             });
@@ -806,26 +822,26 @@ export default function ContactForm() {
               <div className="min-h-[220px]">
                 {step === 1 && (
                   <fieldset>
-                    <legend className="mb-3 font-display text-xl font-bold text-[#1A1A1A]">
-                      Choose your sport
+                    <legend className="font-display text-xl font-bold text-[#1A1A1A]">
+                      Choose your sports
                     </legend>
+                    <p className="mb-3 mt-1 text-sm text-[#1A1A1A]/60">Pick one or more sports.</p>
                     <div
                       className="grid grid-cols-2 gap-2 sm:grid-cols-3"
-                      role="radiogroup"
-                      aria-label="Sport"
+                      role="group"
+                      aria-label="Sports"
                     >
                       {sports.map((s) => {
-                        const selected = values.sport === s.id;
+                        const selected = values.sports.includes(s.id);
                         return (
                           <button
                             key={s.id}
                             type="button"
-                            role="radio"
-                            aria-checked={selected}
-                            onClick={() => setField("sport", s.id)}
+                            aria-pressed={selected}
+                            onClick={() => toggleSport(s.id)}
                             className={`rounded-xl border px-3 py-3 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                               selected
-                                ? "border-accent bg-accent text-white"
+                                ? "border-[#0E2141] bg-[#0E2141] text-white"
                                 : "border-[#1A1A1A]/15 bg-white text-[#1A1A1A] hover:border-accent/50"
                             }`}
                           >
@@ -834,9 +850,32 @@ export default function ContactForm() {
                         );
                       })}
                     </div>
-                    <p aria-live="polite" className="mt-3 text-xs leading-snug text-[#1A1A1A]/70">
-                      {sports.find((s) => s.id === values.sport)?.notice ?? ""}
-                    </p>
+                    <div aria-live="polite" className="mt-3 text-xs leading-snug text-[#1A1A1A]/70">
+                      {values.sports.length > 0 && (
+                        <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-[#1A1A1A]">
+                          <span>
+                            <span className="font-semibold">
+                              {values.sports.length} {values.sports.length === 1 ? "sport" : "sports"} selected:
+                            </span>{" "}
+                            {sportNamesFor(values.sports).join(", ")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setField("sports", [])}
+                            className="text-xs font-semibold text-accent underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            Clear
+                          </button>
+                        </p>
+                      )}
+                      {sports
+                        .filter((s) => values.sports.includes(s.id) && s.notice)
+                        .map((s) => (
+                          <p key={s.id} className="mt-1">
+                            {s.notice}
+                          </p>
+                        ))}
+                    </div>
                   </fieldset>
                 )}
 
