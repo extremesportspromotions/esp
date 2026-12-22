@@ -8,7 +8,7 @@ import { paymentStatusLabel, startPayment } from "@/lib/payment";
 import { MATCH_FEE_PER_PERSON_PENCE, GROUP_SIZE_LIMIT, poundsFromPence } from "@/lib/matchFees";
 import BookingCalendar, { formatSelectedDates } from "@/components/BookingCalendar";
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 const LEVELS = [
   { value: "beginner", label: "Beginner" },
@@ -176,6 +176,7 @@ const initial: QuizState = {
 
 const STEP_TITLES = [
   "Sport",
+  "Dates",
   "Level & goal",
   "About you",
   "Location",
@@ -286,8 +287,11 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
     case 1:
       return Boolean(values.sport);
     case 2:
-      return Boolean(values.level);
+      // Dates are optional: continue with or without dates.
+      return true;
     case 3:
+      return Boolean(values.level);
+    case 4:
       return (
         Boolean(values.ageBand) &&
         (values.ageBand !== UNDER_18 ||
@@ -296,12 +300,12 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
             isUkPhone(values.guardianPhone) &&
             isEmail(values.guardianEmail)))
       );
-    case 4:
-      return Boolean(values.location.trim() && values.travel);
     case 5:
+      return Boolean(values.location.trim() && values.travel);
+    case 6:
       // Optional notepad: always fine to continue.
       return true;
-    case 6:
+    case 7:
       return (
         values.riskAck &&
         Boolean(values.name.trim()) &&
@@ -523,7 +527,7 @@ export default function ContactForm() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (sending) return;
-    if (!peopleValid || !isStepValid(3, values, groupMode) || !isStepValid(5, values, groupMode) || !isStepValid(6, values, groupMode)) {
+    if (!peopleValid || !isStepValid(4, values, groupMode) || !isStepValid(6, values, groupMode) || !isStepValid(7, values, groupMode)) {
       setEmailTouched(true);
       setTouched((t) => ({ ...t, name: true, phone: true }));
       return;
@@ -768,7 +772,6 @@ export default function ContactForm() {
                       : "£19.99 per person"}
                 </p>
               </div>
-              <BookingCalendar selected={values.dates} onChange={(dates) => setField("dates", dates)} />
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <p
@@ -838,6 +841,15 @@ export default function ContactForm() {
                 )}
 
                 {step === 2 && (
+                  <div className="space-y-4">
+                    <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
+                      Choose your dates
+                    </h3>
+                    <BookingCalendar selected={values.dates} onChange={(dates) => setField("dates", dates)} />
+                  </div>
+                )}
+
+                {step === 3 && (
                   <div className="space-y-5">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
@@ -878,7 +890,7 @@ export default function ContactForm() {
                   </div>
                 )}
 
-                {step === 3 && (
+                {step === 4 && (
                   <div className="space-y-5">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
@@ -1022,7 +1034,7 @@ export default function ContactForm() {
                   </div>
                 )}
 
-                {step === 4 && (
+                {step === 5 && (
                   <div className="space-y-5">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
@@ -1067,7 +1079,7 @@ export default function ContactForm() {
                   </div>
                 )}
 
-                {step === 5 && (
+                {step === 6 && (
                   <div className="space-y-4">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
@@ -1093,7 +1105,7 @@ export default function ContactForm() {
                   </div>
                 )}
 
-                {step === 6 && (
+                {step === 7 && (
                   <div className="space-y-5">
                     <div>
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
