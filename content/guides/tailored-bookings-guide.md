@@ -23,7 +23,7 @@ Not every booking fits a single standard session. If you want to combine more th
 
 ## How tailored bookings work
 
-1. **Tell us what you have in mind.** Use the [tailored booking page](/tailored-bookings) to share the sports you want to include, your group size, preferred dates, UK region and goals.
+1. **Tell us what you have in mind.** Use the [booking form](/#enquire) to share the sports you want to include, the number of people, your dates, UK region and goals.
 2. **We research and vet the coaches.** Just like our standard bookings, we only work with qualified UK coaches and centres, checking their qualifications, insurance and references before recommending them.
 3. **You receive a clear plan and quote.** We come back to you with a proposed itinerary and our matching fee quote before you commit to anything.
 4. **Book and train directly.** Once you approve the plan, we introduce you to the vetted coaches or clubs, and you agree and pay their training charges directly.
@@ -47,4 +47,4 @@ To help us put together an accurate plan quickly, have a rough idea of:
 > [!SAFETY]
 > Every sport we arrange runs under the club or coach's own safety rules and medical requirements. Wingsuit flying and BASE jumping are never beginner bookings and require the relevant skydiving qualifications first.
 
-Ready to plan your trip? [Start a tailored booking](/tailored-bookings), or for a single standard sport use the [main booking enquiry form](/#enquire).
+Ready to plan your trip? [Book now](/#enquire).

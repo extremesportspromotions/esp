@@ -7,6 +7,7 @@ import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
 import { paymentStatusLabel, startPayment, REFUND_LINE, FEE_COVERS } from "@/lib/payment";
 import { MATCH_FEE_PRICES, MATCH_FEE_PER_PERSON_PENCE, GROUP_SIZE_LIMIT, poundsFromPence } from "@/lib/matchFees";
 import PaymentStep from "@/components/PaymentStep";
+import BookingCalendar, { formatSelectedDates } from "@/components/BookingCalendar";
 
 const TOTAL_STEPS = 6;
 
@@ -75,13 +76,6 @@ const CORPORATE_MATCH_FEES = [
 ] as const;
 
 
-const DAY_OPTIONS = [
-  { value: "1", label: "1" },
-  { value: "2", label: "2" },
-  { value: "3", label: "3" },
-  { value: "4", label: "4" },
-  { value: "5", label: "5" },
-] as const;
 
 /** /?type=group#enquire, plus aliases from the Group bookings page and older links. */
 const GROUP_ENQUIRY_TYPES = new Set(["group", "team", "company", "corporate"]);
@@ -144,7 +138,8 @@ type QuizState = {
   matchFee: string;
   groupSize: string;
   organisation: string;
-  days: string;
+  /** Dates tapped on the booking calendar, as "YYYY-MM-DD" (Matthew, 22 Dec 2026). The number of days is the count. */
+  dates: string[];
   riskAck: boolean;
   guardianConsent: boolean;
   guardianName: string;
@@ -168,7 +163,7 @@ const initial: QuizState = {
   // "Number of people" box at the top of the form (Matthew, 16 Dec 2026). 1 = individual questions, 2+ = group questions.
   groupSize: "1",
   organisation: "",
-  days: "",
+  dates: [],
   riskAck: false,
   guardianConsent: false,
   guardianName: "",
@@ -260,6 +255,8 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     "Injuries or conditions": values.healthNote.trim() || "—",
     "Town / city": values.location.trim(),
     "How far they will travel": labelFor(TRAVEL_OPTIONS, values.travel),
+    "Dates": values.dates.length ? formatSelectedDates(values.dates) : "Not chosen",
+    "Number of days": values.dates.length ? String(values.dates.length) : "Not chosen",
     "Match fee band": feeLabelFor(values, groupMode),
     "Group size": groupMode && values.groupSize.trim() ? values.groupSize.trim() : "",
     Payment: paymentStatusLabel(),
@@ -271,7 +268,6 @@ function buildPayload(values: QuizState, honey: string, groupMode: boolean) {
     ...base,
     "Who's booking": labelFor(CORPORATE_MATCH_FEES, values.matchFee),
     "Organisation name": values.organisation.trim(),
-    "Number of days": values.days.trim(),
     "Match fee": parseGroupSize(values.groupSize) >= 1 ? groupTotalLine(parseGroupSize(values.groupSize)) : "£19.99 per person",
   };
 }
@@ -306,8 +302,6 @@ function isStepValid(step: number, values: QuizState, groupMode: boolean): boole
       if (groupMode) {
         return (
           Boolean(values.organisation.trim()) &&
-          Boolean(values.days) &&
-          DAY_OPTIONS.some((d) => d.value === values.days) &&
           parseGroupSize(values.groupSize) >= 1 &&
           Boolean(resolvedFeeBand(values, true))
         );
@@ -498,7 +492,7 @@ export default function ContactForm() {
       const nowGroup = parseGroupSize(raw) >= 2;
       if (nowGroup && !wasGroup && PRIVATE_FEE_VALUES.has(v.matchFee)) return { ...v, groupSize: raw, matchFee: "" };
       if (!nowGroup && wasGroup && (v.matchFee === "corporate-teams" || v.matchFee === "corporate-company")) {
-        return { ...v, groupSize: raw, matchFee: "", organisation: "", days: "" };
+        return { ...v, groupSize: raw, matchFee: "", organisation: "" };
       }
       return { ...v, groupSize: raw };
     });
@@ -588,7 +582,7 @@ export default function ContactForm() {
               groupSize: groupMode ? values.groupSize.trim() : "",
               organisation: groupMode ? values.organisation.trim() : "",
               booker: groupMode ? labelFor(CORPORATE_MATCH_FEES, values.matchFee) : "",
-              days: groupMode ? values.days.trim() : "",
+              days: values.dates.length ? String(values.dates.length) : "",
               location: values.location.trim(),
               travel: labelFor(TRAVEL_OPTIONS, values.travel),
               level: labelFor(LEVELS, values.level),
@@ -638,7 +632,7 @@ export default function ContactForm() {
             booker: groupMode ? labelFor(CORPORATE_MATCH_FEES, values.matchFee) : "",
             organisation: groupMode ? values.organisation.trim() : "",
             groupSize: groupMode ? values.groupSize.trim() : "",
-            days: groupMode ? values.days.trim() : "",
+            days: values.dates.length ? String(values.dates.length) : "",
             _honey: honey,
           }),
           keepalive: true,
@@ -795,6 +789,7 @@ export default function ContactForm() {
                       : "£19.99 per person"}
                 </p>
               </div>
+              <BookingCalendar selected={values.dates} onChange={(dates) => setField("dates", dates)} />
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <p
@@ -833,7 +828,7 @@ export default function ContactForm() {
                       Which sport?
                     </legend>
                     <p className="mb-4 text-sm text-[#1A1A1A]/60">
-                      Pick the sport you want to train in. Related activities sit under the closest sport, for example skiing under snowboarding and indoor skydiving under skydiving.
+                      Pick the sport you want to train in. Related activities sit under the closest sport, for example skiing under snowboarding.
                     </p>
                     <div data-step1-refund className="mb-4 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-[#1A1A1A]/80">
                       <p className="font-semibold text-[#1A1A1A]">{REFUND_LINE}</p>
@@ -1149,13 +1144,6 @@ export default function ContactForm() {
                             className={fieldClass}
                           />
                         </div>
-                        <ChipGroup
-                          legend="Number of days"
-                          name="days"
-                          options={DAY_OPTIONS}
-                          value={values.days}
-                          onChange={(v) => setField("days", v)}
-                        />
                         <div>
                           <p className="text-sm font-semibold text-[#1A1A1A]">
                             {parseGroupSize(values.groupSize) >= 1

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
-import TailoredBookingForm from "@/components/TailoredBookingForm";
 
 const title = "Tailored Bookings | Extreme Sports Promotions";
 const description =
@@ -35,16 +34,16 @@ export default function TailoredBookingsPage() {
                 Tailored Bookings
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-                Want to combine Land, Sea and Air sports, organise a weekend or multi-day trip, or plan a corporate
-                team day? Tell us what you have in mind and we&apos;ll build the plan with vetted UK coaches.
+                A tailored booking service for multi-sport days, weekends, longer packages and corporate team days,
+                built with vetted UK coaches.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href="#tailored-enquiry"
+                <Link
+                  href="/#enquire"
                   className="inline-flex h-11 items-center justify-center rounded-lg bg-white px-6 text-sm font-semibold text-[#0E2141] transition hover:bg-[#F7F7F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Request a quote
-                </a>
+                  Book now
+                </Link>
                 <Link
                   href="/guides/tailored-bookings-guide"
                   className="inline-flex h-11 items-center justify-center rounded-lg border border-white/30 px-6 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -98,14 +97,24 @@ export default function TailoredBookingsPage() {
             </div>
           </section>
 
-          <TailoredBookingForm />
-
-          <p className="text-sm text-[#1A1A1A]/70">
-            Looking for a single standard sport instead?{" "}
-            <Link href="/#enquire" className="font-semibold text-[#0E2141] underline underline-offset-4">
-              Use the standard booking form (£19.99 per person) →
+          <section
+            aria-labelledby="tailored-how-heading"
+            className="rounded-2xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-5 sm:p-8"
+          >
+            <h2 id="tailored-how-heading" className="text-2xl font-bold tracking-tight text-[#1A1A1A] sm:text-3xl">
+              How to book
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#1A1A1A]/75">
+              Use our booking form. Enter the number of people, tap your dates on the calendar and tell us what you
+              have in mind in the goal box.
+            </p>
+            <Link
+              href="/#enquire"
+              className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-[#0E2141] px-6 text-sm font-semibold text-white transition hover:bg-[#1B3A6B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]"
+            >
+              Book now
             </Link>
-          </p>
+          </section>
         </div>
       </main>
       <Footer />
