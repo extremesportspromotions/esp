@@ -7,6 +7,7 @@ import GuidesHeader from "@/components/guides/GuidesHeader";
 import GuideCard from "@/components/guides/GuideCard";
 import GuidesComingSoon from "@/components/guides/GuidesComingSoon";
 import GuideNextSteps from "@/components/guides/GuideNextSteps";
+import SportPriceGuide from "@/components/guides/SportPriceGuide";
 import { getGuidesBySport } from "@/lib/guides";
 import { sports } from "@/data/sports";
 import { getSport } from "@/data/guides-meta";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/guides/sport/[spo
   const sport = getSport(id);
   if (!sport) return {};
   const title = `${sport.name} guides`;
-  const description = `How-tos, safety advice and getting-started guides for ${sport.name.toLowerCase()} in the UK. ${sport.description}`;
+  const description = `How-tos, safety advice, typical UK prices and getting-started guides for ${sport.name.toLowerCase()} in the UK. ${sport.description}`;
   return {
     title: `${title} | ESP Guides`,
     description,
@@ -60,7 +61,8 @@ export default async function SportGuidesPage({ params }: PageProps<"/guides/spo
             </Link>
           </nav>
         </GuidesHeader>
-        <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <SportPriceGuide sport={sport.id} sportName={sport.name} />
           {guides.length > 0 ? (
             <section aria-labelledby="sport-guides-heading">
               <div className="mb-6 flex items-baseline justify-between gap-3">

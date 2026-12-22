@@ -32,8 +32,7 @@ You pay the match fee up front, when you enquire. The coach or club then bills t
 
 ESP match fee:
 
-- Experience day, one person, one day: **£19.99 per person**
-- Training, one person, one course: **£19.99 per person**
+- Standard coach matching (individual or group): **£19.99 per person**
 
 Weekend bookings and longer packages are quoted on request.
 

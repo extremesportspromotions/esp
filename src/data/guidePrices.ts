@@ -54,6 +54,9 @@ export const GUIDE_PRICES: Record<string, GuidePriceRow[]> = {
     { label: "Become qualified", text: "Typical UK price: £1,400 to £1,900 (AFF + A licence; British Skydiving membership extra)" },
     { label: "Per coached jump", text: "Typical UK price: £40 to £80 a coached jump" },
   ],
+  "wind-tunnel": [
+    { label: "Tunnel taster (two flights)", text: "Typical UK price: £64 to £90 per person (depends on package, location and time)" },
+  ],
   "motocross": [
     { label: "Experience day", text: "Typical UK price: £189 to £350 per person (bike and kit included)" },
     { label: "Become qualified", text: "Typical UK price: £425 to £560 (one-to-one development day)" },

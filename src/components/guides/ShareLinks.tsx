@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FacebookIcon, XIcon } from "@/components/SocialIcons";
 
 const btn =
-  "inline-flex h-10 items-center gap-2 rounded-full border border-[#1A1A1A]/15 bg-[#1A1A1A]/5 px-4 text-sm font-semibold text-[#1A1A1A]/85 transition hover:border-accent hover:text-[#1A1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex h-10 items-center gap-2 rounded-lg border border-[#1A1A1A]/15 bg-[#F7F7F7] px-4 text-sm font-semibold text-[#1A1A1A]/85 transition hover:border-[#0E2141] hover:text-[#0E2141] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]";
 
-export default function ShareLinks({ url, title }: { url: string; title: string }) {
+export default function ShareLinks({ url }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
-  const enc = encodeURIComponent;
 
   async function copy() {
     try {
@@ -28,25 +26,6 @@ export default function ShareLinks({ url, title }: { url: string; title: string 
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="mr-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]/55">Share</span>
-      <a
-        className={btn}
-        href={`https://x.com/intent/post?text=${enc(title)}&url=${enc(url)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on X (opens in a new tab)"
-      >
-        <XIcon width={16} height={16} />X
-      </a>
-      <a
-        className={btn}
-        href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on Facebook (opens in a new tab)"
-      >
-        <FacebookIcon width={16} height={16} />
-        Facebook
-      </a>
       <button type="button" onClick={copy} className={btn}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
           <path

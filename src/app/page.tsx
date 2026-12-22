@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <TopBar active="bookings" />
-      <main id="main" className="flex-1 bg-white">
+      <main id="main" className="flex-1 overflow-x-clip bg-white">
         {/* Title shot: the same video carousel as the top of /find-a-coach (Matthew, 16 Dec 2026).
             The old photo header wording is kept for screen readers only, because it would clash
             with the carousel's own sport titles. */}

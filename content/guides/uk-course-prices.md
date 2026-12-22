@@ -48,11 +48,15 @@ On this page, "Become qualified" is a shorthand for the typical next course or a
 - **Become qualified:** Typical UK price: £595 to £850 (BWSW Level 1 and 2, extras included)
 - **Hourly:** Typical UK price: £70 to £165 an hour (coached cable time)
 
-## [Skydiving and indoor skydiving](https://www.extremesportspromotions.com/guides/first-tandem-skydive-uk)
+## [Skydiving](https://www.extremesportspromotions.com/guides/first-tandem-skydive-uk)
 
 - **Experience day:** Typical UK price: £189 to £349 per person (video extra)
 - **Become qualified:** Typical UK price: £1,400 to £1,900 (AFF + A licence; British Skydiving membership extra)
 - **Per coached jump:** Typical UK price: £40 to £80 a coached jump
+
+## [Indoor skydiving (wind tunnel)](https://www.extremesportspromotions.com/guides/indoor-skydiving-wind-tunnel-uk)
+
+- **Tunnel taster (two flights):** Typical UK price: £64 to £90 per person (depends on package, location and time)
 
 ## [Motocross](https://www.extremesportspromotions.com/guides/motocross-for-beginners-uk)
 
@@ -116,8 +120,7 @@ You pay these prices to the club or coach. Our match fee is separate and paid on
 
 ## Our match fee
 
-- Experience day, one person, one day: **£19.99 per person**
-- Training, one person, one course: **£19.99 per person**
+- Standard coach matching (individual or group): **£19.99 per person**
 
 Weekend bookings and longer packages are quoted on request.
 

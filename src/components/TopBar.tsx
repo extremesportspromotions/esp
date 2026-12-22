@@ -2,35 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { FacebookIcon, TikTokIcon, XIcon, YouTubeIcon } from "./SocialIcons";
-// When Matthew sends a real Instagram link, add it from SocialIcons.
-// Do not invent handles.
 
-const socials = [
-  {
-    name: "X",
-    href: "https://x.com/ExtremeSpowke",
-    Icon: XIcon,
-  },
-  {
-    name: "Facebook",
-    // Resolved from share link https://www.facebook.com/share/1HNKKCfu5x/
-    href: "https://www.facebook.com/people/Extreme-Sports-Promotions/61594253231487/",
-    Icon: FacebookIcon,
-  },
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@esp8852",
-    Icon: TikTokIcon,
-  },
-  {
-    name: "YouTube",
-    href: "https://youtube.com/@extremesportspromotions",
-    Icon: YouTubeIcon,
-  },
-] as const;
-
-// Absolute paths (/find-a-coach#…) so the links also work from sub-pages such as /guides.
+// Absolute paths so the links also work from sub-pages such as /guides.
 const pageLinks = [
   { label: "Bookings", href: "/", key: "bookings" },
   { label: "Guides", href: "/guides", key: "guides" },
@@ -41,7 +14,7 @@ const pageLinks = [
 type TopBarProps = {
   /** Highlights the current section in the nav */
   active?: (typeof pageLinks)[number]["key"];
-  /** Corporate restyle (preview): plain sans wordmark, square menu button, white menu text. Logo unchanged apart from the stag removal. */
+  /** Corporate restyle: plain sans wordmark, square menu button, white menu text. */
   corporate?: boolean;
 };
 
@@ -86,31 +59,10 @@ function NavLinks({
   );
 }
 
-function SocialLinks({ compact, corporate }: { compact?: boolean; corporate?: boolean }) {
-  return (
-    <nav aria-label="Social media" className="flex items-center gap-0.5 sm:gap-1">
-      {socials.map(({ name, href, Icon }) => (
-        <a
-          key={name}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={name}
-          className={`inline-flex items-center justify-center ${corporate ? "rounded-md text-white/85 hover:text-white focus-visible:outline-white" : "rounded-full text-[#FFFFFF]/80 hover:text-white focus-visible:outline-white"} transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-            compact ? "h-8 w-8" : "h-9 w-9"
-          }`}
-        >
-          <Icon />
-        </a>
-      ))}
-    </nav>
-  );
-}
-
 /**
- * Solid navy top bar with the "ESP / EXTREME SPORTS PROMOTIONS" text logo (stag removed, Matthew 16 Dec 2026).
+ * Solid navy top bar with the "ESP / EXTREME SPORTS PROMOTIONS" text logo.
  * Phone and computer: hamburger opens a stacked panel of every primary link.
- * Social icons stay in the top row beside the hamburger, so the bar is one tidy row.
+ * Social media links removed (Matthew, 22 Dec 2026).
  */
 export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
   const [open, setOpen] = useState(false);
@@ -135,7 +87,6 @@ export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
       setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    // Defer so the opening click does not immediately close the panel.
     const timer = window.setTimeout(() => {
       document.addEventListener("mousedown", onPointer);
       document.addEventListener("touchstart", onPointer);
@@ -154,7 +105,7 @@ export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
         <Link
           href="/"
           aria-label="Extreme Sports Promotions home"
-          className={`flex min-w-0 shrink-0 items-center focus-visible:outline focus-visible:outline-2 ${corporate ? "focus-visible:outline-white" : "focus-visible:outline-white"}`}
+          className="flex min-w-0 shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           <span className="flex flex-col leading-none">
             <span className={corporate ? "text-[1.75rem] font-bold tracking-[0.04em] text-white sm:text-[1.9rem]" : "font-serif text-[1.7rem] font-semibold tracking-[0.08em] text-[#C9A96A]"}>
@@ -167,19 +118,11 @@ export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
           </span>
         </Link>
 
-        {/* Desktop primary links — own flex region so socials never sit on top */}
-        <nav
-          aria-label="Primary"
-          className="hidden"
-        >
+        <nav aria-label="Primary" className="hidden">
           <NavLinks active={active} corporate={corporate} />
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          {/* Socials stay in the top row, next to the hamburger, on phone and computer */}
-          <div>
-            <SocialLinks compact corporate={corporate} />
-          </div>
           <button
             ref={buttonRef}
             type="button"
@@ -191,30 +134,17 @@ export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
           >
             {open ? (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="M6 6l12 12M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             ) : (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             )}
           </button>
         </div>
       </div>
 
-      {/* Second social row removed: socials now sit in the top row on every screen */}
-
-      {/* Phone menu panel */}
       {open && (
         <nav
           ref={panelRef}

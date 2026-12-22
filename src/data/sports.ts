@@ -87,12 +87,22 @@ export const sports: Sport[] = [
     guide: "/guides/first-tandem-skydive-uk",
     video: "/carousel-clips/carousel-06-skydiving-v2.mp4",
     name: "Skydiving",
-    mapLabel: "Skydiving & indoor skydiving",
     description:
-      "Start in an indoor wind tunnel or jump from a plane, with licensed instructors who teach body flight, canopy control and safe progression.",
+      "Jump from a plane with British Skydiving instructors who teach tandem jumps, body flight, canopy control and safe progression.",
     image:
       "https://images.unsplash.com/photo-1474623809196-26c1d33457cc?auto=format&fit=crop&w=2000&q=80",
     alt: "Four skydivers freefalling in formation high above the countryside",
+  },
+  {
+    id: "wind-tunnel",
+    carousel: false,
+    guide: "/guides/indoor-skydiving-wind-tunnel-uk",
+    name: "Wind Tunnel",
+    mapLabel: "Indoor Skydiving (Wind Tunnel)",
+    description:
+      "Fly on a vertical column of air inside an indoor wind tunnel with IBA-qualified instructors — the feeling of freefall with no aircraft and no parachute.",
+    image: "/sports/wind-tunnel.jpg",
+    alt: "Flyer floating horizontally inside a glass-walled indoor vertical wind tunnel with an instructor",
   },
   {
     id: "motocross",

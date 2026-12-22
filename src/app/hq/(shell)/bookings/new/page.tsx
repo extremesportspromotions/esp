@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewBooking() {
   await requireOwner();
   if (!dbConfigured()) notFound();
-  const fees = Object.entries(MATCH_FEE_PRICES).map(([id, f]) => ({ id, label: `${f.name} – ${pounds(f.pence)}`.replace(" (£99) – £99", " – £99").replace(" (£99), ", ", ") }));
+  const fees = Object.entries(MATCH_FEE_PRICES).map(([id, f]) => ({ id, label: `${f.name} – ${pounds(f.pence)}` }));
   return (
     <div className="space-y-4">
       <Link href="/hq#s1-inbox" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">

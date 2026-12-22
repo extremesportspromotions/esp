@@ -31,10 +31,9 @@ export const TERMS: LegalDoc = {
     {
       h: "The match fee",
       body: [
-        "You pay a one-off match fee when you send your enquiry. The fee depends on what you are looking for:",
+        "You pay a one-off match fee when you send your enquiry:",
         [
-          "Experience day, one person, one day: £19.99 per person",
-          "Training, one person, one course: £19.99 per person",
+          "Standard coach matching (individual or group): £19.99 per person",
         ],
         "Company bookings can have one named contact and an invoice for your accounts, at the same rate. Weekend bookings and longer packages are quoted on request.",
         "Your training is a separate agreement between you and the coach or club, on their terms, and they bill you for it directly. The match fee is paid to ESP on top of that.",

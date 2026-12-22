@@ -6,12 +6,14 @@ import GuidesBrowser from "@/components/guides/GuidesBrowser";
 import { getAllGuides } from "@/lib/guides";
 import { sports } from "@/data/sports";
 import HubTiles from "@/components/guides/HubTiles";
-import { getHubSummaries, COURSE_PRICES_SLUG, COMPETITIONS_SLUG } from "@/lib/hubs";
+import { getHubSummaries, COURSE_PRICES_SLUG, COMPETITIONS_SLUG, QUALIFICATIONS_SLUG } from "@/lib/hubs";
 import PricesGuideCard from "@/components/guides/PricesGuideCard";
+
+const TAILORED_GUIDE_SLUG = "tailored-bookings-guide";
 
 const title = "ESP Guides — learn extreme sports the right way";
 const description =
-  "Practical how-tos, safety advice and first-timer guides for 16 extreme sports in the UK, from skydiving and paragliding to scuba diving and surfing.";
+  "Practical how-tos, typical UK prices, safety advice and first-timer guides for extreme sports in the UK, from skydiving and wind tunnel flying to scuba diving and surfing.";
 
 export const metadata: Metadata = {
   title: `${title} | Extreme Sports Promotions`,
@@ -34,10 +36,12 @@ export default function GuidesIndexPage() {
   const guides = getAllGuides();
   const hubs = getHubSummaries();
   const prices = guides.find((g) => g.slug === COURSE_PRICES_SLUG);
-  // Latest is for other published pieces such as competitions news and reviews.
-  // Do not repeat numbered hub steps, and do not pull in the reference pages
-  // (prices, governing bodies, qualifications, coach matching).
-  const latestGuides = guides.filter((g) => g.slug === COMPETITIONS_SLUG);
+  // Latest guides includes British competitions 2027, UK qualifications by sport, and Tailored bookings guide (Matthew, 22 Dec 2026).
+  const latestOrder = [COMPETITIONS_SLUG, QUALIFICATIONS_SLUG, TAILORED_GUIDE_SLUG];
+  const latestGuides = latestOrder
+    .map((slug) => guides.find((g) => g.slug === slug))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
   return (
     <>
       <TopBar active="guides" />
@@ -47,7 +51,7 @@ export default function GuidesIndexPage() {
           title="ESP Guides"
           tagline="Learn extreme sports the right way — properly taught, safely progressed, right here in the UK."
           image={{ src: "/sports/paragliding.jpg", alt: "Paraglider over a mountain valley" }}
-          intro={`Straight-talking guides to getting started, staying safe and choosing the right instruction: ${sports.length} sports, plus how matching works. No hype, no shortcuts — just what you need to know before your first session.`}
+          intro={`Straight-talking guides to getting started, typical UK prices, staying safe and choosing the right instruction across ${sports.length} sports, plus tailored bookings and how matching works.`}
         />
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {prices ? <PricesGuideCard guide={prices} /> : null}

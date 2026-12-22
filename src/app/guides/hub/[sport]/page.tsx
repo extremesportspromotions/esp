@@ -5,6 +5,7 @@ import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import GuidesHeader from "@/components/guides/GuidesHeader";
 import HeroCredit from "@/components/guides/HeroCredit";
+import SportPriceGuide from "@/components/guides/SportPriceGuide";
 import { getHub, getHubSports } from "@/lib/hubs";
 import { absoluteUrl } from "@/lib/site";
 
@@ -95,6 +96,7 @@ export default async function SportHubPage({ params }: PageProps<"/guides/hub/[s
         ) : null}
 
         <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <SportPriceGuide sport={hub.sport} sportName={hub.sportName} />
           <section aria-labelledby="quick-links-heading">
             <h2 id="quick-links-heading" className="font-display mb-5 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
               Quick links
