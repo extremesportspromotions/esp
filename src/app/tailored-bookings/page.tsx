@@ -34,8 +34,8 @@ export default function TailoredBookingsPage() {
                 Tailored Bookings
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-                A tailored booking service for multi-sport days, weekends, longer packages and corporate team days,
-                built with vetted UK coaches.
+                Corporate, groups, team building, family, friends or rivalry: we tailor your adventures especially
+                for you.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
