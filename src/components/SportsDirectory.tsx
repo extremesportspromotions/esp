@@ -86,6 +86,14 @@ export default function SportsDirectory() {
   );
 }
 
+/**
+ * Gentle auto-glide for the Land, Sea and Air carousels (Matthew, 22 Dec 2026).
+ * The track holds a second, hidden copy of the cards so the glide loops seamlessly.
+ * Auto-glide is switched off when the visitor prefers reduced motion.
+ */
+const AUTO_SPEED_PX_PER_SEC = 30;
+const RESUME_DELAY_MS = 2800;
+
 function CategoryCarousel({
   id,
   title,
@@ -102,13 +110,44 @@ function CategoryCarousel({
   const trackRef = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [autoGliding, setAutoGliding] = useState(false);
+  const looped = !reducedMotion;
+
+  // Shared with the auto-glide effect.
+  const holdRef = useRef<() => void>(() => {});
+  const releaseRef = useRef<() => void>(() => {});
+  const interactingRef = useRef(false);
+
+  /** Distance from the first real card to its copy (one full loop). */
+  const loopWidth = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || !looped) return 0;
+    const items = el.querySelectorAll<HTMLElement>(":scope > li");
+    if (items.length < cards.length * 2) return 0;
+    return items[cards.length].offsetLeft - items[0].offsetLeft;
+  }, [cards.length, looped]);
+
+  /** Keep the scroll position inside the first copy so the loop never runs out. */
+  const normalise = useCallback(() => {
+    const el = trackRef.current;
+    const loop = loopWidth();
+    if (!el || loop <= 0) return;
+    if (el.scrollLeft >= loop) el.scrollLeft -= loop;
+  }, [loopWidth]);
 
   const sync = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
+    if (looped) {
+      // The loop has no ends, so both arrows always work.
+      setCanPrev(true);
+      setCanNext(true);
+      return;
+    }
     setCanPrev(el.scrollLeft > 4);
     setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
+  }, [looped]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -122,16 +161,190 @@ function CategoryCarousel({
     };
   }, [sync]);
 
+  // Reduced motion preference (live, in case the visitor changes it).
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Auto-glide loop.
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || reducedMotion) {
+      setAutoGliding(false);
+      return;
+    }
+
+    let raf = 0;
+    let last = performance.now();
+    let pos = el.scrollLeft;
+    let gliding = false;
+    let resumeTimer: number | undefined;
+    const holds = new Set<string>();
+
+    const startGlide = () => {
+      if (holds.size > 0 || interactingRef.current || gliding) return;
+      pos = el.scrollLeft;
+      last = performance.now();
+      gliding = true;
+      // Remove snap straight away (before React re-renders) so it cannot pull the glide back.
+      el.classList.remove("snap-x", "snap-mandatory");
+      setAutoGliding(true);
+    };
+
+    const stopGlide = () => {
+      if (!gliding) return;
+      gliding = false;
+      el.classList.add("snap-x", "snap-mandatory");
+      setAutoGliding(false);
+    };
+
+    holdRef.current = () => {
+      window.clearTimeout(resumeTimer);
+      stopGlide();
+    };
+    releaseRef.current = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(startGlide, RESUME_DELAY_MS);
+    };
+
+    // Follow hand scrolling while the glide is paused.
+    const onScroll = () => {
+      if (!gliding) pos = el.scrollLeft;
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+
+    // Only glide while the carousel is on screen.
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        if (visible) {
+          holds.delete("offscreen");
+          if (holds.size === 0 && !gliding) {
+            window.clearTimeout(resumeTimer);
+            resumeTimer = window.setTimeout(startGlide, 600);
+          }
+        } else {
+          holds.add("offscreen");
+          window.clearTimeout(resumeTimer);
+          stopGlide();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (!gliding) return;
+      const loop = loopWidth();
+      if (loop <= 0) return;
+      pos += AUTO_SPEED_PX_PER_SEC * dt;
+      if (pos >= loop) pos -= loop;
+      el.scrollLeft = pos;
+    };
+    raf = requestAnimationFrame(tick);
+    resumeTimer = window.setTimeout(startGlide, 800);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(resumeTimer);
+      el.removeEventListener("scroll", onScroll);
+      io.disconnect();
+      holdRef.current = () => {};
+      releaseRef.current = () => {};
+    };
+  }, [reducedMotion, loopWidth]);
+
+  // Pause while the visitor touches, drags, hovers or uses the keyboard inside this carousel.
+  const reasonsRef = useRef({ pointer: false, hover: false, focus: false });
+  const syncInteraction = () => {
+    const r = reasonsRef.current;
+    const active = r.pointer || r.hover || r.focus;
+    const was = interactingRef.current;
+    interactingRef.current = active;
+    if (active) holdRef.current();
+    else if (was) releaseRef.current();
+  };
+  const setReason = (key: "pointer" | "hover" | "focus", value: boolean) => {
+    reasonsRef.current[key] = value;
+    syncInteraction();
+  };
+
+  const interactionProps = {
+    onPointerDown: () => setReason("pointer", true),
+    onPointerUp: () => setReason("pointer", false),
+    onPointerCancel: () => setReason("pointer", false),
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType === "mouse") setReason("hover", true);
+    },
+    onPointerLeave: (e: React.PointerEvent) => {
+      if (e.pointerType === "mouse") {
+        setReason("pointer", false);
+        setReason("hover", false);
+      }
+    },
+    onFocus: (e: React.FocusEvent) => {
+      // Keyboard focus pauses; a mouse or tap click on an arrow should not pause for good.
+      const t = e.target as HTMLElement;
+      if (t.matches?.(":focus-visible")) setReason("focus", true);
+    },
+    onBlur: (e: React.FocusEvent) => {
+      const next = e.relatedTarget as Node | null;
+      if (!next || !e.currentTarget.contains(next)) setReason("focus", false);
+    },
+  };
+
+  /** After a manual move settles, quietly jump back one loop if we are in the copied cards. */
+  const settleWrap = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || !looped) return;
+    let lastLeft = el.scrollLeft;
+    let still = 0;
+    const check = () => {
+      if (interactingRef.current) {
+        window.setTimeout(check, 150);
+        return;
+      }
+      const left = el.scrollLeft;
+      if (Math.abs(left - lastLeft) < 0.5) still += 1;
+      else still = 0;
+      lastLeft = left;
+      if (still >= 2) {
+        normalise();
+        return;
+      }
+      window.setTimeout(check, 120);
+    };
+    window.setTimeout(check, 120);
+  }, [looped, normalise]);
+
   function scrollByCard(dir: -1 | 1) {
     const el = trackRef.current;
     if (!el) return;
     const firstItem = el.querySelector("li");
     const step = firstItem ? firstItem.getBoundingClientRect().width + 16 : el.clientWidth * 0.8;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    holdRef.current();
+    const loop = loopWidth();
+    if (loop > 0 && dir === -1 && el.scrollLeft < step - 4) {
+      // Going back from the start: jump forward one (identical) loop, then glide back.
+      el.scrollLeft += loop;
+    }
+    el.scrollBy({ left: dir * step, behavior: reducedMotion ? "auto" : "smooth" });
+    settleWrap();
+    releaseRef.current();
   }
 
+  // Snap points would fight the slow glide on phones, so snap only while the glide is paused.
+  const snapClasses = autoGliding ? "" : "snap-x snap-mandatory";
+
   return (
-    <section aria-labelledby={`category-${id}-heading`}>
+    <section aria-labelledby={`category-${id}-heading`} data-carousel={id} {...interactionProps}>
       <div className="mb-4 flex items-end justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-baseline gap-2.5">
@@ -178,24 +391,31 @@ function CategoryCarousel({
         <ul
           ref={trackRef}
           aria-label={`${title} sports`}
-          className="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-3 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:scroll-px-8 sm:gap-5 sm:px-8 lg:scroll-px-10 lg:px-10"
+          data-carousel-track={id}
+          className={`flex ${snapClasses} scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-3 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:scroll-px-8 sm:gap-5 sm:px-8 lg:scroll-px-10 lg:px-10`}
         >
           {cards.map((c, i) => (
             <SportCard key={c.id} card={c} eager={eagerFirst && i < 2} />
           ))}
+          {looped &&
+            cards.map((c) => <SportCard key={`loop-${c.id}`} card={c} eager={false} clone />)}
         </ul>
       </div>
     </section>
   );
 }
 
-function SportCard({ card, eager }: { card: DirectoryCard; eager: boolean }) {
+function SportCard({ card, eager, clone = false }: { card: DirectoryCard; eager: boolean; clone?: boolean }) {
   const alt = sports.find((s) => s.id === card.id)?.alt ?? card.title;
   return (
-    <li className="group flex w-[78%] shrink-0 snap-start flex-col sm:w-[46%] lg:w-[31%] xl:w-[26%]">
+    <li
+      aria-hidden={clone || undefined}
+      className="group flex w-[78%] shrink-0 snap-start flex-col sm:w-[46%] lg:w-[31%] xl:w-[26%]"
+    >
       <Link
         href={`/guides/sport/${card.id}`}
         aria-label={`${card.title} guides and prices`}
+        tabIndex={clone ? -1 : undefined}
         className={`flex flex-1 cursor-pointer flex-col rounded-2xl ${focusRing}`}
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDEDED]">
@@ -218,6 +438,7 @@ function SportCard({ card, eager }: { card: DirectoryCard; eager: boolean }) {
       <a
         href={`/?sport=${card.id}#enquire`}
         aria-label={`Book now: ${card.title}`}
+        tabIndex={clone ? -1 : undefined}
         className={`mt-4 inline-flex h-11 items-center justify-center self-start rounded-lg bg-[#0E2141] px-6 text-[15px] font-semibold text-white transition hover:bg-[#1B3A6B] ${focusRing}`}
       >
         Book now
