@@ -6,7 +6,6 @@ import { sports } from "@/data/sports";
 import { ENQUIRY_EMAIL, ENQUIRY_ENDPOINT } from "@/lib/site";
 import { paymentStatusLabel, startPayment } from "@/lib/payment";
 import { MATCH_FEE_PER_PERSON_PENCE, GROUP_SIZE_LIMIT, poundsFromPence } from "@/lib/matchFees";
-import PaymentStep from "@/components/PaymentStep";
 import BookingCalendar, { formatSelectedDates } from "@/components/BookingCalendar";
 
 const TOTAL_STEPS = 6;
@@ -117,11 +116,6 @@ function feeLabelFor(values: QuizState, groupMode: boolean): string {
   const n = parseGroupSize(values.groupSize);
   if (groupMode && n >= 1) return groupTotalLine(n);
   return "£19.99 per person";
-}
-
-/** Display only (test version): the fee label shown on the final payment step, with the new £19.99 per person price. */
-function displayFeeLabelFor(values: QuizState, groupMode: boolean): string {
-  return feeLabelFor(values, groupMode);
 }
 
 /** "3 people x £19.99 = £59.97". Display only; the server works out the real charge itself. */
@@ -1231,8 +1225,6 @@ export default function ContactForm() {
                         ))}
                       </select>
                     </div>
-
-                    <PaymentStep feeLabel={displayFeeLabelFor(values, groupMode)} />
 
                     <div id="fee-note" className="space-y-2 text-sm text-[#1A1A1A]/55">
                       <p>All our coaches are UK-based.</p>
