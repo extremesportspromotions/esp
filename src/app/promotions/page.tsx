@@ -72,6 +72,21 @@ export default function PromotionsPage() {
           </div>
         </section>
 
+        <section id="apply" aria-labelledby="apply-heading" className={`${section} scroll-mt-28`}>
+          <div className={wrap}>
+            <div className="rounded-2xl border border-[#1A1A1A]/10 bg-white p-5 text-left text-[#1A1A1A] shadow-[0_10px_30px_rgba(0,0,0,0.35)] sm:p-8">
+              <h2 id="apply-heading" className="mb-3 text-[1.5rem] font-bold leading-tight text-[#0E2141] sm:text-[1.75rem]">
+                Clubs and coaches: apply to join ESP
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[#1A1A1A]/80 sm:text-base">
+                Run a UK club or coach an extreme sport? Apply here to be listed on ESP or to take part in our promotions videos. We check every
+                application by hand, and nothing goes on the site until we have. We&apos;ll be in touch.
+              </p>
+              <ClubApplicationForm uploads={uploadsEnabled()} />
+            </div>
+          </div>
+        </section>
+
         <section className={section}>
           <div className={wrap}>
             <h2 className={h2}>What your club will get</h2>
@@ -194,14 +209,6 @@ export default function PromotionsPage() {
           </div>
         </section>
 
-        <section id="apply" aria-labelledby="apply-heading" className="scroll-mt-28 px-6 py-16 text-center sm:py-[70px]">
-          <h2 id="apply-heading" className={h2}>Clubs and coaches: apply to join ESP</h2>
-          <p className="mx-auto mt-3 max-w-xl text-white/75">
-            Run a UK club or coach an extreme sport? Apply here to be listed on ESP or to take part in our promotions videos. We check every
-            application by hand, and nothing goes on the site until we have. We&apos;ll be in touch.
-          </p>
-          <ClubApplicationForm uploads={uploadsEnabled()} />
-        </section>
       </main>
       <Footer />
     </>

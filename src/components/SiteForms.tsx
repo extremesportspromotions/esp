@@ -116,13 +116,13 @@ const PHONE_RE = /^[+\d][\d\s()-]{7,20}$/;
 const FACILITIES = ["Centre", "Club venue", "Outdoor site", "Mobile / instructor only"];
 
 function Req() {
-  return <span className="font-normal text-white/55"> (required)</span>;
+  return <span className="font-normal text-[#1A1A1A]/55"> (required)</span>;
 }
 function Opt() {
-  return <span className="font-normal text-white/55"> (optional)</span>;
+  return <span className="font-normal text-[#1A1A1A]/55"> (optional)</span>;
 }
 function FieldError({ show, children }: { show: boolean; children: ReactNode }) {
-  return show ? <span className="text-xs font-normal text-red-300">{children}</span> : null;
+  return show ? <span className="text-xs font-normal text-red-700">{children}</span> : null;
 }
 
 type QualRow = { name: string; body: string; level: string; expiry: string };
@@ -140,9 +140,9 @@ async function sniffFile(f: File): Promise<string | null> {
   return null;
 }
 
-const smallBtn = "rounded-full border border-white/30 px-3 py-1.5 text-xs font-semibold text-white/85 hover:border-white hover:text-white";
+const smallBtn = "rounded-lg border border-[#0E2141]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0E2141] hover:border-[#0E2141] hover:bg-[#F7F7F7]";
 
-/** Promotions page: club and coach application form (dark page). Matthew reviews each one by hand. */
+/** Promotions page: club and coach application form (corporate light card under Our vision). Matthew reviews each one by hand. */
 export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [bad, setBad] = useState<string[]>([]);
@@ -225,62 +225,62 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
   }
   if (status === "sent")
     return (
-      <div className="mx-auto mt-6 max-w-xl rounded-[14px] border border-[#2a2a3a] bg-[#14141c] p-6">
-        <Message dark status="sent" sent="Thanks, we've got your application. We'll read it and be in touch." />
+      <div className="mt-6 rounded-lg border border-[#1A1A1A]/10 bg-[#F7F7F7] p-5">
+        <Message status="sent" sent="Thanks, we've got your application. We'll read it and be in touch." />
       </div>
     );
   const has = (k: string) => bad.includes(k);
   return (
-    <form noValidate onSubmit={onSubmit} data-form="club-application" className="relative mx-auto mt-6 grid max-w-xl gap-4 text-left sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} data-form="club-application" className="relative mt-6 grid gap-4 text-left sm:grid-cols-2">
       <Honeypot />
-      <Field dark label={<>Club or coach name<Req /></>}>
-        <input name="club" autoComplete="organization" required aria-invalid={has("club")} className={darkInput} />
+      <Field label={<>Club or coach name<Req /></>}>
+        <input name="club" autoComplete="organization" required aria-invalid={has("club")} className={lightInput} />
         <FieldError show={has("club")}>Please add the club or coach name.</FieldError>
       </Field>
-      <Field dark label={<>Contact name<Req /></>}>
-        <input name="name" autoComplete="name" required aria-invalid={has("name")} className={darkInput} />
+      <Field label={<>Contact name<Req /></>}>
+        <input name="name" autoComplete="name" required aria-invalid={has("name")} className={lightInput} />
         <FieldError show={has("name")}>Please add a contact name.</FieldError>
       </Field>
-      <Field dark label={<>Email<Req /></>}>
-        <input name="email" type="email" autoComplete="email" required aria-invalid={has("email")} className={darkInput} />
+      <Field label={<>Email<Req /></>}>
+        <input name="email" type="email" autoComplete="email" required aria-invalid={has("email")} className={lightInput} />
         <FieldError show={has("email")}>Please add a valid email address.</FieldError>
       </Field>
-      <Field dark label={<>Sport<Req /></>}>
-        <select name="sport" defaultValue="" required aria-invalid={has("sport")} className={darkInput}>
+      <Field label={<>Sport<Req /></>}>
+        <select name="sport" defaultValue="" required aria-invalid={has("sport")} className={lightInput}>
           <option value="" disabled className="text-black">Choose a sport</option>
           {sports.map((s) => <option key={s.id} value={s.mapLabel ?? s.name} className="text-black">{s.mapLabel ?? s.name}</option>)}
           <option value="Other" className="text-black">Other</option>
         </select>
         <FieldError show={has("sport")}>Please choose a sport.</FieldError>
       </Field>
-      <Field dark label={<>Town or region<Req /></>}>
-        <input name="location" autoComplete="address-level2" required aria-invalid={has("location")} className={darkInput} />
+      <Field label={<>Town or region<Req /></>}>
+        <input name="location" autoComplete="address-level2" required aria-invalid={has("location")} className={lightInput} />
         <FieldError show={has("location")}>Please add your town or region.</FieldError>
       </Field>
-      <Field dark label={<>Website<Req /></>}>
-        <input name="website" type="url" inputMode="url" autoComplete="url" placeholder="www.yourclub.co.uk" required aria-invalid={has("website")} className={darkInput} />
+      <Field label={<>Website<Req /></>}>
+        <input name="website" type="url" inputMode="url" autoComplete="url" placeholder="www.yourclub.co.uk" required aria-invalid={has("website")} className={lightInput} />
         <FieldError show={has("website")}>Please add a website address, like www.yourclub.co.uk.</FieldError>
       </Field>
-      <Field dark label={<>Phone<Opt /></>}>
-        <input name="phone" type="tel" autoComplete="tel" aria-invalid={has("phone")} className={darkInput} />
+      <Field label={<>Phone<Opt /></>}>
+        <input name="phone" type="tel" autoComplete="tel" aria-invalid={has("phone")} className={lightInput} />
         <FieldError show={has("phone")}>Please check the phone number.</FieldError>
       </Field>
-      <Field dark label={<>Facility type<Opt /></>}>
-        <select name="facility" defaultValue="" className={darkInput}>
+      <Field label={<>Facility type<Opt /></>}>
+        <select name="facility" defaultValue="" className={lightInput}>
           <option value="" className="text-black">Choose one</option>
           {FACILITIES.map((f) => <option key={f} value={f} className="text-black">{f}</option>)}
         </select>
       </Field>
-      <fieldset className="sm:col-span-2 mt-2 grid gap-4 rounded-[14px] border border-[#2a2a3a] bg-[#14141c] p-4 sm:grid-cols-2 sm:p-5">
-        <legend className="px-1 text-base font-bold text-white">Qualifications and experience</legend>
+      <fieldset className="sm:col-span-2 mt-2 grid gap-4 rounded-xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-4 sm:grid-cols-2 sm:p-5">
+        <legend className="px-1 text-base font-bold text-[#0E2141]">Qualifications and experience</legend>
         <div className="sm:col-span-2 flex flex-col gap-3">
-          <p className="text-sm font-semibold text-white/85">Coaching qualifications<Opt /></p>
+          <p className="text-sm font-semibold text-[#1A1A1A]/80">Coaching qualifications<Opt /></p>
           {quals.map((q, i) => (
-            <div key={i} className="grid gap-3 rounded-lg border border-white/10 p-3 sm:grid-cols-2" data-row="qualification">
-              <Field dark label="Qualification name"><input value={q.name} onChange={(e) => setQ(i, "name", e.target.value)} maxLength={120} className={darkInput} /></Field>
-              <Field dark label="Awarding body"><input value={q.body} onChange={(e) => setQ(i, "body", e.target.value)} maxLength={120} placeholder="e.g. BHPA, BSAC, BASI" className={darkInput} /></Field>
-              <Field dark label="Level"><input value={q.level} onChange={(e) => setQ(i, "level", e.target.value)} maxLength={60} className={darkInput} /></Field>
-              <Field dark label={<>Expiry date<Opt /></>}><input type="date" value={q.expiry} onChange={(e) => setQ(i, "expiry", e.target.value)} className={`${darkInput} [color-scheme:dark]`} /></Field>
+            <div key={i} className="grid gap-3 rounded-lg border border-[#1A1A1A]/10 bg-white p-3 sm:grid-cols-2" data-row="qualification">
+              <Field label="Qualification name"><input value={q.name} onChange={(e) => setQ(i, "name", e.target.value)} maxLength={120} className={lightInput} /></Field>
+              <Field label="Awarding body"><input value={q.body} onChange={(e) => setQ(i, "body", e.target.value)} maxLength={120} placeholder="e.g. BHPA, BSAC, BASI" className={lightInput} /></Field>
+              <Field label="Level"><input value={q.level} onChange={(e) => setQ(i, "level", e.target.value)} maxLength={60} className={lightInput} /></Field>
+              <Field label={<>Expiry date<Opt /></>}><input type="date" value={q.expiry} onChange={(e) => setQ(i, "expiry", e.target.value)} className={lightInput} /></Field>
               {quals.length > 1 && (
                 <button type="button" onClick={() => setQuals((x) => x.filter((_, j) => j !== i))} className={`${smallBtn} justify-self-start`}>Remove this qualification</button>
               )}
@@ -291,16 +291,16 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
           )}
         </div>
         <div className="sm:col-span-2">
-          <Field dark label={<>Competitions and achievements<Opt /></>}>
-            <textarea name="achievements" rows={3} maxLength={1500} className={darkInput} />
+          <Field label={<>Competitions and achievements<Opt /></>}>
+            <textarea name="achievements" rows={3} maxLength={1500} className={lightInput} />
           </Field>
         </div>
         <div className="sm:col-span-2 flex flex-col gap-3">
           {results.map((r, i) => (
-            <div key={i} className="grid gap-3 rounded-lg border border-white/10 p-3 sm:grid-cols-[2fr_1fr_1.5fr]" data-row="result">
-              <Field dark label="Event"><input value={r.event} onChange={(e) => setR(i, "event", e.target.value)} maxLength={120} className={darkInput} /></Field>
-              <Field dark label="Year"><input value={r.year} onChange={(e) => setR(i, "year", e.target.value)} inputMode="numeric" maxLength={4} className={darkInput} /></Field>
-              <Field dark label="Result"><input value={r.result} onChange={(e) => setR(i, "result", e.target.value)} maxLength={120} className={darkInput} /></Field>
+            <div key={i} className="grid gap-3 rounded-lg border border-[#1A1A1A]/10 bg-white p-3 sm:grid-cols-[2fr_1fr_1.5fr]" data-row="result">
+              <Field label="Event"><input value={r.event} onChange={(e) => setR(i, "event", e.target.value)} maxLength={120} className={lightInput} /></Field>
+              <Field label="Year"><input value={r.year} onChange={(e) => setR(i, "year", e.target.value)} inputMode="numeric" maxLength={4} className={lightInput} /></Field>
+              <Field label="Result"><input value={r.result} onChange={(e) => setR(i, "result", e.target.value)} maxLength={120} className={lightInput} /></Field>
               <button type="button" onClick={() => setResults((x) => x.filter((_, j) => j !== i))} className={`${smallBtn} justify-self-start`}>Remove this result</button>
             </div>
           ))}
@@ -308,8 +308,8 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
             <button type="button" onClick={() => setResults((x) => [...x, { event: "", year: "", result: "" }])} className={`${smallBtn} self-start`}>+ Add a competition result</button>
           )}
         </div>
-        <fieldset className="text-sm text-white/85">
-          <legend className={`font-semibold ${has("insurance") ? "text-red-300" : ""}`}>Do you hold public liability insurance?<Req /></legend>
+        <fieldset className="text-sm text-[#1A1A1A]/80">
+          <legend className={`font-semibold ${has("insurance") ? "text-red-700" : ""}`}>Do you hold public liability insurance?<Req /></legend>
           <div className="mt-2 flex gap-5">
             {["Yes", "No"].map((o) => (
               <label key={o} className="flex items-center gap-1.5"><input type="radio" name="insurance" value={o} aria-invalid={has("insurance")} /> {o}</label>
@@ -317,24 +317,24 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
           </div>
           <FieldError show={has("insurance")}>Please choose yes or no.</FieldError>
         </fieldset>
-        <Field dark label={<>Insurance provider<Opt /></>}><input name="insurer" maxLength={120} className={darkInput} /></Field>
-        <Field dark label={<>Years coaching<Opt /></>}>
-          <input name="years" type="number" min={0} max={80} inputMode="numeric" aria-invalid={has("years")} className={darkInput} />
+        <Field label={<>Insurance provider<Opt /></>}><input name="insurer" maxLength={120} className={lightInput} /></Field>
+        <Field label={<>Years coaching<Opt /></>}>
+          <input name="years" type="number" min={0} max={80} inputMode="numeric" aria-invalid={has("years")} className={lightInput} />
           <FieldError show={has("years")}>Please enter a number of years.</FieldError>
         </Field>
         {uploads && (
-          <div className="sm:col-span-2 flex flex-col gap-2 text-sm text-white/85" data-uploads>
+          <div className="sm:col-span-2 flex flex-col gap-2 text-sm text-[#1A1A1A]/80" data-uploads>
             <p className="font-semibold">Evidence<Opt /></p>
-            <p className="text-white/70">
+            <p className="text-[#1A1A1A]/70">
               Uploading is optional, but evidence such as qualification certificates, insurance or competition results helps us review your application sooner. PDF,
               JPG or PNG, up to 5 files, 10 MB each. Only ESP can see them.
             </p>
-            <p className="text-white/70">ESP checks all evidence by hand. Uploading it doesn&apos;t mean your club is approved or endorsed.</p>
-            <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#c0c0c0] file:px-4 file:py-2 file:font-semibold file:text-black" />
+            <p className="text-[#1A1A1A]/70">ESP checks all evidence by hand. Uploading it doesn&apos;t mean your club is approved or endorsed.</p>
+            <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#0E2141] file:px-4 file:py-2 file:font-semibold file:text-white" />
             {files.length > 0 && (
               <ul className="flex flex-col gap-1">
                 {files.map((f, i) => (
-                  <li key={i} className="flex items-center justify-between gap-2 rounded border border-white/10 px-2 py-1">
+                  <li key={i} className="flex items-center justify-between gap-2 rounded border border-[#1A1A1A]/10 bg-white px-2 py-1">
                     <span className="truncate">{f.name} ({(f.size / 1024 / 1024).toFixed(1)} MB)</span>
                     <button type="button" onClick={() => setFiles((x) => x.filter((_, j) => j !== i))} className="text-xs underline">Remove</button>
                   </li>
@@ -346,16 +346,16 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
         )}
       </fieldset>
       <div className="sm:col-span-2">
-        <Field dark label={<>Short message<Opt /></>}>
-          <textarea name="message" rows={4} maxLength={1500} placeholder="Tell us a little about your club or coaching, and whether you'd like to be listed, appear in a video, or both." className={darkInput} />
+        <Field label={<>Short message<Opt /></>}>
+          <textarea name="message" rows={4} maxLength={1500} placeholder="Tell us a little about your club or coaching, and whether you'd like to be listed, appear in a video, or both." className={lightInput} />
         </Field>
       </div>
-      <div className="sm:col-span-2 flex flex-col gap-3 text-sm text-white/85">
-        <label className={`flex items-start gap-2 ${has("authorised") ? "text-red-300" : ""}`}>
+      <div className="sm:col-span-2 flex flex-col gap-3 text-sm text-[#1A1A1A]/80">
+        <label className={`flex items-start gap-2 ${has("authorised") ? "text-red-700" : ""}`}>
           <input type="checkbox" name="authorised" required className="mt-1" aria-invalid={has("authorised")} />
           <span>I&apos;m authorised to apply for this club. <Req /></span>
         </label>
-        <label className={`flex items-start gap-2 ${has("consent") ? "text-red-300" : ""}`}>
+        <label className={`flex items-start gap-2 ${has("consent") ? "text-red-700" : ""}`}>
           <input type="checkbox" name="consent" required className="mt-1" aria-invalid={has("consent")} />
           <span>
             I agree to ESP using these details as set out in the{" "}
@@ -364,10 +364,10 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
         </label>
       </div>
       <div className="sm:col-span-2 flex flex-col items-center gap-2">
-        <button type="submit" disabled={status === "sending"} className="rounded-full bg-[#c0c0c0] px-8 py-3.5 font-bold text-black hover:bg-white disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="inline-flex h-12 items-center justify-center rounded-lg bg-[#0E2141] px-8 text-[15px] font-semibold text-white transition hover:bg-[#1B3A6B] disabled:opacity-60">
           {status === "sending" ? "Sending…" : "Send application"}
         </button>
-        <Message dark status={status} sent="" />
+        <Message status={status} sent="" />
       </div>
     </form>
   );
