@@ -1,3 +1,4 @@
+import HqRevealHash from "@/components/hq/HqRevealHash";
 import type { HqBlock, HqEmptyCard, HqFolderBlueprint } from "@/lib/hq/emptyCards";
 
 /**
@@ -191,12 +192,13 @@ export default function EmptyCard({ card, headingLevel = "h2" }: { card: HqEmpty
           </a>
         ))}
       </nav>
+      <HqRevealHash />
       <div className="space-y-4 p-3 sm:p-6">
+        <p className="px-1 text-sm text-slate-600">Tap a folder to open it.</p>
         {card.folders.map((fo) => (
           <details
             key={fo.n}
             id={`${card.slug}-folder-${fo.n}`}
-            open
             className="group scroll-mt-20 rounded-xl border border-slate-200 border-l-4 border-l-[#C9A96A] bg-white"
           >
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
