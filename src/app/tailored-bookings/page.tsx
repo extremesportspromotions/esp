@@ -73,20 +73,20 @@ export default function TailoredBookingsPage() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
-                  title: "Multi-sport itineraries",
-                  body: "Pick two or more sports across Land, Sea and Air, all in one plan.",
+                  title: "Multi-sport days",
+                  body: "Mix and match across Land, Sea and Air. We'll build the whole day around you.",
                 },
                 {
-                  title: "Weekends & longer packages",
-                  body: "Weekend trips or longer coaching packages, matched to your dates and UK region.",
+                  title: "Weekends & longer trips",
+                  body: "Make a proper weekend of it, or plan a longer coaching trip around your dates and location.",
                 },
                 {
                   title: "Corporate & team days",
-                  body: "Bring your team together with vetted UK centres, one named contact and an invoice for your accounts if needed.",
+                  body: "Get the team out of the office with vetted UK centres, one point of contact and simple invoicing.",
                 },
                 {
-                  title: "Quoted up front",
-                  body: "Tailored and longer packages are quoted on request, so you know the price before you commit. Club training is billed separately by the club.",
+                  title: "Clear quotes upfront",
+                  body: "We quote tailored trips upfront, before you commit, so there are no surprises. Club training is billed separately.",
                 },
               ].map((item) => (
                 <article key={item.title} className="rounded-2xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-5">
