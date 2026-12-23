@@ -258,8 +258,8 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
         <FieldError show={has("location")}>Please add your town or region.</FieldError>
       </Field>
       <Field label={<>Website<Req /></>}>
-        <input name="website" type="url" inputMode="url" autoComplete="url" placeholder="www.yourclub.co.uk" required aria-invalid={has("website")} className={lightInput} />
-        <FieldError show={has("website")}>Please add a website address, like www.yourclub.co.uk.</FieldError>
+        <input name="website" type="url" inputMode="url" autoComplete="url" placeholder="www.yourclub.com" required aria-invalid={has("website")} className={lightInput} />
+        <FieldError show={has("website")}>Please add a website address, like www.yourclub.com.</FieldError>
       </Field>
       <Field label={<>Phone<Opt /></>}>
         <input name="phone" type="tel" autoComplete="tel" aria-invalid={has("phone")} className={lightInput} />

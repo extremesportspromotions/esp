@@ -64,7 +64,7 @@ export default function PromotionsPage() {
           <div className={wrap}>
             <h2 className={h2}>Our vision</h2>
             <p className={p}>
-              We want to turn the UK extreme sports scene into a connected, highly visible community. Not just clubs
+              We want to turn the extreme sports scene into a connected, highly visible community. Not just clubs
               posting now and then, but a living network of clubs, coaches and students in short, high-quality episodes
               people actually want to watch.
             </p>
@@ -82,7 +82,7 @@ export default function PromotionsPage() {
                 Clubs and coaches: apply to join ESP
               </h2>
               <p className="text-[15px] leading-relaxed text-[#1A1A1A]/80 sm:text-base">
-                Run a UK club or coach an extreme sport? Apply here to be listed on ESP or to take part in our promotions videos. We check every
+                Run a club or coach an extreme sport? Apply here to be listed on ESP or to take part in our promotions videos. We check every
                 application by hand, and nothing goes on the site until we have. We&apos;ll be in touch.
               </p>
               <ClubApplicationForm uploads={uploadsEnabled()} />
@@ -131,13 +131,13 @@ export default function PromotionsPage() {
               We&apos;ll organise professional videographers. Several clubs will share one shoot, so each pays a share. We&apos;ll
               quote each shoot up front.
             </p>
-            <p className="mt-6 mb-3.5 font-semibold text-[#1A1A1A]">Typical UK videographer rates (2026):</p>
+            <p className="mt-6 mb-3.5 font-semibold text-[#1A1A1A]">Typical videographer rates (2026):</p>
             <div className="overflow-x-auto rounded-2xl border border-[#1A1A1A]/10 bg-white">
               <table className="w-full border-collapse text-left text-[#1A1A1A]/80">
                 <thead>
                   <tr className="border-b border-[#1A1A1A]/10 bg-[#F7F7F7]">
                     <th scope="col" className="px-5 py-3 font-semibold text-[#0E2141]">Filming day rate</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-[#0E2141]">Typical UK range</th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-[#0E2141]">Typical range</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -199,7 +199,7 @@ export default function PromotionsPage() {
               <Card
                 onGrey
                 heading="Visits, then filming."
-                body="I'll visit and review clubs across the UK, meet coaches and learn how each venue runs, and film the first episodes from April 2027. If your club would like to take part, get in touch."
+                body="I'll visit and review clubs, meet coaches and learn how each venue runs, and film the first episodes from April 2027. If your club would like to take part, get in touch."
               />
               <Card
                 onGrey
