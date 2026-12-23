@@ -74,19 +74,19 @@ export default function TailoredBookingsPage() {
               {[
                 {
                   title: "Multi-sport itineraries",
-                  body: "Combine two or more sports across Land, Sea and Air in one coordinated plan.",
+                  body: "Pick two or more sports across Land, Sea and Air, all in one plan.",
                 },
                 {
                   title: "Weekends & longer packages",
-                  body: "Two-day trips or extended coaching programmes matched to your dates and UK region.",
+                  body: "Weekend trips or longer coaching packages, matched to your dates and UK region.",
                 },
                 {
                   title: "Corporate & team days",
-                  body: "One named contact, vetted UK centres and an invoice for your accounts where needed.",
+                  body: "Bring your team together with vetted UK centres, one named contact and an invoice for your accounts if needed.",
                 },
                 {
                   title: "Quoted up front",
-                  body: "Tailored and longer packages are quoted on request before you commit. Club training is billed separately.",
+                  body: "Tailored and longer packages are quoted on request, so you know the price before you commit. Club training is billed separately by the club.",
                 },
               ].map((item) => (
                 <article key={item.title} className="rounded-2xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-5">
@@ -105,8 +105,9 @@ export default function TailoredBookingsPage() {
               How to book
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#1A1A1A]/75">
-              Use our booking form. Enter the number of people, tap your dates on the calendar and tell us what you
-              have in mind in the goal box.
+              Head to our booking form, enter the number of people, choose your sports and tap your dates on the
+              calendar, then tell us what you&apos;re looking for in the notepad. We&apos;ll build the plan around
+              you.
             </p>
             <Link
               href="/#enquire"
