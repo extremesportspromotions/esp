@@ -1,15 +1,14 @@
 /**
  * Cards 2 to 7 on the private HQ (Matthew's HQ card plan, 16 Dec 2026:
  * "build the cards and in those cards the sections only. Leave these slots open and empty").
- * Card 2 – Bookings now holds Matthew's four department blueprints from his "ESP – CARD 2: BOOKINGS" PDF (23 Dec 2026).
- * Folder 2 is labelled "Corporate", as written in that PDF (it was "Cooperate" before).
- * Folder 3 is labelled "Tailor-Made" in British English (Matthew's PDF wrote "Taylor Made"). Folder anchors use the folder number, so the rename changes no links.
- * Copy polished for British English, direct and easy to scan, as Matthew's living vision board (23 Dec 2026). Core ideas and structure kept.
- * Cards 3 to 7 hold Matthew's blueprints from his "ESP – CARD 3: SHOP" to "ESP – CARD 7: SOFTWARE" PDFs (23 Dec 2026),
- * folder blueprints, the ESP Network Flywheel (Card 4), the Locked review format (Card 5),
- * the all-platforms operating rule (Card 6) and the card intro plus core principles (Card 7).
- * Folder labels follow the PDFs: "Clothing Brand", "Affiliate Marketing" and "TikTok" (were "Clothing brand",
+ * Cards 2 to 7 hold Matthew's plans from his "ESP – CARD 2: BOOKINGS" to "ESP – CARD 7: SOFTWARE" PDFs (23 Dec 2026).
+ * Folder 2 of Card 2 is labelled "Corporate" (it was "Cooperate" before).
+ * Folder 3 of Card 2 is labelled "Tailor-Made" in British English (Matthew's PDF wrote "Taylor Made").
+ * Folder labels "Clothing Brand", "Affiliate Marketing" and "TikTok" follow the PDFs (were "Clothing brand",
  * "Affiliate marketing" and "Tiktok"). Folder anchors use the folder number, so renames change no links.
+ * Copy rewritten in clear, everyday British English, talking straight to Matthew, as his living vision board (23 Dec 2026: "in clear English fix my hq").
+ * Every idea, plan and fact from the PDFs is kept: the numbered steps, how the network grows (Card 4), the review layout (Card 5),
+ * the rule for all platforms (Card 6) and the card intro plus core principles (Card 7).
  * Card 1 stays in src/lib/hq/cards.ts and is not touched.
  */
 export type HqBlueprintSection = { title: string; text: string };
@@ -20,7 +19,7 @@ export type HqFolderBlueprint = {
   sections: HqBlueprintSection[];
   endGoal: string;
 };
-/** A block of blueprint text as written in Matthew's Cards 3 to 7 PDFs. */
+/** A block of plan text for Matthew's Cards 3 to 7. */
 export type HqBlock =
   | { kind: "field"; label: string; text: string; tone: "plain" | "box" | "callout"; more?: string[] }
   | { kind: "text"; text: string }
@@ -37,127 +36,64 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
     name: "Training",
     blueprint: {
       department: "ESP Training & Experiences",
-      objective:
-        "Develop a profitable, scalable individual booking department covering experience days and professional training.",
-      commercial: "£19.99 per person. Group opportunities increase revenue. Focus on volume, efficiency and profitability.",
+      objective: "Build a booking team for individuals who want experience days or professional training. Make it profitable and able to grow.",
+      commercial: "£19.99 per person. Groups bring in more money. Aim for plenty of bookings, handled quickly and profitably.",
       sections: [
-        {
-          title: "Purpose & Vision",
-          text: "Self-running department generating and closing individual experience-day and full-course enquiries through the existing website, directory and guides.",
-        },
-        {
-          title: "Customers",
-          text: "Individuals for experience days or qualifications; small private groups. Use existing public guides and listings.",
-        },
-        {
-          title: "Lead Generation",
-          text: "Convert existing traffic from directory, guides and price pages. Monitor form and inbox for highest-demand sports.",
-        },
-        {
-          title: "Sales Strategy",
-          text: "Structured response confirming fee and 14-day guarantee. Fast coach introduction. Lightweight follow-up. Simple enough for a coordinator to run.",
-        },
-        {
-          title: "Scalability",
-          text: "Booking Coordinator role. Documented hand-off. Weekly reporting on volume and conversion. Staffing triggers based on volume.",
-        },
+        { title: "What it's for", text: "A team that runs itself. It finds and books individual experience days and full courses, using the website, directory and guides we already have." },
+        { title: "Who it's for", text: "Individuals booking an experience day or a qualification, and small private groups. Use the public guides and listings we already have." },
+        { title: "Finding customers", text: "Turn visitors from the directory, guides and price pages into bookings. Watch the form and inbox to see which sports people ask for most." },
+        { title: "Winning the booking", text: "Reply with a clear message confirming the £19.99 fee and the 14-day guarantee. Introduce a coach quickly. Follow up lightly. Simple enough for a coordinator to run." },
+        { title: "Growing it", text: "Bring in a Booking Coordinator, with a written handover. Report every week on how many bookings come in and how many go ahead. Take on more staff when bookings grow." },
       ],
-      endGoal: "Department generates and manages bookings independently.",
+      endGoal: "The team finds and manages bookings on its own.",
     },
   },
   2: {
     name: "Corporate",
     blueprint: {
       department: "ESP Corporate Bookings",
-      objective: "Develop a profitable, scalable group and corporate booking department.",
-      commercial: "£19.99 per person. Larger groups increase total revenue. Prioritise group acquisition and efficient fulfilment.",
+      objective: "Build a booking team for groups and companies. Make it profitable and able to grow.",
+      commercial: "£19.99 per person. Bigger groups bring in more money. Focus on winning group bookings and running them smoothly.",
       sections: [
-        {
-          title: "Purpose & Vision",
-          text: "Dedicated corporate and group stream running as its own operation using existing assets.",
-        },
-        {
-          title: "Customers",
-          text: "Companies, event organisers, party planners, sports teams. Use existing public pages.",
-        },
-        {
-          title: "Lead Generation",
-          text: "Convert existing traffic. Monitor and flag multi-person or company enquiries.",
-        },
-        {
-          title: "Sales Strategy",
-          text: "Structured group response with total fee. Single contact. Fast matching. Lightweight follow-up.",
-        },
-        {
-          title: "Scalability",
-          text: "Group Booking Coordinator role. Documented checklist. Weekly reporting on groups and headcount. Triggers based on volume.",
-        },
+        { title: "What it's for", text: "A separate team for company and group bookings, using what we already have." },
+        { title: "Who it's for", text: "Companies, event organisers, party planners and sports teams. Use the public pages we already have." },
+        { title: "Finding customers", text: "Turn existing visitors into bookings. Spot and flag enquiries from groups or companies." },
+        { title: "Winning the booking", text: "Send a clear group reply showing the total fee. Deal with one contact. Match them with a coach quickly. Follow up lightly." },
+        { title: "Growing it", text: "Bring in a Group Booking Coordinator, with a written checklist. Report every week on groups and how many people booked. Take on more staff when bookings grow." },
       ],
-      endGoal: "Scalable corporate and group operation without daily founder dependency.",
+      endGoal: "A group and company booking team that grows without the founder needing to run it every day.",
     },
   },
   3: {
     name: "Tailor-Made",
     blueprint: {
       department: "ESP Bespoke Bookings",
-      objective:
-        "Develop a profitable, scalable bespoke booking department for individually designed experiences and packages.",
-      commercial: "£19.99 per person. Larger or multi-element packages increase revenue.",
+      objective: "Build a booking team for experiences and packages designed around each customer. Make it profitable and able to grow.",
+      commercial: "£19.99 per person. Bigger packages, or packages with several parts, bring in more money.",
       sections: [
-        {
-          title: "Purpose & Vision",
-          text: "Dedicated stream for custom-designed experiences using the existing network.",
-        },
-        {
-          title: "Customer Requirements",
-          text: "Custom mixes, multi-sport, non-standard timing or focus. Use existing listings.",
-        },
-        {
-          title: "Lead Generation",
-          text: "Capture and flag non-standard enquiries from existing system.",
-        },
-        {
-          title: "Package Development & Sales",
-          text: "Scope the request, coordinate providers from the network, present a clear total, secure the fee, then hand off.",
-        },
-        {
-          title: "Scalability",
-          text: "Bespoke Booking Coordinator role. Documented checklist. Reporting on enquiries and conversion. Capacity triggers based on volume.",
-        },
+        { title: "What it's for", text: "A team for experiences designed around the customer, using the network we already have." },
+        { title: "What customers ask for", text: "Custom mixes, more than one sport, unusual timings or a special focus. Use the listings we already have." },
+        { title: "Finding customers", text: "Spot and flag unusual requests that come in through the current system." },
+        { title: "Planning and selling the package", text: "Work out what the customer wants, line up providers from the network, give a clear total price, take the fee, then hand over." },
+        { title: "Growing it", text: "Bring in a Bespoke Booking Coordinator, with a written checklist. Report on enquiries and how many become bookings. Take on more staff when work grows." },
       ],
-      endGoal:
-        "Independently managed department designing experiences around requirements, scalable nationally and internationally.",
+      endGoal: "A team that runs itself, designing experiences around what people ask for, and able to grow across the UK and abroad.",
     },
   },
   4: {
     name: "International",
     blueprint: {
       department: "ESP International Bookings",
-      objective: "Develop a profitable, scalable international booking department for worldwide experiences and training.",
-      commercial: "£19.99 per person. Individual, group and adventure packages.",
+      objective: "Build a booking team for experiences and training around the world. Make it profitable and able to grow.",
+      commercial: "£19.99 per person, for individuals, groups and adventure packages.",
       sections: [
-        {
-          title: "Purpose & Vision",
-          text: "Dedicated international stream as future growth, separate from UK operation.",
-        },
-        {
-          title: "International Markets",
-          text: "English-speaking or high-tourism destinations; UK customers overseas; overseas customers. Use existing info as reference only.",
-        },
-        {
-          title: "Lead Generation",
-          text: "Flag existing enquiries mentioning overseas. Track demand.",
-        },
-        {
-          title: "International Bookings",
-          text: "Scope the booking, identify providers, note currency, payment and logistics, secure the fee, then introduce.",
-        },
-        {
-          title: "Scalability",
-          text: "International Booking Coordinator role. Checklist including currency steps. Reporting on countries and conversion. Automation opportunities.",
-        },
+        { title: "What it's for", text: "A separate international team for future growth, apart from the UK side." },
+        { title: "Where", text: "English-speaking countries or popular tourist destinations, UK customers travelling abroad, and customers from overseas. Use existing information as a guide only." },
+        { title: "Finding customers", text: "Flag enquiries that mention going abroad. Keep track of demand." },
+        { title: "Making the booking", text: "Work out what they need, find providers, note currency, payment and travel details, take the fee, then introduce them." },
+        { title: "Growing it", text: "Bring in an International Booking Coordinator, with a checklist that includes currency steps. Report on countries and how many enquiries become bookings. Look for jobs that can be automated." },
       ],
-      endGoal: "Independently managed international operation capable of organising experiences worldwide and expanding across countries.",
+      endGoal: "An international team that runs itself, organising experiences worldwide and growing into more countries.",
     },
   },
 };
@@ -184,51 +120,51 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Clothing Brand",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Develop and grow the ESP clothing brand using the existing print-on-demand model.",
+            "label": "Goal",
+            "text": "Grow the ESP clothing brand using print-on-demand. Each item is only made when someone orders it.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established",
-            "text": "Print-on-demand already in place, with no stock, warehouse or high overheads. Shop already live on the website.",
+            "label": "Already in place",
+            "text": "Print-on-demand is already set up. No stock, no warehouse and low costs. The shop is already live on the website.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Brand Development",
-                "text": "Strengthen identity as an extension of the extreme-sports brand. Consistent visuals. Relevant collections."
+                "title": "Building the brand",
+                "text": "Make the clothing feel part of the extreme-sports brand. Keep the look consistent. Release collections that suit it."
               },
               {
-                "title": "Products & Collections",
-                "text": "Incremental releases on existing POD. Core items first. Themed collections tied to sports/guides."
+                "title": "Products and collections",
+                "text": "Add new items a few at a time. Start with the core items. Then add themed collections linked to sports and guides."
               },
               {
-                "title": "Marketing & Sales",
-                "text": "Optimise existing website shop. Use planned social/content. Track sources."
+                "title": "Marketing and sales",
+                "text": "Improve the shop on the website. Use the planned social media and content. Track where sales come from."
               },
               {
-                "title": "Print-on-Demand Operations",
-                "text": "Refine supplier performance. Simple tracking of orders and popular items. Lightweight design process."
+                "title": "Print-on-demand",
+                "text": "Get better service from the supplier. Keep a simple record of orders and popular items. Keep design simple."
               },
               {
-                "title": "Scalability",
-                "text": "Clothing Operations role. Capacity triggers based on order volume. Automation for status and reporting."
+                "title": "Growing it",
+                "text": "Bring in someone to run clothing orders once sales pick up. Automate order updates and reports."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "Recognisable brand generating revenue without stockholding or traditional retail.",
+            "label": "Where we're heading",
+            "text": "A well-known brand that makes money without holding stock or running a traditional shop.",
             "tone": "callout"
           }
         ]
@@ -239,51 +175,51 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Affiliate Marketing",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Develop a scalable affiliate operation connecting audience with relevant products and services.",
+            "label": "Goal",
+            "text": "Earn commission by pointing your audience to products and services that suit them, and grow it over time.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established",
-            "text": "Joined Awin. Applications on hold until 1,000 followers. Audience growth is immediate priority.",
+            "label": "Already in place",
+            "text": "You've joined Awin. Applications are on hold until you reach 1,000 followers. Growing the audience comes first.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Affiliate Development",
-                "text": "Complete preparation for launch. Maintain Awin relationship. Document activation process."
+                "title": "Getting ready",
+                "text": "Finish preparing for launch. Keep up the relationship with Awin. Write down the steps for going live."
               },
               {
-                "title": "Product Selection",
-                "text": "Categories aligned with 17 sports. Shortlist merchants ready for when the threshold is met. No stock or fulfilment."
+                "title": "Choosing products",
+                "text": "Pick product types that fit the 17 sports. Shortlist shops to approach once you reach 1,000 followers. No stock and nothing to send out."
               },
               {
-                "title": "Marketing & Promotion",
-                "text": "Natural placement in existing guides and pages. Clear disclosure. Track interest."
+                "title": "Promotion",
+                "text": "Place products naturally in existing guides and pages. Say clearly when a link earns commission. Track interest."
               },
               {
-                "title": "Sales & Tracking",
-                "text": "Use Awin reporting. Internal log by page and sport. Monthly review."
+                "title": "Sales and tracking",
+                "text": "Use Awin's reports. Keep your own record by page and sport. Review it every month."
               },
               {
-                "title": "Scalability",
-                "text": "Affiliate Coordinator role. Triggers based on revenue and volume. Expansion only after core is stable."
+                "title": "Growing it",
+                "text": "Bring in an Affiliate Coordinator once earnings and sales grow. Only expand once the basics work well."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "A growing affiliate revenue stream across the Sports Directory.",
+            "label": "Where we're heading",
+            "text": "A growing affiliate income across the Sports Directory.",
             "tone": "callout"
           }
         ]
@@ -294,45 +230,45 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Sales Platforms",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Build a scalable multi-platform online sales operation for equipment and products relevant to the directory.",
+            "label": "Goal",
+            "text": "Sell extreme-sports kit on other online selling sites, without holding any stock yourself.",
             "tone": "plain"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Platform Selection",
-                "text": "Compare low-overhead options supporting dropship or platform-fulfilled models. Evaluate fees, fulfilment, website connection."
+                "title": "Choosing platforms",
+                "text": "Compare low-cost sites where the supplier or the site sends out the orders. Check fees, delivery and how they link to your website."
               },
               {
-                "title": "Website Integration",
-                "text": "Connect platforms to the existing website as additional channels. Keep control of the customer journey."
+                "title": "Linking to the website",
+                "text": "Link the platforms to your website as extra places to sell. Keep control of how customers buy."
               },
               {
-                "title": "Product Listings",
-                "text": "Centralised data for equipment across sports. Suppliers handle fulfilment. Start limited."
+                "title": "Product listings",
+                "text": "Keep one set of kit details for all sports. Suppliers send out the orders. Start small."
               },
               {
-                "title": "Sales Management",
-                "text": "Platform-native payments and reporting. Simple internal tracking. Clear rules so issues stay with the supplier or platform."
+                "title": "Managing sales",
+                "text": "Use each platform's own payments and reports. Keep simple records yourself. Set clear rules so problems stay with the supplier or platform."
               },
               {
-                "title": "Scalability",
-                "text": "Platforms Coordinator role. Triggers based on volume and number of platforms. Automation for sync and reporting."
+                "title": "Growing it",
+                "text": "Bring in a Platforms Coordinator as sales and the number of platforms grow. Automate updates and reports."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "Multi-platform sales without stockholding, warehousing or traditional retail.",
+            "label": "Where we're heading",
+            "text": "Sales on several platforms, with no stock, no warehouse and no traditional shop.",
             "tone": "callout"
           }
         ]
@@ -343,51 +279,51 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Commercial Partnerships",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Build a network of commercial partnerships expanding product offering and creating revenue.",
+            "label": "Goal",
+            "text": "Build a network of business partners that adds more products and brings in money.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established",
-            "text": "Businesses already listed in the Sports Directory. Existing relationships as opportunities. Potential partners include Go Outdoors and specialist retailers, offering equipment without holding stock.",
+            "label": "Already in place",
+            "text": "Businesses are already listed in the Sports Directory, and your existing relationships could become partnerships. Possible partners include Go Outdoors and specialist retailers. You can offer equipment without holding stock.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Partner Identification",
-                "text": "Start with directory businesses. Prioritise referral, affiliate and external fulfilment models."
+                "title": "Finding partners",
+                "text": "Start with businesses in the directory. Focus on deals where you earn a referral fee or commission, or where the partner sends out the orders."
               },
               {
-                "title": "Relationship Development",
-                "text": "Use directory listings as the starting point. Outline mutual benefits. Track stages."
+                "title": "Building relationships",
+                "text": "Start from the directory listings. Explain what both sides gain. Keep track of progress."
               },
               {
-                "title": "Partnership Agreements",
-                "text": "Simple referral, affiliate or sales terms. Partner handles fulfilment. Manageable by coordinator."
+                "title": "Agreements",
+                "text": "Agree simple referral, commission or sales terms. The partner sends out the orders. Easy for a coordinator to manage."
               },
               {
-                "title": "Product Promotion",
-                "text": "Integrate into website, guides and media. Clear disclosure. Track performance."
+                "title": "Promoting products",
+                "text": "Add partner products to the website, guides and media. Say clearly when a link is paid or earns commission. Track results."
               },
               {
-                "title": "Scalability",
-                "text": "Partnerships Coordinator role. Triggers based on number of partners and revenue. Path to dedicated management when justified."
+                "title": "Growing it",
+                "text": "Bring in a Partnerships Coordinator as partners and income grow. Move to a dedicated manager when it's worth it."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "A strong partner network offering products across the directory and generating sustainable revenue.",
+            "label": "Where we're heading",
+            "text": "A strong network of partners offering products across the directory and bringing in steady income.",
             "tone": "callout"
           }
         ]
@@ -405,63 +341,63 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Promotions",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Media",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Lead",
+            "label": "Led by",
             "text": "ESP Promoter",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Build ESP’s reputation, audience and club relationships through visits, reviews, promotional content and social media.",
+            "label": "Goal",
+            "text": "Build ESP's reputation, audience and club relationships through visits, reviews, promotional content and social media.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established approach",
-            "text": "Founder initially works as ESP Promoter. Personal club visits. Mobile-phone recording. Genuine written and video reviews. Publish to social, YouTube, Google, Directory, guides, blogs and vlogs.",
+            "label": "Already in place",
+            "text": "At first, you work as the ESP Promoter. You visit clubs in person and film on your phone. You write honest reviews and film them. You share them on social media, YouTube, Google, the Directory, guides, blogs and vlogs.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Club Visits & Networking",
-                "text": "Repeatable process for visiting clubs, meeting people and building relationships."
+                "title": "Club visits and networking",
+                "text": "A simple, repeatable way to visit clubs, meet people and build relationships."
               },
               {
-                "title": "Reviews & Recording",
-                "text": "Consistent method for capturing genuine experiences and producing written + video reviews."
+                "title": "Reviews and filming",
+                "text": "A consistent way to capture real experiences and turn them into written and video reviews."
               },
               {
-                "title": "Social Media & YouTube",
-                "text": "Regular publishing schedule across platforms. Focus on quality and consistency."
+                "title": "Social media and YouTube",
+                "text": "Post regularly across platforms. Focus on quality and consistency."
               },
               {
-                "title": "Website & Search Presence",
-                "text": "Add reviews and supporting content to existing Directory, guides, blogs and Google."
+                "title": "Website and search",
+                "text": "Add reviews and supporting content to the Directory, guides, blogs and Google."
               },
               {
-                "title": "Growth & Scalability",
-                "text": "Systems and hand-off so future promoters and reviewers can take over visits and production, without the founder as a permanent bottleneck."
+                "title": "Growing it",
+                "text": "Set up systems and handovers so future promoters and reviewers can take over visits and filming. That way, growth doesn't all depend on you."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "Recognised promotional agency with growing audience, strong club relationships and a library of genuine extreme-sports content.",
+            "label": "Where we're heading",
+            "text": "A well-known promotions agency with a growing audience, strong club relationships and a library of honest extreme-sports content.",
             "tone": "callout"
           }
         ]
@@ -472,63 +408,63 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Events & Productions",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Media",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Lead",
+            "label": "Led by",
             "text": "ESP Promoter",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Organise multi-club events and professional filming that make advertising more affordable while generating promotional content for ESP and participating businesses.",
+            "label": "Goal",
+            "text": "Run events with several clubs, with professional filming. Advertising costs clubs less, and ESP and the businesses taking part get promotional content.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established model",
-            "text": "ESP organises and coordinates. Clubs participate in shared events (including club-vs-club). Businesses share filming costs. Self-employed videographers paid per event (not employed by ESP). Footage shared. All parties promote through own channels for cross-traffic.",
+            "label": "Already in place",
+            "text": "ESP organises and coordinates. Clubs take part in shared events, including club-versus-club. Businesses share the filming costs. Self-employed videographers are paid per event and aren't employed by ESP. The footage is shared. Everyone promotes it on their own channels, so visitors move between them.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Event Development",
-                "text": "Plan and structure multi-club events and challenges."
+                "title": "Planning events",
+                "text": "Plan and structure events and challenges with several clubs."
               },
               {
-                "title": "Club Participation",
-                "text": "Recruit and coordinate clubs into shared promotional events."
+                "title": "Getting clubs involved",
+                "text": "Invite clubs and organise them into shared promotional events."
               },
               {
-                "title": "Videographer Management",
-                "text": "Coordinate self-employed videographers on a per-event basis."
+                "title": "Videographers",
+                "text": "Organise self-employed videographers, paid per event."
               },
               {
-                "title": "Content Production & Promotion",
-                "text": "Manage shared footage, usage agreements and distribution across channels."
+                "title": "Content and promotion",
+                "text": "Manage the shared footage, agreements on how it can be used, and sharing it across channels."
               },
               {
-                "title": "Growth & Scalability",
-                "text": "Repeatable system expandable across sports, locations and countries. Flexible workforce, no unnecessary permanent costs."
+                "title": "Growing it",
+                "text": "A repeatable system that can grow across sports, places and countries. Use flexible workers and avoid unnecessary permanent costs."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "ESP as multi-club event and media organiser making professional advertising accessible while creating shared promotional value and revenue.",
+            "label": "Where we're heading",
+            "text": "ESP becomes the organiser of multi-club events and media, making professional advertising affordable and creating shared promotion and income.",
             "tone": "callout"
           }
         ]
@@ -539,57 +475,57 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Media Scripts",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Media",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Create an organised library of original video scripts, concepts and presentation styles for ESP’s promotional, educational, entertainment and event content.",
+            "label": "Goal",
+            "text": "Build an organised library of original video scripts, ideas and presentation styles for ESP's promotional, educational, entertainment and event content.",
             "tone": "plain"
           },
           {
             "kind": "field",
             "label": "Video styles",
-            "text": "Presenter-led, Documentary, Interviews, Action-led, Educational, Entertainment, Reviews, Short-form social, Long-form YouTube.",
+            "text": "Presenter-led, documentary, interviews, action-led, educational, entertainment, reviews, short social clips and long YouTube videos.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Reviews & Club Features",
-                "text": "Scripts and formats for genuine club visits and reviews."
+                "title": "Reviews and club features",
+                "text": "Scripts and formats for real club visits and reviews."
               },
               {
-                "title": "Educational & How-To Content",
-                "text": "Structured scripts for training, progression and safety topics."
+                "title": "Educational and how-to",
+                "text": "Clear scripts for training, progression and safety topics."
               },
               {
-                "title": "Equipment & Product Content",
+                "title": "Equipment and products",
                 "text": "Scripts for product features, comparisons and partner items."
               },
               {
-                "title": "Competitions & Entertainment",
-                "text": "Formats for events, challenges and engaging entertainment pieces."
+                "title": "Competitions and entertainment",
+                "text": "Formats for events, challenges and fun entertainment pieces."
               },
               {
-                "title": "Promotional & Documentary Content",
-                "text": "Scripts for brand, event and longer-form documentary-style pieces."
+                "title": "Promotional and documentary",
+                "text": "Scripts for brand, event and longer documentary-style pieces."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "Reusable ESP script library supporting consistent, recognisable and scalable media production usable by presenters, videographers, clubs and media personnel.",
+            "label": "Where we're heading",
+            "text": "A reusable ESP script library that keeps your media consistent and recognisable as it grows. Presenters, videographers, clubs and media staff can all use it.",
             "tone": "callout"
           }
         ]
@@ -600,71 +536,71 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Personnel & Content Network",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Media",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Objective",
-            "text": "Build a connected network of coaches, instructors, clubs and professionals, supported by a private searchable CV database and long-term content relationships.",
+            "label": "Goal",
+            "text": "Build a connected network of coaches, instructors, clubs and professionals, backed by a private, searchable CV database and long-term content relationships.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established model",
-            "text": "Personal meetings during visits and events. Collect contacts and basic CVs. Upload and organise in private HQ. Searchable by speciality and experience. Develop relationships for bookings, filming and collaboration. Create educational content with permission. Build connections across sports and locations.",
+            "label": "Already in place",
+            "text": "Meet people in person during visits and events. Collect contacts and basic CVs. Upload and organise them in private HQ, where you can search by speciality and experience. Build relationships for bookings, filming and working together. Make educational content with permission. Build connections across sports and places.",
             "tone": "box"
           },
           {
             "kind": "list",
-            "heading": "ESP Network Flywheel",
+            "heading": "How it works",
             "items": [
               "Visit clubs and meet people.",
               "Add contacts and CVs to HQ.",
-              "Develop relationships and content opportunities.",
-              "Create and publish reviews, videos and educational material.",
-              "Encourage sharing by clubs and coaches.",
-              "Generate exposure and website traffic.",
-              "Direct audiences back to Directory and Shop.",
-              "Use growing network for further opportunities and content."
+              "Build relationships and find chances to make content.",
+              "Make and publish reviews, videos and educational material.",
+              "Encourage clubs and coaches to share it.",
+              "Gain exposure and website traffic.",
+              "Send audiences back to the Directory and Shop.",
+              "Use the growing network for more opportunities and content."
             ]
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Coach & Personnel Database",
-                "text": "Searchable private CV records by speciality and experience."
+                "title": "Coach and staff database",
+                "text": "Private CV records you can search by speciality and experience."
               },
               {
-                "title": "Relationships & Networking",
-                "text": "Ongoing relationship development from visits and events."
+                "title": "Relationships and networking",
+                "text": "Keep building relationships from visits and events."
               },
               {
-                "title": "Content Collaboration",
-                "text": "Joint content creation with clear permissions."
+                "title": "Making content together",
+                "text": "Create content jointly, with clear permissions."
               },
               {
-                "title": "Educational Content",
-                "text": "Co-created educational material with links back to Directory and Shop."
+                "title": "Educational content",
+                "text": "Educational material made together, with links back to the Directory and Shop."
               },
               {
-                "title": "Network Growth & Traffic Flywheel",
-                "text": "Systems so future staff can manage contacts, CVs and relationships independently."
+                "title": "Growing the network",
+                "text": "Set up systems so future staff can manage contacts, CVs and relationships on their own."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "End goal",
-            "text": "Connected extreme-sports network that continuously creates opportunities, content, exposure, traffic and future business for ESP.",
+            "label": "Where we're heading",
+            "text": "A connected extreme-sports network that keeps creating opportunities, content, exposure, traffic and future business for ESP.",
             "tone": "callout"
           }
         ]
@@ -682,60 +618,60 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Training Information",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Information Centre",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Purpose",
-            "text": "Develop ESP’s existing 130+ sports guides into a comprehensive UK training and education resource for students, coaches and clubs.",
+            "label": "Goal",
+            "text": "Turn ESP's existing 130+ sports guides into a full UK training and education resource for students, coaches and clubs.",
             "tone": "plain"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Training Guides & Education",
-                "text": "Maintain and expand existing guides. Beginner information, skills, techniques, progression, training pathways and preparation. Advice for students entering each sport."
+                "title": "Training guides and education",
+                "text": "Keep and expand the existing guides: beginner information, skills, techniques, progression, training routes and preparation. Add advice for students starting each sport."
               },
               {
-                "title": "Qualifications & Careers",
-                "text": "Coaching qualifications, instructor and professional pathways, training providers, recognised courses, career opportunities, progression from beginner to qualified instructor."
+                "title": "Qualifications and careers",
+                "text": "Coaching qualifications, instructor and professional routes, training providers, recognised courses and career opportunities. Cover the path from beginner to qualified instructor."
               },
               {
-                "title": "UK Laws, Safety & Regulations",
-                "text": "UK laws relevant to each sport, safety requirements and responsibilities, licensing, permissions and operating requirements, national and local regulations. Distinguish legal requirements from recommended good practice."
+                "title": "UK laws, safety and regulations",
+                "text": "UK laws for each sport, safety requirements and responsibilities, licensing, permissions and operating requirements, and national and local regulations. Make clear what the law requires and what is just recommended good practice."
               },
               {
-                "title": "Governing Bodies & Standards",
-                "text": "Recognised governing bodies, official rules, standards and guidance, membership and qualification requirements, links to official resources, updates when guidance changes."
+                "title": "Governing bodies and standards",
+                "text": "Recognised governing bodies, official rules, standards and guidance, and membership and qualification requirements. Link to official resources. Update when guidance changes."
               },
               {
-                "title": "Information Management & Development",
-                "text": "Review existing guides for accuracy, identify missing information, keep current, reference reliable and official sources, expand the education library across all sports."
+                "title": "Keeping information up to date",
+                "text": "Check existing guides for accuracy and find missing information. Keep it current and use reliable, official sources. Grow the education library across all sports."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "Operating principles",
-            "text": "Prioritise UK information and legislation. Use governing bodies and official sources. Clearly identify country or region-specific information. Date-check information that can change. Never present general guidance as a substitute for professional instruction or official requirements.",
+            "label": "How we work",
+            "text": "Put UK information and law first. Use governing bodies and official sources. Say clearly when information only applies to a certain country or region. Check the date on information that can change. Never present general guidance as a replacement for professional instruction or official requirements.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Long-term objective",
-            "text": "Trusted, continually updated extreme-sports education centre that helps people understand a sport before participating, progress safely through training and find the right qualifications and coaching.",
+            "label": "Long-term goal",
+            "text": "A trusted extreme-sports education centre, kept up to date, that helps people understand a sport before trying it, progress safely through training, and find the right qualifications and coaching.",
             "tone": "callout",
             "more": [
-              "Build on the existing guides. Audit before creating new material. Prioritise accuracy, UK compliance and useful links to official sources. Improve, expand and maintain one central information resource."
+              "Build on the existing guides. Check what's there before creating anything new. Put accuracy, UK compliance and useful links to official sources first. Improve, expand and maintain one central information resource."
             ]
           }
         ]
@@ -746,73 +682,73 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Reviews Information",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Information Centre",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Purpose",
-            "text": "Build and maintain a library of genuine club and experience reviews that help students and coaches choose the right places to train.",
+            "label": "Goal",
+            "text": "Build and maintain a library of honest club and experience reviews, to help students and coaches choose the right places to train.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established approach",
-            "text": "Reviews captured during personal club visits. Written and video formats. Published to website, Directory, guides and social channels.",
+            "label": "Already in place",
+            "text": "Reviews are captured during your personal club visits, as written reviews and videos. They're published on the website, Directory, guides and social channels.",
             "tone": "box"
           },
           {
             "kind": "bullets",
-            "heading": "Locked review format (Sports Directory Agency)",
+            "heading": "Review layout (Sports Directory Agency)",
             "items": [
-              "During visits: record own video, take own photos, write own reviews.",
-              "Front card styled as an advert (photos, short description, prices) — Airbnb-style.",
-              "Opening the card reveals the full written review + video content.",
-              "These homemade articles from the guides section will be reused on the future Sports Directory Agency website (and later the app)."
+              "During visits: film your own video, take your own photos and write your own reviews.",
+              "The front of the card looks like an advert (photos, short description, prices), like Airbnb.",
+              "Opening the card shows the full written review and video.",
+              "These homemade articles from the guides section will be reused on the future Sports Directory Agency website, and later the app."
             ]
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Club Reviews",
-                "text": "Genuine written and video reviews of training facilities and clubs across the sports."
+                "title": "Club reviews",
+                "text": "Honest written and video reviews of training facilities and clubs across the sports."
               },
               {
-                "title": "Experience Reviews",
+                "title": "Experience reviews",
                 "text": "First-hand accounts of experience days and training sessions."
               },
               {
-                "title": "Review Standards",
-                "text": "Clear criteria for accuracy, balance and usefulness. Permission and disclosure rules."
+                "title": "Review standards",
+                "text": "Clear rules for accuracy, balance and usefulness, plus permission and disclosure rules."
               },
               {
-                "title": "Publishing & Integration",
-                "text": "Add reviews to existing Directory listings, guides and search presence."
+                "title": "Publishing",
+                "text": "Add reviews to existing Directory listings, guides and search results."
               },
               {
-                "title": "Maintenance & Growth",
-                "text": "Process for updating older reviews and expanding coverage as more visits take place."
+                "title": "Keeping reviews fresh",
+                "text": "A process for updating older reviews and covering more places as more visits happen."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "Operating principles",
-            "text": "Keep reviews genuine and based on actual visits. Link back to Directory and relevant guides. Distinguish personal experience from official standards.",
+            "label": "How we work",
+            "text": "Keep reviews honest and based on real visits. Link back to the Directory and relevant guides. Make clear what is personal experience and what is an official standard.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Long-term objective",
-            "text": "Trusted review resource that supports informed decisions for students and coaches while strengthening club relationships. Same card format becomes the core listing design for the global directory (Card 7).",
+            "label": "Long-term goal",
+            "text": "A trusted review resource that helps students and coaches make informed choices and strengthens club relationships. The same card layout becomes the main listing design for the global directory (Card 7).",
             "tone": "callout"
           }
         ]
@@ -823,63 +759,63 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Competitions Information",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Information Centre",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Purpose",
-            "text": "Maintain a central guide to competitions and championships across the sports, with a monthly publishing rhythm that keeps content flowing.",
+            "label": "Goal",
+            "text": "Keep a central guide to competitions and championships across the sports, and post every month so content keeps flowing.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established approach",
-            "text": "All competitions already listed in guides. Monthly social posts covering the following month’s events. Links and videos shared to generate content and support learning.",
+            "label": "Already in place",
+            "text": "All competitions are already listed in the guides. Monthly social posts cover the following month's events. Links and videos are shared to create content and help people learn.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Annual Competitions Guide",
-                "text": "Keep one central guide covering competitions and championships throughout the year across the sports."
+                "title": "Yearly competitions guide",
+                "text": "Keep one central guide covering competitions and championships across the sports throughout the year."
               },
               {
-                "title": "Monthly Preview Posts",
-                "text": "Publish a monthly overview of upcoming competitions for the following month."
+                "title": "Monthly preview posts",
+                "text": "Post a monthly overview of the competitions coming up the following month."
               },
               {
-                "title": "Links & Video Sharing",
-                "text": "Share official links and relevant videos from championships to generate content and help others learn."
+                "title": "Links and videos",
+                "text": "Share official links and videos from championships to create content and help others learn."
               },
               {
-                "title": "Content Integration",
-                "text": "Connect competition information to existing guides, Directory and social channels."
+                "title": "Linking it together",
+                "text": "Connect competition information to existing guides, the Directory and social channels."
               },
               {
-                "title": "Maintenance & Flow",
-                "text": "A simple process to update the guide and keep the monthly posting rhythm consistent."
+                "title": "Keeping it going",
+                "text": "A simple process to update the guide and keep the monthly posts consistent."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "Operating principles",
-            "text": "Use official sources for dates and details. Keep the monthly rhythm light and repeatable. Link everything back to the Directory and relevant guides.",
+            "label": "How we work",
+            "text": "Use official sources for dates and details. Keep the monthly posts light and easy to repeat. Link everything back to the Directory and relevant guides.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Long-term objective",
-            "text": "A reliable competitions resource that supports students and coaches while continuously generating useful content and audience engagement.",
+            "label": "Long-term goal",
+            "text": "A reliable competitions resource that helps students and coaches, while steadily creating useful content and keeping the audience engaged.",
             "tone": "callout"
           }
         ]
@@ -890,63 +826,63 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "field",
-            "label": "Operation",
+            "label": "Name",
             "text": "ESP Rescue Teams Information",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Department",
+            "label": "Part of",
             "text": "Information Centre",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Purpose",
-            "text": "Develop content around UK search and rescue associations that support extreme sports, showing who they are and what they do.",
+            "label": "Goal",
+            "text": "Create content about the UK search and rescue organisations that support extreme sports, showing who they are and what they do.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Established",
-            "text": "Large internal file on search and rescue teams already held. Articles planned.",
+            "label": "Already in place",
+            "text": "You already have a large internal file on search and rescue teams. Articles are planned.",
             "tone": "box"
           },
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Association Profiles",
-                "text": "Document who the main search and rescue organisations are and the sports they support."
+                "title": "Organisation profiles",
+                "text": "Set out who the main search and rescue organisations are and which sports they support."
               },
               {
-                "title": "Role & Operations",
-                "text": "Explain what they do, how they operate and their relevance to extreme-sports participants."
+                "title": "What they do",
+                "text": "Explain what they do, how they operate and why they matter to people who do extreme sports."
               },
               {
-                "title": "Content Development",
+                "title": "Creating content",
                 "text": "Turn the existing file into articles, guides and supporting material."
               },
               {
-                "title": "Integration",
+                "title": "Linking it in",
                 "text": "Link rescue team content into relevant sport guides, Directory pages and future media."
               },
               {
-                "title": "Maintenance",
-                "text": "Keep information current and expand coverage as new associations or updates arise."
+                "title": "Keeping it current",
+                "text": "Keep information up to date. Cover more organisations as new ones or updates come along."
               }
             ]
           },
           {
             "kind": "field",
-            "label": "Operating principles",
-            "text": "Use official sources. Focus on accurate, useful information that supports safer participation. Link back to Directory and guides.",
+            "label": "How we work",
+            "text": "Use official sources. Focus on accurate, useful information that supports safer participation. Link back to the Directory and guides.",
             "tone": "plain"
           },
           {
             "kind": "field",
-            "label": "Long-term objective",
-            "text": "Clear, trusted resource that helps people understand the search and rescue teams behind the sports while generating ongoing content.",
+            "label": "Long-term goal",
+            "text": "A clear, trusted resource that helps people understand the search and rescue teams behind the sports, while steadily creating content.",
             "tone": "callout"
           }
         ]
@@ -964,7 +900,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Main channel. Primarily scripted and real-life content."
+            "text": "Your main channel. Mostly scripted videos and real-life footage."
           }
         ]
       },
@@ -974,7 +910,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Clips, information and guides. Socialising with clubs and supporting them through promotion."
+            "text": "Clips, information and guides. Connect with clubs and support them by promoting them."
           }
         ]
       },
@@ -984,7 +920,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Shorts. Clipped versions of ESP content and available club content."
+            "text": "Short videos. Clipped versions of ESP content and club content you're allowed to use."
           }
         ]
       },
@@ -994,7 +930,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Clipping videos and live streaming."
+            "text": "Clipped videos and live streaming."
           }
         ]
       },
@@ -1012,13 +948,13 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
     "after": [
       {
         "kind": "field",
-        "label": "Operating rule (all platforms)",
+        "label": "Rule for all platforms",
         "text": "Every video, picture and post includes a link to the ESP website at the top of the comments.",
         "tone": "plain"
       },
       {
         "kind": "text",
-        "text": "Content is reviews, educational and promotional. The goal is to make it easy for people who want to learn or experience the sports to find ESP."
+        "text": "Content is reviews, educational and promotional. The aim is to make it easy for people who want to learn or try the sports to find ESP."
       }
     ]
   },
@@ -1029,7 +965,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
     "intro": [
       {
         "kind": "text",
-        "text": "Future goal. Build starts next year. Must be designed from the ground up with the end game in view: a global Extreme Sports Directory. First of its kind. Inspiration: the Airbnb of these sports internationally."
+        "text": "A future goal. Building starts next year. Design it from the start with the end in mind: a global Extreme Sports Directory, the first of its kind. The inspiration is to be the Airbnb of these sports, internationally."
       }
     ],
     "folders": [
@@ -1039,7 +975,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Full Extreme Sports Directory app. Built from zero with global scale in mind. Customers pay the match fee (not the clubs), so advertising clubs remains free and more appealing."
+            "text": "A full Extreme Sports Directory app, built from scratch to work worldwide. Customers pay the match fee, not the clubs, so listing is free for clubs and more appealing to them."
           }
         ]
       },
@@ -1049,7 +985,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Core directory listing clubs and training facilities. Expands the current UK model. Free for clubs to be listed. Partners (clubs and businesses) taken seriously."
+            "text": "The main directory of clubs and training facilities, growing from the current UK version. Free for clubs to be listed. Clubs and businesses that join as partners are treated seriously."
           }
         ]
       },
@@ -1059,7 +995,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Global expansion of the directory model. List clubs worldwide using the same customer-pays, free-to-advertise approach."
+            "text": "Taking the directory worldwide. List clubs around the world, with customers paying the fee and clubs listing for free."
           }
         ]
       },
@@ -1069,7 +1005,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "blocks": [
           {
             "kind": "text",
-            "text": "Clubs and businesses advertised on the platform. Free listing model (customers pay the fee) to make partnership attractive. No commission negotiation required with clubs."
+            "text": "Clubs and businesses advertised on the platform. Listing is free because customers pay the fee, which makes joining attractive. There's no need to negotiate commission with clubs."
           }
         ]
       }
@@ -1079,10 +1015,10 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
         "kind": "bullets",
         "heading": "Core principles",
         "items": [
-          "Customer pays the fee.",
+          "The customer pays the fee.",
           "Free for clubs to be listed and promoted.",
-          "Built from the ground up for global scale.",
-          "Partners treated as central to the model."
+          "Built from the start to work worldwide.",
+          "Partners are central to how it works."
         ]
       }
     ]
