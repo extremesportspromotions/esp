@@ -13,15 +13,15 @@ function FolderBlueprint({ b }: { b: HqFolderBlueprint }) {
   return (
     <div className="space-y-3 break-words">
       <div>
-        <p className={label}>Name</p>
+        <p className={label}>Department</p>
         <p className="mt-0.5 text-base font-bold text-[#0E2141]">{b.department}</p>
       </div>
       <div>
-        <p className={label}>Goal</p>
+        <p className={label}>Objective</p>
         <p className="mt-0.5 text-sm leading-relaxed text-slate-700 sm:text-base">{b.objective}</p>
       </div>
       <div className="rounded-lg border border-slate-200 bg-[#EEF1F5] px-3 py-2.5">
-        <p className={label}>How you earn</p>
+        <p className={label}>Commercial model</p>
         <p className="mt-0.5 text-sm leading-relaxed text-slate-800 sm:text-base">{b.commercial}</p>
       </div>
       <ol className="space-y-2">
@@ -44,7 +44,7 @@ function FolderBlueprint({ b }: { b: HqFolderBlueprint }) {
         ))}
       </ol>
       <div className="rounded-lg bg-[#0E2141] px-3 py-2.5">
-        <p className="text-xs font-bold uppercase tracking-wide text-slate-300">Where we{"'"}re heading</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-300">End goal</p>
         <p className="mt-0.5 text-sm font-semibold leading-relaxed text-white sm:text-base">{b.endGoal}</p>
       </div>
     </div>
@@ -93,13 +93,13 @@ function Blocks({ blocks }: { blocks: HqBlock[] }) {
                 <p className="mt-0.5 text-sm leading-relaxed text-slate-800 sm:text-base">{b.text}</p>
               </div>
             );
-          const strong = b.label === "Name" || b.label === "Part of" || b.label === "Led by" || b.label === "Goal";
+          const strong = b.label === "Operation" || b.label === "Department" || b.label === "Lead" || b.label === "Purpose";
           return (
             <div key={k}>
               <p className={labelCls}>{b.label}</p>
               <p
                 className={
-                  b.label === "Name"
+                  b.label === "Operation"
                     ? "mt-0.5 text-base font-bold text-[#0E2141]"
                     : strong
                       ? "mt-0.5 text-sm leading-relaxed text-slate-800 sm:text-base"
