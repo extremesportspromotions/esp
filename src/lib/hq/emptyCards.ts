@@ -3,9 +3,10 @@
  * "build the cards and in those cards the sections only. Leave these slots open and empty").
  * Card 2 – Bookings now holds Matthew's four department blueprints from his "ESP – CARD 2: BOOKINGS" PDF (23 Dec 2026).
  * Folder 2 is labelled "Corporate", as written in that PDF (it was "Cooperate" before).
- * Folder 3 keeps "Taylor Made", as Matthew wrote it. Folder anchors use the folder number, so the rename changes no links.
+ * Folder 3 is labelled "Tailor-Made" in British English (Matthew's PDF wrote "Taylor Made"). Folder anchors use the folder number, so the rename changes no links.
+ * Copy polished for British English, direct and easy to scan, as Matthew's living vision board (23 Dec 2026). Core ideas and structure kept.
  * Cards 3 to 7 hold Matthew's blueprints from his "ESP – CARD 3: SHOP" to "ESP – CARD 7: SOFTWARE" PDFs (23 Dec 2026),
- * word for word: folder blueprints, the ESP Network Flywheel (Card 4), the Locked review format (Card 5),
+ * folder blueprints, the ESP Network Flywheel (Card 4), the Locked review format (Card 5),
  * the all-platforms operating rule (Card 6) and the card intro plus core principles (Card 7).
  * Folder labels follow the PDFs: "Clothing Brand", "Affiliate Marketing" and "TikTok" (were "Clothing brand",
  * "Affiliate marketing" and "Tiktok"). Folder anchors use the folder number, so renames change no links.
@@ -42,7 +43,7 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
       sections: [
         {
           title: "Purpose & Vision",
-          text: "Self-running department generating and closing individual experience-day and full-course enquiries using existing website, directory and guides.",
+          text: "Self-running department generating and closing individual experience-day and full-course enquiries through the existing website, directory and guides.",
         },
         {
           title: "Customers",
@@ -54,7 +55,7 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
         },
         {
           title: "Sales Strategy",
-          text: "Structured response confirming fee and 14-day guarantee. Fast coach introduction. Lightweight follow-up. Process runnable by coordinator.",
+          text: "Structured response confirming fee and 14-day guarantee. Fast coach introduction. Lightweight follow-up. Simple enough for a coordinator to run.",
         },
         {
           title: "Scalability",
@@ -96,7 +97,7 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
     },
   },
   3: {
-    name: "Taylor Made",
+    name: "Tailor-Made",
     blueprint: {
       department: "ESP Bespoke Bookings",
       objective:
@@ -105,7 +106,7 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
       sections: [
         {
           title: "Purpose & Vision",
-          text: "Dedicated stream for custom-designed experiences using existing network.",
+          text: "Dedicated stream for custom-designed experiences using the existing network.",
         },
         {
           title: "Customer Requirements",
@@ -117,7 +118,7 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
         },
         {
           title: "Package Development & Sales",
-          text: "Scope, coordinate providers from network, present clear total, secure fee, hand off.",
+          text: "Scope the request, coordinate providers from the network, present a clear total, secure the fee, then hand off.",
         },
         {
           title: "Scalability",
@@ -149,7 +150,7 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
         },
         {
           title: "International Bookings",
-          text: "Scope, identify providers, handle currency/payment/logistics notes, secure fee, introduce.",
+          text: "Scope the booking, identify providers, note currency, payment and logistics, secure the fee, then introduce.",
         },
         {
           title: "Scalability",
@@ -166,7 +167,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
     n: 2,
     slug: "card-2",
     title: "Card 2 – Bookings",
-    folders: f(["Training", "Corporate", "Taylor Made", "International"]).map((fo) => ({
+    folders: f(["Training", "Corporate", "Tailor-Made", "International"]).map((fo) => ({
       ...fo,
       name: CARD_2_BLUEPRINTS[fo.n].name,
       blueprint: CARD_2_BLUEPRINTS[fo.n].blueprint,
@@ -196,7 +197,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
           {
             "kind": "field",
             "label": "Established",
-            "text": "Print-on-demand already in place. No stockholding. No warehouse. Low overheads. Existing shop on website.",
+            "text": "Print-on-demand already in place, with no stock, warehouse or high overheads. Shop already live on the website.",
             "tone": "box"
           },
           {
@@ -204,7 +205,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
             "items": [
               {
                 "title": "Brand Development",
-                "text": "Strengthen identity as extension of extreme-sports brand. Consistent visuals. Relevant collections."
+                "text": "Strengthen identity as an extension of the extreme-sports brand. Consistent visuals. Relevant collections."
               },
               {
                 "title": "Products & Collections",
@@ -263,7 +264,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
               },
               {
                 "title": "Product Selection",
-                "text": "Categories aligned with 16 sports. Shortlist merchants for when threshold is met. No stock or fulfilment."
+                "text": "Categories aligned with 17 sports. Shortlist merchants ready for when the threshold is met. No stock or fulfilment."
               },
               {
                 "title": "Marketing & Promotion",
@@ -282,7 +283,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
           {
             "kind": "field",
             "label": "End goal",
-            "text": "Growing affiliate revenue stream across the Sports Directory without stockholding.",
+            "text": "A growing affiliate revenue stream across the Sports Directory.",
             "tone": "callout"
           }
         ]
@@ -312,7 +313,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
               },
               {
                 "title": "Website Integration",
-                "text": "Connect platforms to existing website as additional channels. Prefer control of customer journey."
+                "text": "Connect platforms to the existing website as additional channels. Keep control of the customer journey."
               },
               {
                 "title": "Product Listings",
@@ -320,7 +321,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
               },
               {
                 "title": "Sales Management",
-                "text": "Platform-native payments and reporting. Simple internal tracking. Rules that keep issues with supplier/platform."
+                "text": "Platform-native payments and reporting. Simple internal tracking. Clear rules so issues stay with the supplier or platform."
               },
               {
                 "title": "Scalability",
@@ -355,7 +356,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
           {
             "kind": "field",
             "label": "Established",
-            "text": "Businesses already listed in Sports Directory. Existing relationships as opportunities. Potential partners include Go Outdoors and specialist retailers. Offer equipment without holding stock.",
+            "text": "Businesses already listed in the Sports Directory. Existing relationships as opportunities. Potential partners include Go Outdoors and specialist retailers, offering equipment without holding stock.",
             "tone": "box"
           },
           {
@@ -363,11 +364,11 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
             "items": [
               {
                 "title": "Partner Identification",
-                "text": "Start with directory businesses. Prioritise referral/affiliate/external fulfilment models."
+                "text": "Start with directory businesses. Prioritise referral, affiliate and external fulfilment models."
               },
               {
                 "title": "Relationship Development",
-                "text": "Use directory listings as starting point. Outline mutual benefits. Track stages."
+                "text": "Use directory listings as the starting point. Outline mutual benefits. Track stages."
               },
               {
                 "title": "Partnership Agreements",
@@ -386,7 +387,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
           {
             "kind": "field",
             "label": "End goal",
-            "text": "Strong partner network offering products across the directory and generating sustainable revenue without stockholding.",
+            "text": "A strong partner network offering products across the directory and generating sustainable revenue.",
             "tone": "callout"
           }
         ]
@@ -453,7 +454,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
               },
               {
                 "title": "Growth & Scalability",
-                "text": "Systems and hand-off so future promoters and reviewers can take over visits and production. Expand without founder as permanent bottleneck."
+                "text": "Systems and hand-off so future promoters and reviewers can take over visits and production, without the founder as a permanent bottleneck."
               }
             ]
           },
@@ -581,7 +582,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
               },
               {
                 "title": "Promotional & Documentary Content",
-                "text": "Scripts for brand, event and longer-form documentary style pieces."
+                "text": "Scripts for brand, event and longer-form documentary-style pieces."
               }
             ]
           },
@@ -694,7 +695,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
           {
             "kind": "field",
             "label": "Purpose",
-            "text": "Develop ESP’s existing 120+ sports guides into a comprehensive UK training and education resource for students, coaches and clubs.",
+            "text": "Develop ESP’s existing 130+ sports guides into a comprehensive UK training and education resource for students, coaches and clubs.",
             "tone": "plain"
           },
           {
@@ -734,7 +735,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
             "text": "Trusted, continually updated extreme-sports education centre that helps people understand a sport before participating, progress safely through training and find the right qualifications and coaching.",
             "tone": "callout",
             "more": [
-              "Build upon the existing 120+ guides. Audit before creating new material. Prioritise accuracy, UK compliance and useful links to official sources. Improve, expand and maintain one central information resource."
+              "Build on the existing guides. Audit before creating new material. Prioritise accuracy, UK compliance and useful links to official sources. Improve, expand and maintain one central information resource."
             ]
           }
         ]
@@ -835,7 +836,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
           {
             "kind": "field",
             "label": "Purpose",
-            "text": "Maintain a central guide of competitions and championships across the sports, and run a monthly publishing rhythm that keeps the audience and ESP in a consistent flow of content.",
+            "text": "Maintain a central guide to competitions and championships across the sports, with a monthly publishing rhythm that keeps content flowing.",
             "tone": "plain"
           },
           {
@@ -865,7 +866,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
               },
               {
                 "title": "Maintenance & Flow",
-                "text": "Simple process to update the guide and maintain the monthly posting rhythm so it stays consistent."
+                "text": "A simple process to update the guide and keep the monthly posting rhythm consistent."
               }
             ]
           },
