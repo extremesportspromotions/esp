@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ClubApplicationForm } from "@/components/SiteForms";
 import { uploadsEnabled } from "@/lib/clubUploads";
-import Image from "next/image";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 
@@ -41,15 +40,16 @@ export default function PromotionsPage() {
       <main id="main" className="flex-1 bg-white leading-relaxed text-[#1A1A1A]">
         <header className="bg-[#0E2141] pt-12 pb-10 text-center text-white">
           <div className={wrap}>
-            <Image
-              src="/logo.png"
-              alt="ESP Extreme Sports Promotions logo"
-              width={1200}
-              height={630}
-              priority
-              sizes="(max-width: 640px) 240px, 300px"
-              className="mx-auto mb-6 block h-auto w-auto max-w-[240px] sm:max-w-[300px]"
-            />
+            {/* Same text logo as the top bar of the website, sized to span the banner (Matthew, 23 Dec 2026: "Swap the stag for our logo from the top of our website" and "Make it fit the across the top"). */}
+            <div role="img" aria-label="ESP Extreme Sports Promotions logo" className="mx-auto mb-8 w-full max-w-[640px]">
+              <svg aria-hidden viewBox="0 0 600 150" className="block h-auto w-full" fill="#FFFFFF" style={{ fontFamily: "inherit" }}>
+                <text x="300" y="82" textAnchor="middle" fontSize="92" fontWeight="700" letterSpacing="3">ESP</text>
+                <line x1="0" y1="100" x2="600" y2="100" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="2" />
+                <text x="0" y="138" textLength="600" lengthAdjust="spacing" fontSize="34" fontWeight="600" fillOpacity="0.85">
+                  EXTREME SPORTS PROMOTIONS
+                </text>
+              </svg>
+            </div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
               For club owners and coaches
             </p>
