@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FooterLaunchSignup } from "./SiteForms";
 export default function Footer({ corporate = true }: { corporate?: boolean } = {}) {
   return (
     <footer className={corporate ? "border-t border-[#1A1A1A]/10 bg-[#F7F7F7]" : "border-t border-[#1A1A1A]/10 bg-[#FFFFFF]"}>
@@ -54,7 +53,6 @@ export default function Footer({ corporate = true }: { corporate?: boolean } = {
             </Link>
           </nav>
         </div>
-        <FooterLaunchSignup />
         <p>
           We don&apos;t use advertising or tracking cookies on this site. See our{" "}
           <Link href="/privacy" className={corporate ? "underline-offset-2 hover:text-[#0E2141] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]" : "hover:text-accent underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"}>privacy notice</Link>{" "}
