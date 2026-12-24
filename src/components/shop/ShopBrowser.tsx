@@ -311,7 +311,7 @@ export default function ShopBrowser({
             <>
               {branded.length > 0 && (
                 <div id="accessories" className="scroll-mt-[220px] lg:scroll-mt-[170px]">
-                  <h2 className="font-display mb-3 text-lg font-medium text-[#0E2141] sm:text-xl">From Devonshire</h2>
+                  <h2 className="font-display mb-3 text-lg font-medium text-[#0E2141] sm:text-xl">From the ESP Shop</h2>
                   <ul className={grid}>
                     {branded.map((p) => <MerchCard key={`${p.pid}-${tab}`} p={p} />)}
                   </ul>

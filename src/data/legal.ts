@@ -18,7 +18,7 @@ export const TERMS: LegalDoc = {
   title: "Terms",
   eyebrow: "Our terms",
   intro:
-    "These terms explain how Extreme Sports Promotions works: our coach matching service, the match fee, and buying Devonshire clothing from our shop. Please read them before you pay. Last updated: 28 November 2026.",
+    "These terms explain how Extreme Sports Promotions works: our coach matching service, the match fee, and buying clothing from the ESP Shop. Please read them before you pay. Last updated: 28 November 2026.",
   sections: [
     { h: "Who we are", body: [WHO] },
     {
@@ -65,9 +65,9 @@ export const TERMS: LegalDoc = {
       ],
     },
     {
-      h: "Buying from the Devonshire shop",
+      h: "Buying from the ESP Shop",
       body: [
-        "Devonshire is the clothing brand of Extreme Sports Promotions. Each item is made to order for you once you pay, so please allow time for making and UK delivery. Delivery costs and estimated times are shown in your bag before you pay.",
+        "The ESP Shop is the clothing shop of Extreme Sports Promotions. Each item is made to order for you once you pay, so please allow time for making and UK delivery. Delivery costs and estimated times are shown in your bag before you pay.",
         "We deliver to UK addresses only. Payment is taken by Stripe at checkout. Our contract for goods starts when we email you to confirm your order.",
         "Product photos show how items look, but colours can vary slightly between screens.",
         "You can cancel a shop order within 14 days of the day you receive it. Change-of-mind returns must be unworn, with the tags still attached, and in the condition you received them, and you pay the return postage. If an item has been worn, washed, or handled more than needed to check it, or the tags have been removed, we may reduce the refund. Faulty, damaged or wrong items are replaced or refunded at ESP's cost, including return postage. See our Refund policy for the full details.",
@@ -101,7 +101,7 @@ export const REFUNDS: LegalDoc = {
   slug: "refunds",
   title: "Refund policy",
   eyebrow: "Our refund policy",
-  intro: "How refunds work for the match fee and for Devonshire shop orders. Last updated: 28 November 2026.",
+  intro: "How refunds work for the match fee and for ESP Shop orders. Last updated: 28 November 2026.",
   sections: [
     {
       h: "Match fee: our 14-day promise",
@@ -128,7 +128,7 @@ export const REFUNDS: LegalDoc = {
     {
       h: "Shop orders: faulty, damaged or wrong items",
       body: [
-        "Under the Consumer Rights Act 2015, goods must be as described, of satisfactory quality and fit for purpose. If a Devonshire item arrives faulty, damaged or wrong, email " + EMAIL + " with a photo of the problem and we will replace it or refund you at ESP's cost, including the return postage.",
+        "Under the Consumer Rights Act 2015, goods must be as described, of satisfactory quality and fit for purpose. If an ESP Shop item arrives faulty, damaged or wrong, email " + EMAIL + " with a photo of the problem and we will replace it or refund you at ESP's cost, including the return postage.",
         "Tell us within 30 days of delivery for a full refund or a replacement. After 30 days, you're entitled to a repair or replacement, and a refund if that doesn't fix the problem. ESP still covers the return postage when the item is faulty, damaged or wrong.",
       ],
     },

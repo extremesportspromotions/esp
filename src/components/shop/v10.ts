@@ -1,6 +1,6 @@
 import type { MerchPhoto, PhotoView } from "./merch";
 
-/** Devonshire v10 shop photos (4 Nov 2026): public/shop/v10/<key>-<view>.webp, front first. No caption strips. */
+/** ESP Shop v10 shop photos (4 Nov 2026): public/shop/v10/<key>-<view>.webp, front first. No caption strips. */
 export const V10: Record<string, PhotoView[]> = {
   "denim-leo-straight-black": ["back"],
   "denim-leo-straight-dark-blue-wash": ["back"],

@@ -23,7 +23,7 @@ export const SMART_CASUAL_PRICES = {
   crewJumper: 8500, // = V-neck cardigan / quarter-zip
   softshellJacket: 12000, // = softshell gilet
   chinoShorts: 7500, // = chinos
-  denim: 7900, // Devonshire jeans, approved by Matthew at £79 (31 Oct 2026)
+  denim: 7900, // jeans, approved by Matthew at £79 (31 Oct 2026)
 } as const;
 
 /** Flat delivery for any order that contains smart casual items (pence). */
@@ -35,7 +35,7 @@ const TOPS_XS_4XL = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"];
 const CHINO_SIZES = [30, 32, 34, 36, 38, 40].flatMap((w) => [`W${w} Regular`, `W${w} Long`]);
 
 /**
- * PHOTOS (v2, 25 Oct 2026, AI illustrations from the Devonshire brand agent (was SXPeaks Fashion), to be replaced by real sample photos).
+ * PHOTOS (v2, 25 Oct 2026, AI illustrations from the brand agent (was SXPeaks Fashion), to be replaced by real sample photos).
  * These are the final thread renders: dark grey thread on light colours, silver-grey on the rest, no black.
  * Files live in public/shop/sc/v2/<photo>-<file>.webp, where <photo> is the colour's photo name in `defs`
  * and <file> is front | back | side | detail (close-up) | model. Every colour has front, back, side and
@@ -49,7 +49,7 @@ const STANDARD_VIEWS: { view: PhotoView; file: string }[] = [
   { view: "side", file: "side" },
   { view: "close-up", file: "detail" },
 ];
-/** Devonshire v7 (31 Oct 2026): colours with a front-on-model photo (<photo>-model.webp). */
+/** v7 (31 Oct 2026): colours with a front-on-model photo (<photo>-model.webp). */
 const V7_MODEL = new Set("chinos-black chinos-slate chinos-royal chinos-navy chinos-natural shorts-white shorts-natural shorts-slate shorts-navy shorts-black crewknit-black crewknit-grey-marl crewknit-navy gilet-azure gilet-black gilet-classic-red gilet-french-navy gilet-titanium oxford-ls-black oxford-ls-blue oxford-ls-white oxford-ss-black oxford-ss-blue oxford-ss-white polo-ls-black polo-ls-charcoal polo-ls-navy polo-ls-white polo-ss-black polo-ss-heather-grey polo-ss-navy polo-ss-white quarterzip-black quarterzip-charcoal quarterzip-navy softshell-azure softshell-black softshell-french-navy vcardigan-black vcardigan-grey-marl vcardigan-navy zipcardigan-black zipcardigan-grey-marl zipcardigan-navy".split(" "));
 /** Colour each card opens on (display order only; variant ids still follow `designs`). */
 const OPEN: Partial<Record<keyof typeof SMART_CASUAL_PRICES, string>> = {
@@ -57,7 +57,7 @@ const OPEN: Partial<Record<keyof typeof SMART_CASUAL_PRICES, string>> = {
   mercPolo: "Heather Grey", lsPolo: "White", zipCardigan: "Grey Marl", crewJumper: "Navy", softshellJacket: "Azure", chinoShorts: "Natural",
 };
 export const SC_EXTRA_PHOTOS: Record<string, { view: PhotoView; file: string }[]> = {
-  // Devonshire v6 (31 Oct 2026): second model shot
+  // v6 (31 Oct 2026): second model shot
   "oxford-ls-white": [{ view: "model", file: "model2" }],
   "softshell-french-navy": [{ view: "model", file: "model2" }],
 };
@@ -93,7 +93,7 @@ type Def = {
 const SG = "silver-grey" as const;
 const DG = "dark grey" as const;
 const d = (colour: string, hex: string, thread: Design["thread"], photo: string, o: { light?: boolean; model?: boolean; img?: string; alt?: string; oos?: string[] } = {}): Design => ({ colour, hex, thread, photo, ...o });
-const CHEST = "Embroidered Devonshire stag logo on the left chest";
+const CHEST = "Embroidered stag logo on the left chest";
 
 /**
  * NEVER reorder or remove existing colours (the variant ids depend on the position): add new colours at the end.
@@ -177,44 +177,44 @@ const defs: Def[] = [
       d("Black", "#1E1E1E", SG, "shorts-black"),
     ],
   },
-  // ---- Devonshire denim (31 Oct 2026): 6 jeans, one colour each (fabric differs by wash).
+  // ---- denim (31 Oct 2026): 6 jeans, one colour each (fabric differs by wash).
   // Back-view illustrations; stag on the right back pocket. Sizes from the pack; `oos` = OUT on 31 Oct (recheck before launch).
   // Not orderable until their supplier designs are saved: add them to DESIGNS in src/lib/madeDesigns.ts (pids 9100013-9100018).
   {
-    pid: 9100013, key: "denim", name: "Devonshire Leo Straight Jeans, Black", code: "", sub: "Denim",
+    pid: 9100013, key: "denim", name: "Leo Straight Jeans, Black", code: "", sub: "Denim",
     sizes: ["W28 R (leg 31in)", "W28 L (leg 33in)", "W30 R (leg 31in)", "W30 L (leg 33in)", "W32 R (leg 31in)", "W32 L (leg 33in)", "W34 R (leg 31in)", "W34 L (leg 33in)", "W36 R (leg 31in)", "W36 L (leg 33in)", "W38 R (leg 31in)", "W38 L (leg 33in)", "W40 R (leg 31in)", "W40 L (leg 33in)"],
-    details: ["A straight-leg jean in deep black stretch denim, finished with the Devonshire stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 73% cotton, 25% polyester, 2% elastane; 11oz. Fit: straight fit. Made to order."],
-    designs: [d("Black", "#1A1A1C", DG, "denim/leo-straight-black", { img: "/shop/v10/denim-leo-straight-black-back.webp", alt: "Back view of a model wearing Devonshire Leo Straight Jeans in Black, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
+    details: ["A straight-leg jean in deep black stretch denim, finished with the stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 73% cotton, 25% polyester, 2% elastane; 11oz. Fit: straight fit. Made to order."],
+    designs: [d("Black", "#1A1A1C", DG, "denim/leo-straight-black", { img: "/shop/v10/denim-leo-straight-black-back.webp", alt: "Back view of a model wearing Leo Straight Jeans in Black, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
   },
   {
-    pid: 9100014, key: "denim", name: "Devonshire Leo Straight Jeans, Dark Blue Wash", code: "", sub: "Denim",
+    pid: 9100014, key: "denim", name: "Leo Straight Jeans, Dark Blue Wash", code: "", sub: "Denim",
     sizes: ["W28 R (leg 31in)", "W28 L (leg 33in)", "W30 R (leg 31in)", "W30 L (leg 33in)", "W32 R (leg 31in)", "W32 L (leg 33in)", "W34 R (leg 31in)", "W34 L (leg 33in)", "W36 R (leg 31in)", "W36 L (leg 33in)", "W38 R (leg 31in)", "W38 L (leg 33in)", "W40 R (leg 31in)", "W40 L (leg 33in)"],
-    details: ["A straight-leg jean in dark blue wash stretch denim, finished with the Devonshire stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 99% cotton, 1% elastane; 10.5oz. Fit: straight fit; light blasting and whiskering. Made to order."],
-    designs: [d("Dark Blue Wash", "#1F2A44", DG, "denim/leo-straight-dark-blue-wash", { img: "/shop/v10/denim-leo-straight-dark-blue-wash-back.webp", alt: "Back view of a model wearing Devonshire Leo Straight Jeans in Dark Blue Wash, with a small dark grey stag embroidered on the right back pocket.", oos: ["W36 L (leg 33in)"] })],
+    details: ["A straight-leg jean in dark blue wash stretch denim, finished with the stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 99% cotton, 1% elastane; 10.5oz. Fit: straight fit; light blasting and whiskering. Made to order."],
+    designs: [d("Dark Blue Wash", "#1F2A44", DG, "denim/leo-straight-dark-blue-wash", { img: "/shop/v10/denim-leo-straight-dark-blue-wash-back.webp", alt: "Back view of a model wearing Leo Straight Jeans in Dark Blue Wash, with a small dark grey stag embroidered on the right back pocket.", oos: ["W36 L (leg 33in)"] })],
   },
   {
-    pid: 9100015, key: "denim", name: "Devonshire Max Slim Jeans, Black", code: "", sub: "Denim",
+    pid: 9100015, key: "denim", name: "Max Slim Jeans, Black", code: "", sub: "Denim",
     sizes: ["W28 R (leg 31in)", "W28 L (leg 33in)", "W30 R (leg 31in)", "W30 L (leg 33in)", "W32 R (leg 31in)", "W32 L (leg 33in)", "W34 R (leg 31in)", "W34 L (leg 33in)", "W36 R (leg 31in)", "W36 L (leg 33in)", "W38 R (leg 31in)", "W38 L (leg 33in)", "W40 R (leg 31in)", "W40 L (leg 33in)"],
-    details: ["A slim-fit jean in deep black stretch denim, finished with the Devonshire stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 73% cotton, 25% polyester, 2% elastane; 10.5oz. Fit: slim fit. Made to order."],
-    designs: [d("Black", "#1A1A1C", DG, "denim/max-slim-black", { img: "/shop/v10/denim-max-slim-black-back.webp", alt: "Back view of a model wearing Devonshire Max Slim Jeans in Black, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
+    details: ["A slim-fit jean in deep black stretch denim, finished with the stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 73% cotton, 25% polyester, 2% elastane; 10.5oz. Fit: slim fit. Made to order."],
+    designs: [d("Black", "#1A1A1C", DG, "denim/max-slim-black", { img: "/shop/v10/denim-max-slim-black-back.webp", alt: "Back view of a model wearing Max Slim Jeans in Black, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
   },
   {
-    pid: 9100016, key: "denim", name: "Devonshire Max Slim Jeans, Dark Blue Wash", code: "", sub: "Denim",
+    pid: 9100016, key: "denim", name: "Max Slim Jeans, Dark Blue Wash", code: "", sub: "Denim",
     sizes: ["W28 R (leg 31in)", "W28 L (leg 33in)", "W30 R (leg 31in)", "W30 L (leg 33in)", "W32 R (leg 31in)", "W32 L (leg 33in)", "W34 R (leg 31in)", "W34 L (leg 33in)", "W36 R (leg 31in)", "W36 L (leg 33in)", "W38 R (leg 31in)", "W38 L (leg 33in)", "W40 R (leg 31in)", "W40 L (leg 33in)"],
-    details: ["A slim-fit jean in dark blue wash stretch denim, finished with the Devonshire stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 99% cotton, 1% elastane; 10.5oz. Fit: slim fit; light blasting and whiskering. Made to order."],
-    designs: [d("Dark Blue Wash", "#1F2A44", DG, "denim/max-slim-dark-blue-wash", { img: "/shop/v10/denim-max-slim-dark-blue-wash-back.webp", alt: "Back view of a model wearing Devonshire Max Slim Jeans in Dark Blue Wash, with a small dark grey stag embroidered on the right back pocket.", oos: ["W36 R (leg 31in)"] })],
+    details: ["A slim-fit jean in dark blue wash stretch denim, finished with the stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 99% cotton, 1% elastane; 10.5oz. Fit: slim fit; light blasting and whiskering. Made to order."],
+    designs: [d("Dark Blue Wash", "#1F2A44", DG, "denim/max-slim-dark-blue-wash", { img: "/shop/v10/denim-max-slim-dark-blue-wash-back.webp", alt: "Back view of a model wearing Max Slim Jeans in Dark Blue Wash, with a small dark grey stag embroidered on the right back pocket.", oos: ["W36 R (leg 31in)"] })],
   },
   {
-    pid: 9100017, key: "denim", name: "Devonshire Women's Katy Straight Jeans, Dark Blue Wash", code: "", sub: "Denim",
+    pid: 9100017, key: "denim", name: "Women's Katy Straight Jeans, Dark Blue Wash", code: "", sub: "Denim",
     sizes: ["UK 6 R (leg 30in)", "UK 6 L (leg 32in)", "UK 8 R (leg 30in)", "UK 8 L (leg 32in)", "UK 10 R (leg 30in)", "UK 10 L (leg 32in)", "UK 12 R (leg 30in)", "UK 12 L (leg 32in)", "UK 14 R (leg 30in)", "UK 14 L (leg 32in)", "UK 16 R (leg 30in)", "UK 16 L (leg 32in)", "UK 18 R (leg 30in)", "UK 18 L (leg 32in)"],
-    details: ["A straight-leg jean in dark blue wash stretch denim, finished with the Devonshire stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 99% cotton, 1% elastane; 9oz. Fit: straight fit; light blasting and whiskering. Made to order."],
-    designs: [d("Dark Blue Wash", "#1F2A44", DG, "denim/womens-katy-straight-dark-blue-wash", { img: "/shop/v10/denim-womens-katy-straight-dark-blue-wash-back.webp", alt: "Back view of a model wearing Devonshire Women's Katy Straight Jeans in Dark Blue Wash, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
+    details: ["A straight-leg jean in dark blue wash stretch denim, finished with the stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 99% cotton, 1% elastane; 9oz. Fit: straight fit; light blasting and whiskering. Made to order."],
+    designs: [d("Dark Blue Wash", "#1F2A44", DG, "denim/womens-katy-straight-dark-blue-wash", { img: "/shop/v10/denim-womens-katy-straight-dark-blue-wash-back.webp", alt: "Back view of a model wearing Women's Katy Straight Jeans in Dark Blue Wash, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
   },
   {
-    pid: 9100018, key: "denim", name: "Devonshire Women's Lara Skinny Jeans, Black", code: "", sub: "Denim",
+    pid: 9100018, key: "denim", name: "Women's Lara Skinny Jeans, Black", code: "", sub: "Denim",
     sizes: ["UK 6 S (leg 28in)", "UK 6 R (leg 30in)", "UK 6 L (leg 32in)", "UK 8 S (leg 28in)", "UK 8 R (leg 30in)", "UK 8 L (leg 32in)", "UK 10 S (leg 28in)", "UK 10 R (leg 30in)", "UK 10 L (leg 32in)", "UK 12 S (leg 28in)", "UK 12 R (leg 30in)", "UK 12 L (leg 32in)", "UK 14 S (leg 28in)", "UK 14 R (leg 30in)", "UK 14 L (leg 32in)", "UK 16 S (leg 28in)", "UK 16 R (leg 30in)", "UK 16 L (leg 32in)", "UK 18 S (leg 28in)", "UK 18 R (leg 30in)", "UK 18 L (leg 32in)"],
-    details: ["A mid-rise skinny jean in deep black stretch denim, finished with the Devonshire stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 77% cotton, 21% polyester, 2% elastane; 9oz. Fit: skinny fit, mid rise. Made to order."],
-    designs: [d("Black", "#1A1A1C", DG, "denim/womens-lara-skinny-black", { img: "/shop/v10/denim-womens-lara-skinny-black-back.webp", alt: "Back view of a model wearing Devonshire Women's Lara Skinny Jeans in Black, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
+    details: ["A mid-rise skinny jean in deep black stretch denim, finished with the stag stitched tone-on-tone on the right back pocket. Stretch denim with 5-pocket styling, self-fabric belt loops, a shank button and zip fly, metal rivets at the pocket corners and twin-needle stitching. Fabric: 77% cotton, 21% polyester, 2% elastane; 9oz. Fit: skinny fit, mid rise. Made to order."],
+    designs: [d("Black", "#1A1A1C", DG, "denim/womens-lara-skinny-black", { img: "/shop/v10/denim-womens-lara-skinny-black-back.webp", alt: "Back view of a model wearing Women's Lara Skinny Jeans in Black, with a small dark grey stag embroidered on the right back pocket.", oos: [] })],
   },
 ];
 
@@ -226,26 +226,26 @@ export const smartCasual: Merch[] = defs.map((p) => {
   const variants: MerchVariant[] = p.designs.flatMap((c, ci) =>
     p.sizes.map((label, i) => ({ id: p.pid * 1000 + ci * 20 + i + 1, vid: 0, label, pence: SMART_CASUAL_PRICES[p.key], color: c.colour, ...(c.oos?.includes(label) ? { oos: true } : {}) })),
   );
-  const logo = "embroidered Devonshire stag logo";
+  const logo = "embroidered stag logo";
   const alt = (c: Design, view: PhotoView) => {
     const it = `${p.name} in ${c.colour.toLowerCase()}`;
-    if (view === "model") return `Model wearing the Devonshire ${it}`;
-    if (view === "close-up") return `Close-up of the ${logo} on the Devonshire ${it}`;
-    return `Devonshire ${it}, ${view === "front" ? `front, with the ${logo}` : view === "side" ? "side view" : "back"}`;
+    if (view === "model") return `Model wearing the ${it}`;
+    if (view === "close-up") return `Close-up of the ${logo} on the ${it}`;
+    return `${it}, ${view === "front" ? `front, with the ${logo}` : view === "side" ? "side view" : "back"}`;
   };
   const ph = (c: Design, view: PhotoView, file: string): MerchPhoto => ({
     src: `/shop/sc/v2/${c.photo}-${file}.webp`,
     alt: alt(c, view),
     view,
   });
-  // Devonshire v6 (31 Oct 2026): the model photo (if any) is shown first.
+  // v6 (31 Oct 2026): the model photo (if any) is shown first.
   // v8e (31 Oct 2026): chinos and chino shorts now have stag-only photos too. They stay hidden from the shop
   // until their stag Clothes2order designs are saved (see HELD / DESIGNS in src/lib/madeDesigns.ts).
   const oldLogo = false;
-  // Everything else shows only the Devonshire stag model photos (old logo photos removed).
+  // Everything else shows only the stag model photos (old logo photos removed).
   const v10Key = (c: Design) => `sc-${c.photo.replace(/^shorts-/, "chinoshorts-")}`;
-  const v10Alt = (c: Design) => `Model wearing the Devonshire ${p.name} in ${c.colour.toLowerCase()}`;
-  const v10Back = (c: Design) => /^(chinos|shorts)-/.test(c.photo) ? ", with the embroidered Devonshire stag on the right back pocket" : "";
+  const v10Alt = (c: Design) => `Model wearing the ${p.name} in ${c.colour.toLowerCase()}`;
+  const v10Back = (c: Design) => /^(chinos|shorts)-/.test(c.photo) ? ", with the embroidered stag on the right back pocket" : "";
   const photos = (c: Design): MerchPhoto[] => {
     if (HIDE_V10_PHOTOS.has(c.photo)) return [];
     return c.img
@@ -286,5 +286,5 @@ export const smartCasual: Merch[] = defs.map((p) => {
 /** "pid:Colour" key for a smart casual colourway (used for the not-yet-orderable list; no supplier data). */
 export const scKey = (pid: number, colour?: string) => `${pid}:${colour ?? ""}`;
 
-/** Devonshire denim product ids (shown in the Denim group). */
+/** denim product ids (shown in the Denim group). */
 export const DENIM_PIDS = new Set(defs.filter((p) => p.sub === "Denim").map((p) => p.pid));

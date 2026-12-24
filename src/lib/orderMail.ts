@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { madeInfo } from "@/lib/madeDesigns";
 import { isMade, lookup, type Line } from "@/lib/shop";
-import { emailHeading, emailLayout, emailPanel, emailPara, emailRows, EMAIL_COLOURS, DEVONSHIRE_MARK_URL } from "@/lib/emailLayout";
+import { emailHeading, emailLayout, emailPanel, emailPara, emailRows, EMAIL_COLOURS, ESP_SHOP_LOGO_URL } from "@/lib/emailLayout";
 
 /**
  * Shop order messages, used by the Stripe webhook for EVERY paid shop order:
@@ -12,7 +12,7 @@ import { emailHeading, emailLayout, emailPanel, emailPara, emailRows, EMAIL_COLO
  * Nothing here names the suppliers to the customer; the internal alerts do, on purpose.
  */
 
-export const BRAND = "Devonshire";
+export const BRAND = "ESP Shop";
 const ENQUIRIES = "enquiries@extremesportspromotions.com";
 /** Record copies go to enquiries@, so they come from notifications@ (a self-sent message looks like spam to Gmail). */
 const RECORD_FROM = "ESP Shop <notifications@extremesportspromotions.com>";
@@ -170,7 +170,7 @@ export function customerEmail(o: OrderInfo, origin: string) {
     "Your rights", rights, "",
     `Questions? Email ${ENQUIRIES} and quote #${o.shortNo}.`,
   ].join("\n");
-  void origin; // images now load from the live site via DEVONSHIRE_MARK_URL
+  void origin; // images now load from the live site via ESP_SHOP_LOGO_URL
   const muted = `color:${EMAIL_COLOURS.muted}`;
   const itemRows = o.items.map((i) => ({
     label: `<b>${esc(i.name)}</b>${opt(i) ? `<br><span style="${muted}">${esc(opt(i))}</span>` : ""}<br><span style="${muted}">Qty ${i.qty}</span>`,
@@ -198,8 +198,10 @@ export function customerEmail(o: OrderInfo, origin: string) {
     subtitle: "from Extreme Sports Promotions",
     body,
     footer: `${BRAND} · Extreme Sports Promotions`,
-    logoUrl: DEVONSHIRE_MARK_URL,
-    logoAlt: BRAND,
+    logoUrl: ESP_SHOP_LOGO_URL,
+    logoAlt: "ESP Extreme Sports Promotions",
+    logoWidth: 150,
+    logoHeight: 41,
   });
   return { subject, text, html };
 }

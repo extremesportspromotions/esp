@@ -23,8 +23,8 @@ export const EMAIL_COLOURS = {
 /** Official ESP logo (white ESP on navy square). Absolute PNG URL so it loads in mail clients. */
 export const ESP_LOGO_URL = "https://www.extremesportspromotions.com/icon-512.png";
 
-/** Light/silver Devonshire stag for shop customer emails. Shows clearly on the navy header. */
-export const DEVONSHIRE_MARK_URL = "https://www.extremesportspromotions.com/shop/email-mark-light.png";
+/** Official ESP logo (white wordmark) for shop customer emails. Shows clearly on the navy header. */
+export const ESP_SHOP_LOGO_URL = "https://www.extremesportspromotions.com/brand/esp-logo-light.png";
 
 const C = EMAIL_COLOURS;
 const SANS = "Arial,Helvetica,sans-serif";

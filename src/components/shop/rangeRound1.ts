@@ -1,7 +1,7 @@
 import type { Merch, MerchColor, MerchPhoto, PhotoView } from "./merch";
 
 /**
- * Devonshire range round 1 (15 Nov 2026 lookbook). Shown in the shop, but not
+ * range round 1 (15 Nov 2026 lookbook). Shown in the shop, but not
  * purchasable until the supplier designs are saved (browseOnly).
  */
 const VIEWS: PhotoView[] = ["front", "side", "back"];
@@ -323,7 +323,7 @@ function gallery(d: Def): MerchPhoto[] {
   const folder = d.tab === "mens" ? "mens/" : d.tab === "womens" ? "womens/" : "";
   const hasStag = d.code !== "M6" && d.code !== "W6";
   return VIEWS.map((view) => {
-    const stag = hasStag && view === "front" ? ` in ${d.colour.toLowerCase()} with the Devonshire stag logo,` : ` in ${d.colour.toLowerCase()},`;
+    const stag = hasStag && view === "front" ? ` in ${d.colour.toLowerCase()} with the stag logo,` : ` in ${d.colour.toLowerCase()},`;
     return {
       src: `/shop/r1/${folder}${d.code}-${view}.webp`,
       alt: `ESP ${d.name}${stag} ${VIEW_TEXT[view]}`,

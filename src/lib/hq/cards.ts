@@ -1,5 +1,5 @@
 /**
- * The cards on the HQ home page. Card 1 is the only entry. Later cards (media, networking, Devonshire)
+ * The cards on the HQ home page. Card 1 is the only entry. Later cards (media, networking, ESP Shop)
  * are added here as new entries, so Card 1 is never touched again.
  */
 export type HqSection = { id: string; label: string; short: string; empty: string; stage: string };

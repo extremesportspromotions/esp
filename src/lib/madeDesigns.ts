@@ -9,7 +9,7 @@ import { scKey, smartCasual } from "@/components/shop/smartCasual";
  * used in the order alerts and Stripe line metadata, never shown to customers.
  */
 const DESIGNS: Record<number, { garment: string; colours: Record<string, [design: number, logo: "silver" | "black" | "dark grey"]> }> = {
-  // 31 Oct 2026: "stag" = stag-only design (Devonshire v8e mark list); others are the full logo.
+  // 31 Oct 2026: "stag" = stag-only design (ESP Shop v8e mark list); others are the full logo.
   9100001: { garment: "Henbury HB512 Oxford (regular fit)", colours: { Black: [6577525, "silver"], White: [6577544, "dark grey"], Blue: [6577696, "dark grey"] /* stag */ } },
   9100002: { garment: "Premier PR695 quarter-zip knit", colours: { Black: [6577546, "silver"], Charcoal: [6577547, "silver"], Navy: [6577703, "silver"] /* stag */ } },
   9100003: { garment: "Henbury H722 V-neck cardigan", colours: { Black: [6577681, "silver"] /* stag */, Navy: [6577551, "silver"] /* Grey Marl: needs design number */ } },

@@ -68,7 +68,7 @@ export function merchChip(p: { cat: string; sub?: string; name: string }): strin
 
 const rec = (sub: string, name: string, note: string): Product => ({ name, note, sub });
 
-/** Recommended equipment (affiliate). Devonshire kit lives in merch.ts. */
+/** Recommended equipment (affiliate). ESP Shop kit lives in merch.ts. */
 export const products: Product[] = [
   rec("Climbing", "Climbing harness", "An all-round harness with adjustable legs and gear loops, such as the Black Diamond Momentum."),
   rec("Climbing", "Climbing helmet", "UIAA/CE certified, with vents and headtorch clips. It should not rock when you nod."),

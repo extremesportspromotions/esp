@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/shop/[section]">)
   if (!parsed) return {};
   const title = PAGE_TITLE[parsed.tab];
   return {
-    title: `${title} | Devonshire | Extreme Sports Promotions`,
-    description: "Devonshire outdoor clothing, and the equipment we'd start with.",
+    title: `${title} | ESP Shop | Extreme Sports Promotions`,
+    description: "ESP Shop outdoor clothing, and the equipment we'd start with.",
   };
 }
 
