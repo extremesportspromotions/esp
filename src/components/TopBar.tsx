@@ -60,7 +60,7 @@ function NavLinks({
 }
 
 /**
- * Solid navy top bar with the "ESP / EXTREME SPORTS PROMOTIONS" text logo.
+ * Solid navy top bar with the official ESP / EXTREME SPORTS PROMOTIONS logo.
  * Phone and computer: hamburger opens a stacked panel of every primary link.
  * Social media links removed (Matthew, 22 Dec 2026).
  */
@@ -107,15 +107,15 @@ export default function TopBar({ active, corporate = true }: TopBarProps = {}) {
           aria-label="Extreme Sports Promotions home"
           className="flex min-w-0 shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
-          <span className="flex flex-col leading-none">
-            <span className={corporate ? "text-[1.75rem] font-bold tracking-[0.04em] text-white sm:text-[1.9rem]" : "font-serif text-[1.7rem] font-semibold tracking-[0.08em] text-[#C9A96A]"}>
-              ESP
-            </span>
-            <span className={corporate ? "mt-1 border-t border-white/30 pt-1 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] text-white/85 sm:text-[13px] sm:tracking-[0.16em]" : "mt-1 border-t border-[#1A1A1A]/15 pt-1 text-[10px] font-medium leading-[1.2] tracking-[0.14em] text-[#E5E5E5] sm:text-[11px] sm:tracking-[0.16em]"}>
-              EXTREME SPORTS
-              <br className="sm:hidden" /> PROMOTIONS
-            </span>
-          </span>
+          {/* Official ESP logo (Matthew, 24 Dec 2026): white ESP / EXTREME SPORTS PROMOTIONS wordmark on transparent. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/esp-logo-light.png"
+            alt="Extreme Sports Promotions"
+            width={1307}
+            height={361}
+            className="block h-auto w-[180px] sm:w-[230px]"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden">
