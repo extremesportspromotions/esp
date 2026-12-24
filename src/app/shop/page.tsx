@@ -14,65 +14,52 @@ export default function ShopPage() {
     <>
       <TopBar active="shop" />
       <main id="main" className="flex-1 bg-[#FFFFFF] text-[#1A1A1A]">
-        <header className="relative isolate overflow-hidden text-center lg:flex lg:min-h-[82vh] lg:items-start lg:justify-center">
-          {/*
-            On phones the title sits on a cream band above the photo, so the
-            logo and wording never overlap the couple at short viewport heights.
-            From lg up, the wordmark stays overlaid on the sky as before.
-          */}
-          <div className="relative z-10 bg-[#FFFFFF] px-5 pb-5 pt-5 sm:pt-6 lg:absolute lg:inset-x-0 lg:top-0 lg:bg-transparent lg:pb-8 lg:pt-6 2xl:pt-4">
-            <Image
-              src="/brand/esp-logo-dark.png"
-              alt="ESP Extreme Sports Promotions"
-              width={1307}
-              height={361}
-              priority
-              sizes="(max-width: 640px) 240px, 300px"
-              className="mx-auto h-auto w-[240px] drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:w-[300px] 2xl:w-[280px]"
-            />
-            <h1 className="font-serif mt-3 text-5xl font-medium leading-none text-[#0E2141] sm:text-6xl 2xl:text-5xl">
-              ESP Shop
-            </h1>
-            <p className="mt-1 flex items-center justify-center gap-3 text-base leading-none tracking-[0.22em] text-[#0E2141] sm:text-lg sm:tracking-[0.25em] 2xl:text-base 2xl:tracking-[0.22em]">
-              <span className="h-px w-8 bg-[#0E2141] sm:w-16" aria-hidden />
-              OUTDOOR CLOTHING
-              <span className="h-px w-8 bg-[#0E2141] sm:w-16" aria-hidden />
-            </p>
-          </div>
-
-          {/* Soft gradient only behind the overlaid wordmark on larger screens. */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[12rem] bg-gradient-to-b from-[#FFFFFF]/80 via-[#FFFFFF]/40 to-transparent lg:block 2xl:h-[10rem]"
-            aria-hidden
+        {/*
+          Navy banner with the white official ESP logo and a white "Shop"
+          heading, sitting above the hero photo on every screen size
+          (Matthew, 24 Dec 2026, via Chief of Staff).
+        */}
+        <header className="bg-[#0E2141] px-5 pb-8 pt-10 text-center text-white sm:pb-10 sm:pt-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/esp-logo-light.png"
+            alt="ESP Extreme Sports Promotions logo"
+            width={1307}
+            height={361}
+            className="mx-auto block h-auto w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[520px]"
           />
-
-          <div className="relative h-[min(62svh,36rem)] min-h-[22rem] w-full lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:min-h-full">
-            <Image
-              src="/shop/r1/hero-mobile.webp"
-              alt="A man and a woman wearing ESP Shop clothing in the British countryside"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center lg:hidden"
-            />
-            <Image
-              src="/shop/r1/hero-phone.webp"
-              alt="A man and a woman wearing ESP Shop clothing in the British countryside"
-              fill
-              priority
-              sizes="100vw"
-              className="hidden object-cover object-[center_12%] lg:block 2xl:hidden"
-            />
-            <Image
-              src="/shop/r1/hero.webp"
-              alt="A man and a woman wearing ESP Shop clothing in the British countryside"
-              fill
-              priority
-              sizes="100vw"
-              className="hidden object-cover object-top 2xl:block"
-            />
-          </div>
+          <h1 className="font-serif mt-4 text-5xl font-medium leading-none text-white sm:mt-5 sm:text-6xl">
+            Shop
+          </h1>
         </header>
+
+        {/* Hero photo underneath the banner, shown at its own proportions so nothing is cropped. */}
+        <div className="relative aspect-[680/655] w-full lg:aspect-[1280/840] 2xl:aspect-[1280/720]">
+          <Image
+            src="/shop/r1/hero-mobile.webp"
+            alt="A man and a woman wearing ESP Shop clothing in the British countryside"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center lg:hidden"
+          />
+          <Image
+            src="/shop/r1/hero-phone.webp"
+            alt="A man and a woman wearing ESP Shop clothing in the British countryside"
+            fill
+            priority
+            sizes="100vw"
+            className="hidden object-cover object-center lg:block 2xl:hidden"
+          />
+          <Image
+            src="/shop/r1/hero.webp"
+            alt="A man and a woman wearing ESP Shop clothing in the British countryside"
+            fill
+            priority
+            sizes="100vw"
+            className="hidden object-cover object-center 2xl:block"
+          />
+        </div>
 
         <ShopBrowser />
       </main>
