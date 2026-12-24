@@ -191,30 +191,6 @@ export default function PromotionsPage() {
           </div>
         </section>
 
-        <section className={sectionGrey}>
-          <div className={wrap}>
-            <h2 className={h2}>The 2027 season plan</h2>
-            <p className={p}>From April 2027 we&apos;ll make at least 15 episodes a year across our sports.</p>
-            <div className={grid}>
-              <Card
-                onGrey
-                heading="Visits, then filming."
-                body="I'll visit and review clubs, meet coaches and learn how each venue runs, and film the first episodes from April 2027. If your club would like to take part, get in touch."
-              />
-              <Card
-                onGrey
-                heading="One headquarters per sport."
-                body="Each sport gets one club or venue as its base. Coaches and owners meet there to plan episodes, agree challenges and set the calendar. One base keeps it simple and builds a stronger local network."
-              />
-              <Card
-                onGrey
-                heading="Filmed in season."
-                body="Episodes are timed to each sport's natural season, when conditions and energy are at their best. That gives clubs and viewers a steady stream of content all year."
-              />
-            </div>
-          </div>
-        </section>
-
       </main>
       <Footer />
     </>

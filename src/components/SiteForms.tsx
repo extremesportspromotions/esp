@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { sports } from "@/data/sports";
 
 type Status = "idle" | "sending" | "sent" | "error" | "invalid";
@@ -142,6 +142,11 @@ async function sniffFile(f: File): Promise<string | null> {
 
 const smallBtn = "rounded-lg border border-[#0E2141]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0E2141] hover:border-[#0E2141] hover:bg-[#F7F7F7]";
 
+const CLUB_STEPS = ["Your club and sport", "Location and website", "Qualifications and achievements", "Insurance and evidence", "Contact details and consent"] as const;
+/** Which step of the club application form each checked field sits on. */
+const CLUB_FIELD_STEP: Record<string, number> = { club: 1, sport: 1, facility: 1, location: 2, website: 2, insurance: 4, insurer: 4, years: 4, files: 4, name: 5, email: 5, phone: 5, authorised: 5, consent: 5 };
+const clubInput = lightInput + " box-border min-w-0 max-w-full";
+
 /** Promotions page: club and coach application form (corporate light card under Our vision). Matthew reviews each one by hand. */
 export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -150,6 +155,39 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
   const [results, setResults] = useState<ResultRow[]>([]);
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState("");
+  const [step, setStep] = useState(1);
+  const formRef = useRef<HTMLFormElement>(null);
+  const readValues = () => Object.fromEntries(new FormData(formRef.current!).entries()) as Record<string, string>;
+  /** Same rules as the final check, limited to the fields on one step. */
+  function stepErrors(n: number, v: Record<string, string>) {
+    const t = (k: string) => (v[k] ?? "").trim();
+    const errs: string[] = [];
+    if (n === 1) {
+      if (!t("club")) errs.push("club");
+      if (!t("sport")) errs.push("sport");
+    }
+    if (n === 2) {
+      if (!t("location")) errs.push("location");
+      if (!URL_RE.test(t("website"))) errs.push("website");
+    }
+    if (n === 4) {
+      if (!["Yes", "No"].includes(t("insurance"))) errs.push("insurance");
+      if (t("years") && !/^\d{1,2}$/.test(t("years"))) errs.push("years");
+    }
+    return errs;
+  }
+  function goNext() {
+    const errs = stepErrors(step, readValues());
+    const keep = bad.filter((k) => CLUB_FIELD_STEP[k] !== step);
+    setBad([...keep, ...errs]);
+    if (errs.length) return setStatus("invalid");
+    if (status === "invalid") setStatus("idle");
+    setStep((x) => Math.min(CLUB_STEPS.length, x + 1));
+  }
+  function goBack() {
+    if (status === "invalid") setStatus("idle");
+    setStep((x) => Math.max(1, x - 1));
+  }
   const setQ = (i: number, k: keyof QualRow, val: string) => setQuals((q) => q.map((r, j) => (j === i ? { ...r, [k]: val } : r)));
   const setR = (i: number, k: keyof ResultRow, val: string) => setResults((q) => q.map((r, j) => (j === i ? { ...r, [k]: val } : r)));
   async function pickFiles(list: FileList | null) {
@@ -176,7 +214,10 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
     if (v.authorised !== "on") errs.push("authorised");
     if (v.consent !== "on") errs.push("consent");
     setBad(errs);
-    if (errs.length) return setStatus("invalid");
+    if (errs.length) {
+      setStep(Math.min(...errs.map((k) => CLUB_FIELD_STEP[k] ?? CLUB_STEPS.length)));
+      return setStatus("invalid");
+    }
     setStatus("sending");
     let fileUrls: string[] = [];
     if (uploads && files.length) {
@@ -220,7 +261,10 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
       consent: true,
       _honey: v._honey ?? "",
     });
-    if (r.errors) setBad(r.errors);
+    if (r.errors) {
+      setBad(r.errors);
+      setStep(Math.min(...r.errors.map((k) => CLUB_FIELD_STEP[k] ?? CLUB_STEPS.length)));
+    }
     setStatus(r.ok ? "sent" : r.errors ? "invalid" : "error");
   }
   if (status === "sent")
@@ -231,56 +275,85 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
     );
   const has = (k: string) => bad.includes(k);
   return (
-    <form noValidate onSubmit={onSubmit} data-form="club-application" className="relative mt-6 grid gap-4 text-left sm:grid-cols-2">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={(e) => {
+        // Enter key on an earlier step moves forward instead of sending.
+        if (step !== CLUB_STEPS.length) {
+          e.preventDefault();
+          goNext();
+          return;
+        }
+        onSubmit(e);
+      }}
+      data-form="club-application"
+      onInput={(e) => {
+        // Clear a field's error message once the visitor corrects it.
+        const n = (e.target as HTMLInputElement).name;
+        if (n && bad.includes(n)) {
+          const left = bad.filter((k) => k !== n);
+          setBad(left);
+          if (!left.length && status === "invalid") setStatus("idle");
+        }
+      }}
+      data-step={step}
+      className="relative mt-6 grid w-full min-w-0 max-w-full grid-cols-1 gap-4 text-left sm:grid-cols-2 [&>*]:min-w-0"
+    >
       <Honeypot />
+      <div className="col-span-full min-w-0">
+        <div className="flex items-center justify-between gap-3">
+          <p id="club-apply-progress" className="text-sm font-semibold text-[#1A1A1A]/80" aria-live="polite">
+            Step {step} of {CLUB_STEPS.length}
+            <span className="ml-2 font-normal text-[#1A1A1A]/50">· {CLUB_STEPS[step - 1]}</span>
+          </p>
+          <p className="text-xs font-medium text-[#1A1A1A]/40" aria-hidden>{Math.round((step / CLUB_STEPS.length) * 100)}%</p>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#1A1A1A]/10" role="progressbar" aria-valuemin={1} aria-valuemax={CLUB_STEPS.length} aria-valuenow={step} aria-labelledby="club-apply-progress">
+          <div className="h-full rounded-full bg-[#0E2141] transition-all duration-300 ease-out" style={{ width: `${Math.round((step / CLUB_STEPS.length) * 100)}%` }} />
+        </div>
+      </div>
+      <div data-club-step={1} hidden={step !== 1} className={step === 1 ? "contents" : "hidden"}>
       <Field label={<>Club or coach name<Req /></>}>
-        <input name="club" autoComplete="organization" required aria-invalid={has("club")} className={lightInput} />
+        <input name="club" autoComplete="organization" required aria-invalid={has("club")} className={clubInput} />
         <FieldError show={has("club")}>Please add the club or coach name.</FieldError>
       </Field>
-      <Field label={<>Contact name<Req /></>}>
-        <input name="name" autoComplete="name" required aria-invalid={has("name")} className={lightInput} />
-        <FieldError show={has("name")}>Please add a contact name.</FieldError>
-      </Field>
-      <Field label={<>Email<Req /></>}>
-        <input name="email" type="email" autoComplete="email" required aria-invalid={has("email")} className={lightInput} />
-        <FieldError show={has("email")}>Please add a valid email address.</FieldError>
-      </Field>
       <Field label={<>Sport<Req /></>}>
-        <select name="sport" defaultValue="" required aria-invalid={has("sport")} className={lightInput}>
+        <select name="sport" defaultValue="" required aria-invalid={has("sport")} className={clubInput}>
           <option value="" disabled className="text-black">Choose a sport</option>
           {sports.map((s) => <option key={s.id} value={s.mapLabel ?? s.name} className="text-black">{s.mapLabel ?? s.name}</option>)}
           <option value="Other" className="text-black">Other</option>
         </select>
         <FieldError show={has("sport")}>Please choose a sport.</FieldError>
       </Field>
-      <Field label={<>Town or region<Req /></>}>
-        <input name="location" autoComplete="address-level2" required aria-invalid={has("location")} className={lightInput} />
-        <FieldError show={has("location")}>Please add your town or region.</FieldError>
-      </Field>
-      <Field label={<>Website<Req /></>}>
-        <input name="website" type="url" inputMode="url" autoComplete="url" placeholder="www.yourclub.com" required aria-invalid={has("website")} className={lightInput} />
-        <FieldError show={has("website")}>Please add a website address, like www.yourclub.com.</FieldError>
-      </Field>
-      <Field label={<>Phone<Opt /></>}>
-        <input name="phone" type="tel" autoComplete="tel" aria-invalid={has("phone")} className={lightInput} />
-        <FieldError show={has("phone")}>Please check the phone number.</FieldError>
-      </Field>
       <Field label={<>Facility type<Opt /></>}>
-        <select name="facility" defaultValue="" className={lightInput}>
+        <select name="facility" defaultValue="" className={clubInput}>
           <option value="" className="text-black">Choose one</option>
           {FACILITIES.map((f) => <option key={f} value={f} className="text-black">{f}</option>)}
         </select>
       </Field>
-      <fieldset className="sm:col-span-2 mt-2 grid gap-4 rounded-xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-4 sm:grid-cols-2 sm:p-5">
+      </div>
+      <div data-club-step={2} hidden={step !== 2} className={step === 2 ? "contents" : "hidden"}>
+      <Field label={<>Town or region<Req /></>}>
+        <input name="location" autoComplete="address-level2" required aria-invalid={has("location")} className={clubInput} />
+        <FieldError show={has("location")}>Please add your town or region.</FieldError>
+      </Field>
+      <Field label={<>Website<Req /></>}>
+        <input name="website" type="url" inputMode="url" autoComplete="url" placeholder="www.yourclub.com" required aria-invalid={has("website")} className={clubInput} />
+        <FieldError show={has("website")}>Please add a website address, like www.yourclub.com.</FieldError>
+      </Field>
+      </div>
+      <div data-club-step={3} hidden={step !== 3} className={step === 3 ? "contents" : "hidden"}>
+        <fieldset className="col-span-full mt-2 grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-4 sm:grid-cols-2 sm:p-5">
         <legend className="px-1 text-base font-bold text-[#0E2141]">Qualifications and experience</legend>
         <div className="sm:col-span-2 flex flex-col gap-3">
           <p className="text-sm font-semibold text-[#1A1A1A]/80">Coaching qualifications<Opt /></p>
           {quals.map((q, i) => (
-            <div key={i} className="grid gap-3 rounded-lg border border-[#1A1A1A]/10 bg-white p-3 sm:grid-cols-2" data-row="qualification">
-              <Field label="Qualification name"><input value={q.name} onChange={(e) => setQ(i, "name", e.target.value)} maxLength={120} className={lightInput} /></Field>
-              <Field label="Awarding body"><input value={q.body} onChange={(e) => setQ(i, "body", e.target.value)} maxLength={120} placeholder="e.g. BHPA, BSAC, BASI" className={lightInput} /></Field>
-              <Field label="Level"><input value={q.level} onChange={(e) => setQ(i, "level", e.target.value)} maxLength={60} className={lightInput} /></Field>
-              <Field label={<>Expiry date<Opt /></>}><input type="date" value={q.expiry} onChange={(e) => setQ(i, "expiry", e.target.value)} className={lightInput} /></Field>
+            <div key={i} className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-[#1A1A1A]/10 bg-white p-3 sm:grid-cols-2" data-row="qualification">
+              <Field label="Qualification name"><input value={q.name} onChange={(e) => setQ(i, "name", e.target.value)} maxLength={120} className={clubInput} /></Field>
+              <Field label="Awarding body"><input value={q.body} onChange={(e) => setQ(i, "body", e.target.value)} maxLength={120} placeholder="e.g. BHPA, BSAC, BASI" className={clubInput} /></Field>
+              <Field label="Level"><input value={q.level} onChange={(e) => setQ(i, "level", e.target.value)} maxLength={60} className={clubInput} /></Field>
+              <Field label={<>Expiry date<Opt /></>}><input type="date" value={q.expiry} onChange={(e) => setQ(i, "expiry", e.target.value)} className={clubInput} /></Field>
               {quals.length > 1 && (
                 <button type="button" onClick={() => setQuals((x) => x.filter((_, j) => j !== i))} className={`${smallBtn} justify-self-start`}>Remove this qualification</button>
               )}
@@ -291,16 +364,16 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
           )}
         </div>
         <div className="sm:col-span-2">
-          <Field label={<>Competitions and achievements<Opt /></>}>
-            <textarea name="achievements" rows={3} maxLength={1500} className={lightInput} />
+          <Field label={<>Achievements and notes<Opt /></>}>
+            <textarea name="achievements" rows={3} maxLength={1500} className={clubInput} />
           </Field>
         </div>
         <div className="sm:col-span-2 flex flex-col gap-3">
           {results.map((r, i) => (
-            <div key={i} className="grid gap-3 rounded-lg border border-[#1A1A1A]/10 bg-white p-3 sm:grid-cols-[2fr_1fr_1.5fr]" data-row="result">
-              <Field label="Event"><input value={r.event} onChange={(e) => setR(i, "event", e.target.value)} maxLength={120} className={lightInput} /></Field>
-              <Field label="Year"><input value={r.year} onChange={(e) => setR(i, "year", e.target.value)} inputMode="numeric" maxLength={4} className={lightInput} /></Field>
-              <Field label="Result"><input value={r.result} onChange={(e) => setR(i, "result", e.target.value)} maxLength={120} className={lightInput} /></Field>
+            <div key={i} className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-[#1A1A1A]/10 bg-white p-3 sm:grid-cols-[2fr_1fr_1.5fr]" data-row="result">
+              <Field label="Event"><input value={r.event} onChange={(e) => setR(i, "event", e.target.value)} maxLength={120} className={clubInput} /></Field>
+              <Field label="Year"><input value={r.year} onChange={(e) => setR(i, "year", e.target.value)} inputMode="numeric" maxLength={4} className={clubInput} /></Field>
+              <Field label="Result"><input value={r.result} onChange={(e) => setR(i, "result", e.target.value)} maxLength={120} className={clubInput} /></Field>
               <button type="button" onClick={() => setResults((x) => x.filter((_, j) => j !== i))} className={`${smallBtn} justify-self-start`}>Remove this result</button>
             </div>
           ))}
@@ -308,6 +381,11 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
             <button type="button" onClick={() => setResults((x) => [...x, { event: "", year: "", result: "" }])} className={`${smallBtn} self-start`}>+ Add a competition result</button>
           )}
         </div>
+      </fieldset>
+      </div>
+      <div data-club-step={4} hidden={step !== 4} className={step === 4 ? "contents" : "hidden"}>
+        <fieldset className="col-span-full mt-2 grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-[#1A1A1A]/10 bg-[#F7F7F7] p-4 sm:grid-cols-2 sm:p-5">
+        <legend className="px-1 text-base font-bold text-[#0E2141]">Insurance and evidence</legend>
         <fieldset className="text-sm text-[#1A1A1A]/80">
           <legend className={`font-semibold ${has("insurance") ? "text-red-700" : ""}`}>Do you hold public liability insurance?<Req /></legend>
           <div className="mt-2 flex gap-5">
@@ -317,9 +395,9 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
           </div>
           <FieldError show={has("insurance")}>Please choose yes or no.</FieldError>
         </fieldset>
-        <Field label={<>Insurance provider<Opt /></>}><input name="insurer" maxLength={120} className={lightInput} /></Field>
+        <Field label={<>Insurance provider<Opt /></>}><input name="insurer" maxLength={120} className={clubInput} /></Field>
         <Field label={<>Years coaching<Opt /></>}>
-          <input name="years" type="number" min={0} max={80} inputMode="numeric" aria-invalid={has("years")} className={lightInput} />
+          <input name="years" type="number" min={0} max={80} inputMode="numeric" aria-invalid={has("years")} className={clubInput} />
           <FieldError show={has("years")}>Please enter a number of years.</FieldError>
         </Field>
         {uploads && (
@@ -330,7 +408,7 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
               JPG or PNG, up to 5 files, 10 MB each. Only ESP can see them.
             </p>
             <p className="text-[#1A1A1A]/70">ESP checks all evidence by hand. Uploading it doesn&apos;t mean your club is approved or endorsed.</p>
-            <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#0E2141] file:px-4 file:py-2 file:font-semibold file:text-white" />
+            <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} className="block w-full min-w-0 max-w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#0E2141] file:px-4 file:py-2 file:font-semibold file:text-white" />
             {files.length > 0 && (
               <ul className="flex flex-col gap-1">
                 {files.map((f, i) => (
@@ -345,9 +423,23 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
           </div>
         )}
       </fieldset>
+      </div>
+      <div data-club-step={5} hidden={step !== 5} className={step === 5 ? "contents" : "hidden"}>
+      <Field label={<>Contact name<Req /></>}>
+        <input name="name" autoComplete="name" required aria-invalid={has("name")} className={clubInput} />
+        <FieldError show={has("name")}>Please add a contact name.</FieldError>
+      </Field>
+      <Field label={<>Email<Req /></>}>
+        <input name="email" type="email" autoComplete="email" required aria-invalid={has("email")} className={clubInput} />
+        <FieldError show={has("email")}>Please add a valid email address.</FieldError>
+      </Field>
+      <Field label={<>Phone<Opt /></>}>
+        <input name="phone" type="tel" autoComplete="tel" aria-invalid={has("phone")} className={clubInput} />
+        <FieldError show={has("phone")}>Please check the phone number.</FieldError>
+      </Field>
       <div className="sm:col-span-2">
         <Field label={<>Short message<Opt /></>}>
-          <textarea name="message" rows={4} maxLength={1500} placeholder="Tell us a little about your club or coaching, and whether you'd like to be listed, appear in a video, or both." className={lightInput} />
+          <textarea name="message" rows={4} maxLength={1500} placeholder="Tell us a little about your club or coaching, and whether you'd like to be listed, appear in a video, or both." className={clubInput} />
         </Field>
       </div>
       <div className="sm:col-span-2 flex flex-col gap-3 text-sm text-[#1A1A1A]/80">
@@ -363,11 +455,27 @@ export function ClubApplicationForm({ uploads = false }: { uploads?: boolean }) 
           </span>
         </label>
       </div>
-      <div className="sm:col-span-2 flex flex-col items-center gap-2">
-        <button type="submit" disabled={status === "sending"} className="inline-flex h-12 items-center justify-center rounded-lg bg-[#0E2141] px-8 text-[15px] font-semibold text-white transition hover:bg-[#1B3A6B] disabled:opacity-60">
-          {status === "sending" ? "Sending…" : "Send application"}
-        </button>
-        <Message status={status} sent="" />
+      </div>
+      <div className="col-span-full flex flex-wrap items-center gap-3 border-t border-[#1A1A1A]/10 pt-5">
+        {step > 1 && (
+          <button type="button" onClick={goBack} className="inline-flex items-center justify-center rounded-lg border border-[#1A1A1A]/25 bg-[#1A1A1A]/5 px-6 py-3 text-sm font-semibold text-[#1A1A1A] transition hover:border-[#0E2141] hover:text-[#0E2141] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]">
+            Back
+          </button>
+        )}
+        <div className="ml-auto">
+          {step < CLUB_STEPS.length ? (
+            <button key="club-next" type="button" onClick={goNext} className="inline-flex items-center justify-center rounded-lg bg-[#0E2141] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1B3A6B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]">
+              Next
+            </button>
+          ) : (
+            <button key="club-send" type="submit" disabled={status === "sending"} className="inline-flex h-12 items-center justify-center rounded-lg bg-[#0E2141] px-8 text-[15px] font-semibold text-white transition hover:bg-[#1B3A6B] disabled:opacity-60">
+              {status === "sending" ? "Sending…" : "Send application"}
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="col-span-full empty:hidden">
+        <Message status={status === "invalid" || status === "error" ? status : "idle"} sent="" />
       </div>
     </form>
   );
