@@ -58,7 +58,6 @@ export default function HowItWorks() {
   const [canNext, setCanNext] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   // While an arrow or dot move is animating, keep the chosen step as the active one.
-  const spacerRef = useRef<HTMLLIElement>(null);
   const pendingRef = useRef<number | null>(null);
   const pendingTimer = useRef<number | undefined>(undefined);
 
@@ -73,7 +72,6 @@ export default function HowItWorks() {
       const el = trackRef.current;
       const list = items();
       if (!el || list.length === 0) return 0;
-      const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
       const max = el.scrollWidth - el.clientWidth;
       return Math.max(0, Math.min(max, list[i].offsetLeft - list[0].offsetLeft));
     },
@@ -83,10 +81,23 @@ export default function HowItWorks() {
   const sync = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    const max = el.scrollWidth - el.clientWidth;
+    const atStart = el.scrollLeft <= 2;
+    const atEnd = max > 2 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+    setCanPrev(!atStart);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
     if (pendingRef.current !== null) return;
     const list = items();
+    // At the end of the track the last step is the active one, even on wider screens
+    // where several steps share the same end position.
+    if (atEnd) {
+      setActive(list.length - 1);
+      return;
+    }
+    if (atStart) {
+      setActive(0);
+      return;
+    }
     let best = 0;
     let bestDist = Infinity;
     list.forEach((_, i) => {
@@ -98,27 +109,6 @@ export default function HowItWorks() {
     });
     setActive(best);
   }, [items, targetFor]);
-
-  // Size the trailing spacer so the last step can slide fully to the left edge on every screen size.
-  useEffect(() => {
-    const el = trackRef.current;
-    const spacer = spacerRef.current;
-    if (!el || !spacer) return;
-    const fit = () => {
-      spacer.style.width = "0px";
-      const list = items();
-      if (list.length < 2) return;
-      const lastTarget = list[list.length - 1].offsetLeft - list[0].offsetLeft;
-      const max = el.scrollWidth - el.clientWidth;
-      const extra = lastTarget - max;
-      if (extra > 0) spacer.style.width = Math.ceil(extra) + "px";
-      sync();
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [items, sync]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -148,6 +138,43 @@ export default function HowItWorks() {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
+
+  // Arrows move to the next distinct resting position. On wider screens the later
+  // steps share the end position, so stepping by index alone would not move back.
+  const stepBy = useCallback(
+    (dir: 1 | -1) => {
+      const el = trackRef.current;
+      if (!el) return;
+      const here = el.scrollLeft;
+      const stops = steps.map((_, i) => targetFor(i));
+      let target: number;
+      let index: number;
+      if (dir === 1) {
+        index = stops.findIndex((t) => t > here + 2);
+        if (index === -1) index = steps.length - 1;
+        target = stops[index];
+      } else {
+        index = -1;
+        stops.forEach((t, i) => {
+          if (t < here - 2) index = i;
+        });
+        if (index === -1) index = 0;
+        target = stops[index];
+      }
+      // Landing at the end of the track lights the last dot.
+      const max = el.scrollWidth - el.clientWidth;
+      if (max > 2 && target >= max - 2) index = steps.length - 1;
+      pendingRef.current = index;
+      setActive(index);
+      el.scrollTo({ left: target, behavior: reducedMotion ? "auto" : "smooth" });
+      window.clearTimeout(pendingTimer.current);
+      pendingTimer.current = window.setTimeout(() => {
+        pendingRef.current = null;
+        sync();
+      }, 900);
+    },
+    [reducedMotion, sync, targetFor],
+  );
 
   const goTo = useCallback(
     (i: number) => {
@@ -185,7 +212,7 @@ export default function HowItWorks() {
               aria-label="Previous step"
               aria-controls="how-it-works-track"
               disabled={!canPrev}
-              onClick={() => goTo(active - 1)}
+              onClick={() => stepBy(-1)}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1A1A1A]/15 bg-[#F7F7F7] text-[#0E2141] transition hover:border-[#0E2141] hover:bg-white disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10 ${focusRing}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -197,7 +224,7 @@ export default function HowItWorks() {
               aria-label="Next step"
               aria-controls="how-it-works-track"
               disabled={!canNext}
-              onClick={() => goTo(active + 1)}
+              onClick={() => stepBy(1)}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1A1A1A]/15 bg-[#F7F7F7] text-[#0E2141] transition hover:border-[#0E2141] hover:bg-white disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10 ${focusRing}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -250,8 +277,6 @@ export default function HowItWorks() {
                 </div>
               </li>
             ))}
-            {/* Trailing space so the last steps can slide fully into view on wider screens. */}
-            <li ref={spacerRef} aria-hidden="true" data-spacer className="shrink-0" />
           </ol>
         </div>
 
