@@ -133,16 +133,22 @@ export default function SportsCarousel() {
       })}
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" aria-hidden />
+      {/* Soft shade at the top only, so the wording moved up there stays readable over bright skies (Matthew, 25 Dec 2026). */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-black/55 via-black/25 to-transparent sm:h-80" aria-hidden />
 
-      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        <p className="text-xs font-semibold tracking-[0.18em] text-white/85 sm:text-sm">EXTREME SPORTS COACHING, UK-WIDE</p>
+      {/* Hero wording moved to the top of the carousel, just below the header (Matthew, 25 Dec 2026: "Move this written description at the top of the carousel"). */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto max-w-7xl px-5 pt-6 sm:px-8 sm:pt-8 lg:px-10">
+        <p className="text-xs font-semibold tracking-[0.18em] text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] sm:text-sm">EXTREME SPORTS COACHING, UK-WIDE</p>
         <span className="mt-3 block h-px w-16 bg-white" aria-hidden />
         {/* Hero headline (Matthew, 25 Dec 2026, via Chief of Staff): replaces the old "Get trained by a pro." line. */}
         <p className="mt-4 max-w-3xl text-balance text-[1.35rem] font-semibold leading-[1.25] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-3xl sm:leading-[1.2] lg:text-4xl">
           Bespoke coaching, full qualifications, and group expeditions — vetted and organised for you.
         </p>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
         <h1 className="sr-only">Extreme Sports Promotions</h1>
-        <h2 key={sport.id} className="mt-4 text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl" aria-live="polite">
+        <h2 key={sport.id} className="text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl" aria-live="polite">
           {sport.name}
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{sport.description}</p>
