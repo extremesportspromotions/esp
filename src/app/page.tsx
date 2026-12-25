@@ -56,8 +56,11 @@ export default function Home() {
             <p className="mt-2 text-base leading-relaxed text-[#1A1A1A]/70 sm:text-lg">
               Tailor-made bespoke trips for you or your team.
             </p>
-            <p className="mt-3 text-sm font-medium tracking-[0.04em] text-[#0E2141] sm:text-[15px]">
-              Become qualified <span className="px-1.5 text-[#0E2141]/45" aria-hidden>·</span> Free guides
+            {/* Stacked on phones, inline with a middle dot from the small breakpoint up (Matthew, 25 Dec 2026). */}
+            <p className="mt-3 flex flex-col gap-1 text-sm font-medium tracking-[0.04em] text-[#0E2141] sm:flex-row sm:items-baseline sm:gap-0 sm:text-[15px]">
+              <span>Become qualified</span>
+              <span className="hidden px-2 text-[#0E2141]/45 sm:inline" aria-hidden>·</span>
+              <span>Price ranges are in our free guides</span>
             </p>
           </div>
           <SportsDirectory />
