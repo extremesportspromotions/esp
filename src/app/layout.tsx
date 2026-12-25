@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Extreme Sports Promotions | Get trained by a pro",
   description:
-    "Get trained by a pro. We find you the right UK coach across 16 extreme sports, from skydiving to surfing.",
+    "All 130 extreme sports guides are free to read, with no sign-up or paywall. Our £19.99 per person match fee covers coach matching, vetting and organising qualifications or group trips, with a full 14-day refund if we do not match you.",
   icons: {
     icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Extreme Sports Promotions",
     description:
-      "Get trained by a pro. We find you the right UK coach across 16 extreme sports, from skydiving to surfing.",
+      "All 130 extreme sports guides are free to read, with no sign-up or paywall. Our £19.99 per person match fee covers coach matching, vetting and organising qualifications or group trips, with a full 14-day refund if we do not match you.",
     type: "website",
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "ESP Extreme Sports Promotions logo" }],
   },
