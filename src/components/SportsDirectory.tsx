@@ -428,6 +428,13 @@ function SportCard({ card, eager, clone = false }: { card: DirectoryCard; eager:
             className="object-cover transition duration-500 group-hover:scale-[1.04]"
             style={card.position ? { objectPosition: card.position } : undefined}
           />
+          {/* "Guide" label in the top-left corner of each sport card photo (Matthew, 25 Dec 2026). */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-3 rounded-md bg-[#0E2141]/90 px-2.5 py-1 text-xs font-semibold tracking-wide text-white shadow-sm backdrop-blur-[2px]"
+          >
+            Guide
+          </span>
         </div>
         <div className="flex flex-1 flex-col pt-3.5">
           <h4 className="text-lg font-semibold leading-snug tracking-tight text-[#1A1A1A] sm:text-xl">{card.title}</h4>
