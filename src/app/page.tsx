@@ -46,7 +46,7 @@ export default function Home() {
         <p className="sr-only">Extreme Sports Promotions. Bespoke coaching, full qualifications, and group expeditions — vetted and organised for you.</p>
         <SportsCarousel />
 
-        <section aria-labelledby="sports-heading" className="mx-auto max-w-[90rem] px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10 lg:pb-28">
+        <section aria-labelledby="sports-heading" className="mx-auto max-w-[90rem] px-5 pb-2 pt-10 sm:px-8 sm:pt-14 lg:px-10">
           {/* Header row: Matthew's wording replaces "Pick a sport", and "From £19.99 per person" is removed
               (preview, 25 Dec 2026). Plain typography only, keeping the existing subtle divider rule. */}
           <div className="mb-8 border-b border-[#1A1A1A]/10 pb-5 sm:mb-10 sm:pb-6">
