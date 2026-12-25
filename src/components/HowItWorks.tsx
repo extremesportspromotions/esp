@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type Step = {
   step: string;
@@ -43,58 +46,238 @@ const steps: Step[] = [
   },
 ];
 
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2141]";
+
+// Swipeable step carousel matching the sport card carousels (preview, 25 Dec 2026).
+// Wording, photos and the closing tagline are unchanged.
 export default function HowItWorks() {
+  const trackRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  // While an arrow or dot move is animating, keep the chosen step as the active one.
+  const spacerRef = useRef<HTMLLIElement>(null);
+  const pendingRef = useRef<number | null>(null);
+  const pendingTimer = useRef<number | undefined>(undefined);
+
+  const items = useCallback(() => {
+    const el = trackRef.current;
+    return el ? Array.from(el.querySelectorAll<HTMLElement>(":scope > li[data-step]")) : [];
+  }, []);
+
+  /** Scroll position that brings step i to the left edge (clamped to the end of the track). */
+  const targetFor = useCallback(
+    (i: number) => {
+      const el = trackRef.current;
+      const list = items();
+      if (!el || list.length === 0) return 0;
+      const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+      const max = el.scrollWidth - el.clientWidth;
+      return Math.max(0, Math.min(max, list[i].offsetLeft - list[0].offsetLeft));
+    },
+    [items],
+  );
+
+  const sync = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    if (pendingRef.current !== null) return;
+    const list = items();
+    let best = 0;
+    let bestDist = Infinity;
+    list.forEach((_, i) => {
+      const d = Math.abs(targetFor(i) - el.scrollLeft);
+      if (d < bestDist - 1) {
+        bestDist = d;
+        best = i;
+      }
+    });
+    setActive(best);
+  }, [items, targetFor]);
+
+  // Size the trailing spacer so the last step can slide fully to the left edge on every screen size.
+  useEffect(() => {
+    const el = trackRef.current;
+    const spacer = spacerRef.current;
+    if (!el || !spacer) return;
+    const fit = () => {
+      spacer.style.width = "0px";
+      const list = items();
+      if (list.length < 2) return;
+      const lastTarget = list[list.length - 1].offsetLeft - list[0].offsetLeft;
+      const max = el.scrollWidth - el.clientWidth;
+      const extra = lastTarget - max;
+      if (extra > 0) spacer.style.width = Math.ceil(extra) + "px";
+      sync();
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [items, sync]);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    sync();
+    const onScroll = () => sync();
+    const clearPending = () => {
+      pendingRef.current = null;
+      window.clearTimeout(pendingTimer.current);
+      sync();
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("scrollend", clearPending);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      el.removeEventListener("scrollend", clearPending);
+      window.removeEventListener("resize", onScroll);
+      window.clearTimeout(pendingTimer.current);
+    };
+  }, [sync]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const goTo = useCallback(
+    (i: number) => {
+      const el = trackRef.current;
+      if (!el) return;
+      const next = Math.max(0, Math.min(steps.length - 1, i));
+      pendingRef.current = next;
+      setActive(next);
+      el.scrollTo({ left: targetFor(next), behavior: reducedMotion ? "auto" : "smooth" });
+      window.clearTimeout(pendingTimer.current);
+      pendingTimer.current = window.setTimeout(() => {
+        pendingRef.current = null;
+        sync();
+      }, 900);
+    },
+    [reducedMotion, sync, targetFor],
+  );
+
   return (
     <section id="how-it-works" className="scroll-mt-28 bg-[#FFFFFF]">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">
-            How it works
-          </p>
-          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
-            How our booking system works
-          </h2>
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/55 sm:text-sm">
+              How it works
+            </p>
+            <h2 className="font-display mt-1.5 text-2xl font-bold text-[#1A1A1A] sm:text-3xl">
+              How our booking system works
+            </h2>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Previous step"
+              aria-controls="how-it-works-track"
+              disabled={!canPrev}
+              onClick={() => goTo(active - 1)}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1A1A1A]/15 bg-[#F7F7F7] text-[#0E2141] transition hover:border-[#0E2141] hover:bg-white disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10 ${focusRing}`}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Next step"
+              aria-controls="how-it-works-track"
+              disabled={!canNext}
+              onClick={() => goTo(active + 1)}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1A1A1A]/15 bg-[#F7F7F7] text-[#0E2141] transition hover:border-[#0E2141] hover:bg-white disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10 ${focusRing}`}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <ol className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
-          {steps.map((s) => (
-            <li
-              key={s.step}
-              className="relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#1A1A1A]/10 bg-white"
-            >
-              <div className="relative aspect-[16/9] w-full bg-[#F7F7F7]">
-                <Image
-                  src={s.image}
-                  alt={s.alt}
-                  fill
-                  sizes="(min-width: 1152px) 560px, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <div className="flex flex-1 flex-col px-4 py-3.5 sm:p-5">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-sm font-semibold tracking-[0.12em] text-[#0E2141]/60">
-                    {s.step}
-                  </span>
-                  <h3 className="text-base font-semibold text-[#0E2141] sm:text-lg">{s.title}</h3>
+        <div className="-mx-4 mt-5 sm:-mx-6">
+          <ol
+            id="how-it-works-track"
+            ref={trackRef}
+            aria-label="How our booking system works, steps 1 to 4"
+            data-how-it-works-track
+            className="flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:scroll-px-6 sm:gap-4 sm:px-6"
+          >
+            {steps.map((s, i) => (
+              <li
+                key={s.step}
+                data-step={s.step}
+                aria-label={`Step ${i + 1} of ${steps.length}`}
+                className="relative flex w-[82vw] max-w-[310px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#1A1A1A]/10 bg-white sm:w-[46%] sm:max-w-none lg:w-[37%]"
+              >
+                <div className="relative aspect-[16/9] w-full bg-[#F7F7F7]">
+                  <Image
+                    src={s.image}
+                    alt={s.alt}
+                    fill
+                    sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 310px"
+                    className="object-cover object-center"
+                  />
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#1A1A1A]/70 sm:text-[15px]">{s.body}</p>
-                {s.note && (
-                  <p
-                    data-fee-note
-                    className="mt-3 rounded-md bg-[#0E2141]/[0.06] px-3 py-1.5 text-sm font-semibold leading-snug text-[#0E2141]"
-                  >
-                    {s.note}
-                  </p>
-                )}
-              </div>
-            </li>
+                <div className="flex flex-1 flex-col px-4 py-3.5 sm:p-5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-sm font-semibold tracking-[0.12em] text-[#0E2141]/60">
+                      {s.step}
+                    </span>
+                    <h3 className="text-base font-semibold text-[#0E2141] sm:text-lg">{s.title}</h3>
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1A1A1A]/70 sm:text-[15px]">{s.body}</p>
+                  {s.note && (
+                    <p
+                      data-fee-note
+                      className="mt-3 rounded-md bg-[#0E2141]/[0.06] px-3 py-1.5 text-sm font-semibold leading-snug text-[#0E2141]"
+                    >
+                      {s.note}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+            {/* Trailing space so the last steps can slide fully into view on wider screens. */}
+            <li ref={spacerRef} aria-hidden="true" data-spacer className="shrink-0" />
+          </ol>
+        </div>
+
+        <div className="mt-3 flex items-center justify-center gap-1" role="group" aria-label="Choose a step">
+          {steps.map((s, i) => (
+            <button
+              key={s.step}
+              type="button"
+              aria-label={`Go to step ${s.step}: ${s.title}`}
+              aria-current={active === i ? "step" : undefined}
+              onClick={() => goTo(i)}
+              className={`inline-flex h-6 w-6 items-center justify-center rounded-full ${focusRing}`}
+            >
+              <span
+                aria-hidden
+                className={`block h-2 w-2 rounded-full transition-colors ${
+                  active === i ? "bg-[#0E2141]" : "bg-[#1A1A1A]/25"
+                }`}
+              />
+            </button>
           ))}
-        </ol>
+        </div>
 
         <p
           data-how-it-works-tagline
-          className="mt-5 text-center text-sm font-medium leading-relaxed text-[#1A1A1A]/75 sm:mt-6 sm:text-base"
+          className="mt-4 text-center text-sm font-medium leading-relaxed text-[#1A1A1A]/75 sm:mt-5 sm:text-base"
         >
           ESP matches and organises your sports training and events. Direct, efficient, no fuss.
         </p>
