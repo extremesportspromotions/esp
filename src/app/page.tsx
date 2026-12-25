@@ -50,17 +50,18 @@ export default function Home() {
           {/* Header row: Matthew's wording replaces "Pick a sport", and "From £19.99 per person" is removed
               (preview, 25 Dec 2026). Plain typography only, keeping the existing subtle divider rule. */}
           <div className="mb-8 border-b border-[#1A1A1A]/10 pb-5 sm:mb-10 sm:pb-6">
-            <h2 id="sports-heading" className="text-2xl font-semibold tracking-tight text-[#1A1A1A] sm:text-3xl">
+            {/* Four stacked lines in one ESP navy, same order on phone and desktop (Matthew, 25 Dec 2026). */}
+            <h2 id="sports-heading" className="text-2xl font-bold tracking-tight text-[#0E2141] sm:text-3xl">
               We organise your training and events
             </h2>
-            <p className="mt-2 text-base leading-relaxed text-[#1A1A1A]/70 sm:text-lg">
+            <p className="mt-2.5 text-base font-medium leading-relaxed text-[#0E2141] sm:mt-3 sm:text-lg">
               Tailor-made bespoke trips for you or your team.
             </p>
-            {/* Stacked on phones, inline with a middle dot from the small breakpoint up (Matthew, 25 Dec 2026). */}
-            <p className="mt-3 flex flex-col gap-1 text-sm font-medium tracking-[0.04em] text-[#0E2141] sm:flex-row sm:items-baseline sm:gap-0 sm:text-[15px]">
-              <span>Become qualified</span>
-              <span className="hidden px-2 text-[#0E2141]/45 sm:inline" aria-hidden>·</span>
-              <span>Price ranges are in our free guides</span>
+            <p className="mt-1 text-base font-medium leading-relaxed text-[#0E2141] sm:text-lg">
+              Price ranges are in our free guides
+            </p>
+            <p className="mt-1 text-base font-medium leading-relaxed text-[#0E2141] sm:text-lg">
+              Become qualified
             </p>
           </div>
           <SportsDirectory />
