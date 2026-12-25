@@ -3,11 +3,9 @@ import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import SportsCarousel from "@/components/SportsCarousel";
 import SportsDirectory from "@/components/SportsDirectory";
-import HomeClarity from "@/components/HomeClarity";
 import HowItWorks from "@/components/HowItWorks";
-import HomeFaq from "@/components/HomeFaq";
 import ContactForm from "@/components/ContactForm";
-import { MATCH_FEE_ROWS } from "@/components/MatchFeeTable";
+import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 
 const HOME_DESCRIPTION =
   "All 130 extreme sports guides are free to read, with no sign-up or paywall. Our £19.99 per person match fee covers coach matching, vetting and organising qualifications or group trips, with a full 14-day refund if we do not match you.";
@@ -36,6 +34,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <OrganizationJsonLd />
       <TopBar active="bookings" />
       <main id="main" className="flex-1 overflow-x-clip bg-white">
         {/* Title shot: the same video carousel as the top of /find-a-coach (Matthew, 16 Dec 2026).
@@ -47,15 +46,19 @@ export default function Home() {
         <p className="sr-only">Extreme Sports Promotions. Get trained by a pro.</p>
         <SportsCarousel />
 
-        {/* Positioning line and three trust points, directly under the carousel (preview, 25 Dec 2026). */}
-        <HomeClarity />
-
         <section aria-labelledby="sports-heading" className="mx-auto max-w-[90rem] px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10 lg:pb-28">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-[#1A1A1A]/10 pb-5 sm:mb-10">
+          {/* Header row: Matthew's wording replaces "Pick a sport", and "From £19.99 per person" is removed
+              (preview, 25 Dec 2026). Plain typography only, keeping the existing subtle divider rule. */}
+          <div className="mb-8 border-b border-[#1A1A1A]/10 pb-5 sm:mb-10 sm:pb-6">
             <h2 id="sports-heading" className="text-2xl font-semibold tracking-tight text-[#1A1A1A] sm:text-3xl">
-              Pick a sport
+              We organise your training and events
             </h2>
-            <p className="text-sm text-[#1A1A1A]/60 sm:text-base">From {MATCH_FEE_ROWS[0].fee}</p>
+            <p className="mt-2 text-base leading-relaxed text-[#1A1A1A]/70 sm:text-lg">
+              Tailor-made bespoke trips for you or your team.
+            </p>
+            <p className="mt-3 text-sm font-medium tracking-[0.04em] text-[#0E2141] sm:text-[15px]">
+              Become qualified <span className="px-1.5 text-[#0E2141]/45" aria-hidden>·</span> Free guides
+            </p>
           </div>
           <SportsDirectory />
         </section>
@@ -64,8 +67,6 @@ export default function Home() {
             form, always open (Matthew, 16 Dec 2026: "remove the picture card you put in for enquiries and leave
             how it works and booking enquiries out in full underneath the cards"). Same components as /find-a-coach. */}
         <HowItWorks />
-        {/* Compact FAQ with FAQPage and Organization structured data (preview, 25 Dec 2026). */}
-        <HomeFaq />
         <ContactForm />
       </main>
       <Footer />
