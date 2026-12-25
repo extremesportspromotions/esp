@@ -437,11 +437,11 @@ function SportCard({ card, eager, clone = false }: { card: DirectoryCard; eager:
       {/* Plain link so the homepage reloads and the booking form reads ?sport= and preselects it. */}
       <a
         href={`/?sport=${card.id}#enquire`}
-        aria-label={`Book now: ${card.title}`}
+        aria-label={`Find a Coach: ${card.title}`}
         tabIndex={clone ? -1 : undefined}
         className={`mt-4 inline-flex h-11 items-center justify-center self-start rounded-lg bg-[#0E2141] px-6 text-[15px] font-semibold text-white transition hover:bg-[#1B3A6B] ${focusRing}`}
       >
-        Book now
+        Find a Coach
       </a>
     </li>
   );

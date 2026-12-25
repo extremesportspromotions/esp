@@ -137,6 +137,10 @@ export default function SportsCarousel() {
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
         <p className="text-xs font-semibold tracking-[0.18em] text-white/85 sm:text-sm">EXTREME SPORTS COACHING, UK-WIDE</p>
         <span className="mt-3 block h-px w-16 bg-white" aria-hidden />
+        {/* Hero headline (Matthew, 25 Dec 2026, via Chief of Staff): replaces the old "Get trained by a pro." line. */}
+        <p className="mt-4 max-w-3xl text-balance text-[1.35rem] font-semibold leading-[1.25] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-3xl sm:leading-[1.2] lg:text-4xl">
+          Bespoke coaching, full qualifications, and group expeditions — vetted and organised for you.
+        </p>
         <h1 className="sr-only">Extreme Sports Promotions</h1>
         <h2 key={sport.id} className="mt-4 text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl" aria-live="polite">
           {sport.name}

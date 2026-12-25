@@ -43,7 +43,7 @@ export default function Home() {
         <h1 id="directory-heading" className="sr-only">
           Bookings
         </h1>
-        <p className="sr-only">Extreme Sports Promotions. Get trained by a pro.</p>
+        <p className="sr-only">Extreme Sports Promotions. Bespoke coaching, full qualifications, and group expeditions — vetted and organised for you.</p>
         <SportsCarousel />
 
         <section aria-labelledby="sports-heading" className="mx-auto max-w-[90rem] px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10 lg:pb-28">
