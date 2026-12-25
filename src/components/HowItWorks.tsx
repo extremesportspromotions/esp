@@ -15,9 +15,10 @@ const steps: Step[] = [
   {
     step: "01",
     title: "Submit Enquiry",
-    body: "Tell us what you want. Complete a short enquiry for solo training or group events. Pay the £19.99 organisation fee to begin.",
+    body: "Tell us what you want. Complete a short enquiry for solo training or group events. Pay our £19.99 per person fee for our matching service.",
     image: "/images/how-it-works/step-1-submit-enquiry.jpg",
     alt: "A customer completing an online enquiry form on a laptop at home",
+    note: "Full refund if we can't match you within 14 days.",
   },
   {
     step: "02",
@@ -28,11 +29,10 @@ const steps: Step[] = [
   },
   {
     step: "03",
-    title: "Payments",
-    body: "Pay ESP’s organisation fee through our secure payment system. You then pay the provider the agreed rates for the event or training.",
+    title: "Payment",
+    body: "You pay the provider / coaching directly for their services.",
     image: "/images/how-it-works/step-3-payments.jpg",
     alt: "A customer paying by card on a secure card payment terminal",
-    note: "£19.99 per person · Full refund if we can't match you within 14 days.",
   },
   {
     step: "04",
