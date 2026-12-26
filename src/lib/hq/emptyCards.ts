@@ -164,517 +164,9 @@ const CARD_2_BLUEPRINTS: Record<number, { name: string; blueprint: HqFolderBluep
 
 export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
   {
-    n: 2,
-    slug: "card-2",
-    title: "Card 2 – Market Sectors",
-    folders: f(["Training", "Corporate", "Tailor-Made", "International"]).map((fo) => ({
-      ...fo,
-      name: CARD_2_BLUEPRINTS[fo.n].name,
-      blueprint: CARD_2_BLUEPRINTS[fo.n].blueprint,
-    })),
-  },
-  {
-    "n": 3,
-    "slug": "card-3",
-    "title": "Card 3 – Shop",
-    "folders": [
-      {
-        "n": 1,
-        "name": "Clothing Brand",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Clothing Brand",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Develop and grow the ESP clothing brand using the existing print-on-demand model.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Established",
-            "text": "Print-on-demand already in place, with no stock, warehouse or high overheads. Shop already live on the website.",
-            "tone": "box"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Brand Development",
-                "text": "Strengthen identity as an extension of the extreme-sports brand. Consistent visuals. Relevant collections."
-              },
-              {
-                "title": "Products & Collections",
-                "text": "Incremental releases on existing POD. Core items first. Themed collections tied to sports/guides."
-              },
-              {
-                "title": "Marketing & Sales",
-                "text": "Optimise existing website shop. Use planned social/content. Track sources."
-              },
-              {
-                "title": "Print-on-Demand Operations",
-                "text": "Refine supplier performance. Simple tracking of orders and popular items. Lightweight design process."
-              },
-              {
-                "title": "Scalability",
-                "text": "Clothing Operations role. Capacity triggers based on order volume. Automation for status and reporting."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "Recognisable brand generating revenue without stockholding or traditional retail.",
-            "tone": "callout"
-          }
-        ]
-      },
-      {
-        "n": 2,
-        "name": "Affiliate Marketing",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Affiliate Marketing",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Develop a scalable affiliate operation connecting audience with relevant products and services.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Established",
-            "text": "Joined Awin. Applications on hold until 1,000 followers. Audience growth is immediate priority.",
-            "tone": "box"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Affiliate Development",
-                "text": "Complete preparation for launch. Maintain Awin relationship. Document activation process."
-              },
-              {
-                "title": "Product Selection",
-                "text": "Categories aligned with 17 sports. Shortlist merchants ready for when the threshold is met. No stock or fulfilment."
-              },
-              {
-                "title": "Marketing & Promotion",
-                "text": "Natural placement in existing guides and pages. Clear disclosure. Track interest."
-              },
-              {
-                "title": "Sales & Tracking",
-                "text": "Use Awin reporting. Internal log by page and sport. Monthly review."
-              },
-              {
-                "title": "Scalability",
-                "text": "Affiliate Coordinator role. Triggers based on revenue and volume. Expansion only after core is stable."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "A growing affiliate revenue stream across the Sports Directory.",
-            "tone": "callout"
-          }
-        ]
-      },
-      {
-        "n": 3,
-        "name": "Platforms",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Sales Platforms",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Build a scalable multi-platform online sales operation for equipment and products relevant to the directory.",
-            "tone": "plain"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Platform Selection",
-                "text": "Compare low-overhead options supporting dropship or platform-fulfilled models. Evaluate fees, fulfilment, website connection."
-              },
-              {
-                "title": "Website Integration",
-                "text": "Connect platforms to the existing website as additional channels. Keep control of the customer journey."
-              },
-              {
-                "title": "Product Listings",
-                "text": "Centralised data for equipment across sports. Suppliers handle fulfilment. Start limited."
-              },
-              {
-                "title": "Sales Management",
-                "text": "Platform-native payments and reporting. Simple internal tracking. Clear rules so issues stay with the supplier or platform."
-              },
-              {
-                "title": "Scalability",
-                "text": "Platforms Coordinator role. Triggers based on volume and number of platforms. Automation for sync and reporting."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "Multi-platform sales without stockholding, warehousing or traditional retail.",
-            "tone": "callout"
-          }
-        ]
-      },
-      {
-        "n": 4,
-        "name": "Partnerships",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Commercial Partnerships",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Build a network of commercial partnerships expanding product offering and creating revenue.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Established",
-            "text": "Businesses already listed in the Sports Directory. Existing relationships as opportunities. Potential partners include Go Outdoors and specialist retailers, offering equipment without holding stock.",
-            "tone": "box"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Partner Identification",
-                "text": "Start with directory businesses. Prioritise referral, affiliate and external fulfilment models."
-              },
-              {
-                "title": "Relationship Development",
-                "text": "Use directory listings as the starting point. Outline mutual benefits. Track stages."
-              },
-              {
-                "title": "Partnership Agreements",
-                "text": "Simple referral, affiliate or sales terms. Partner handles fulfilment. Manageable by coordinator."
-              },
-              {
-                "title": "Product Promotion",
-                "text": "Integrate into website, guides and media. Clear disclosure. Track performance."
-              },
-              {
-                "title": "Scalability",
-                "text": "Partnerships Coordinator role. Triggers based on number of partners and revenue. Path to dedicated management when justified."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "A strong partner network offering products across the directory and generating sustainable revenue.",
-            "tone": "callout"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "n": 4,
-    "slug": "card-4",
-    "title": "Card 4 – Media",
-    "folders": [
-      {
-        "n": 1,
-        "name": "Promotions",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Promotions",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Department",
-            "text": "Media",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Lead",
-            "text": "ESP Promoter",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Build ESP’s reputation, audience and club relationships through visits, reviews, promotional content and social media.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Established approach",
-            "text": "Founder initially works as ESP Promoter. Personal club visits. Mobile-phone recording. Genuine written and video reviews. Publish to social, YouTube, Google, Directory, guides, blogs and vlogs.",
-            "tone": "box"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Club Visits & Networking",
-                "text": "Repeatable process for visiting clubs, meeting people and building relationships."
-              },
-              {
-                "title": "Reviews & Recording",
-                "text": "Consistent method for capturing genuine experiences and producing written + video reviews."
-              },
-              {
-                "title": "Social Media & YouTube",
-                "text": "Regular publishing schedule across platforms. Focus on quality and consistency."
-              },
-              {
-                "title": "Website & Search Presence",
-                "text": "Add reviews and supporting content to existing Directory, guides, blogs and Google."
-              },
-              {
-                "title": "Growth & Scalability",
-                "text": "Systems and hand-off so future promoters and reviewers can take over visits and production, without the founder as a permanent bottleneck."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "Recognised promotional agency with growing audience, strong club relationships and a library of genuine extreme-sports content.",
-            "tone": "callout"
-          }
-        ]
-      },
-      {
-        "n": 2,
-        "name": "Events",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Events & Productions",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Department",
-            "text": "Media",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Lead",
-            "text": "ESP Promoter",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Organise multi-club events and professional filming that make advertising more affordable while generating promotional content for ESP and participating businesses.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Established model",
-            "text": "ESP organises and coordinates. Clubs participate in shared events (including club-vs-club). Businesses share filming costs. Self-employed videographers paid per event (not employed by ESP). Footage shared. All parties promote through own channels for cross-traffic.",
-            "tone": "box"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Event Development",
-                "text": "Plan and structure multi-club events and challenges."
-              },
-              {
-                "title": "Club Participation",
-                "text": "Recruit and coordinate clubs into shared promotional events."
-              },
-              {
-                "title": "Videographer Management",
-                "text": "Coordinate self-employed videographers on a per-event basis."
-              },
-              {
-                "title": "Content Production & Promotion",
-                "text": "Manage shared footage, usage agreements and distribution across channels."
-              },
-              {
-                "title": "Growth & Scalability",
-                "text": "Repeatable system expandable across sports, locations and countries. Flexible workforce, no unnecessary permanent costs."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "ESP as multi-club event and media organiser making professional advertising accessible while creating shared promotional value and revenue.",
-            "tone": "callout"
-          }
-        ]
-      },
-      {
-        "n": 3,
-        "name": "Scripts",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Media Scripts",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Department",
-            "text": "Media",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Create an organised library of original video scripts, concepts and presentation styles for ESP’s promotional, educational, entertainment and event content.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Video styles",
-            "text": "Presenter-led, Documentary, Interviews, Action-led, Educational, Entertainment, Reviews, Short-form social, Long-form YouTube.",
-            "tone": "box"
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Reviews & Club Features",
-                "text": "Scripts and formats for genuine club visits and reviews."
-              },
-              {
-                "title": "Educational & How-To Content",
-                "text": "Structured scripts for training, progression and safety topics."
-              },
-              {
-                "title": "Equipment & Product Content",
-                "text": "Scripts for product features, comparisons and partner items."
-              },
-              {
-                "title": "Competitions & Entertainment",
-                "text": "Formats for events, challenges and engaging entertainment pieces."
-              },
-              {
-                "title": "Promotional & Documentary Content",
-                "text": "Scripts for brand, event and longer-form documentary-style pieces."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "Reusable ESP script library supporting consistent, recognisable and scalable media production usable by presenters, videographers, clubs and media personnel.",
-            "tone": "callout"
-          }
-        ]
-      },
-      {
-        "n": 4,
-        "name": "Network",
-        "blocks": [
-          {
-            "kind": "field",
-            "label": "Operation",
-            "text": "ESP Personnel & Content Network",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Department",
-            "text": "Media",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Objective",
-            "text": "Build a connected network of coaches, instructors, clubs and professionals, supported by a private searchable CV database and long-term content relationships.",
-            "tone": "plain"
-          },
-          {
-            "kind": "field",
-            "label": "Established model",
-            "text": "Personal meetings during visits and events. Collect contacts and basic CVs. Upload and organise in private HQ. Searchable by speciality and experience. Develop relationships for bookings, filming and collaboration. Create educational content with permission. Build connections across sports and locations.",
-            "tone": "box"
-          },
-          {
-            "kind": "list",
-            "heading": "ESP Network Flywheel",
-            "items": [
-              "Visit clubs and meet people.",
-              "Add contacts and CVs to HQ.",
-              "Develop relationships and content opportunities.",
-              "Create and publish reviews, videos and educational material.",
-              "Encourage sharing by clubs and coaches.",
-              "Generate exposure and website traffic.",
-              "Direct audiences back to Directory and Shop.",
-              "Use growing network for further opportunities and content."
-            ]
-          },
-          {
-            "kind": "steps",
-            "items": [
-              {
-                "title": "Coach & Personnel Database",
-                "text": "Searchable private CV records by speciality and experience."
-              },
-              {
-                "title": "Relationships & Networking",
-                "text": "Ongoing relationship development from visits and events."
-              },
-              {
-                "title": "Content Collaboration",
-                "text": "Joint content creation with clear permissions."
-              },
-              {
-                "title": "Educational Content",
-                "text": "Co-created educational material with links back to Directory and Shop."
-              },
-              {
-                "title": "Network Growth & Traffic Flywheel",
-                "text": "Systems so future staff can manage contacts, CVs and relationships independently."
-              }
-            ]
-          },
-          {
-            "kind": "field",
-            "label": "End goal",
-            "text": "Connected extreme-sports network that continuously creates opportunities, content, exposure, traffic and future business for ESP.",
-            "tone": "callout"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "n": 5,
-    "slug": "card-5",
-    "title": "Card 5 – Information Centre",
+    "n": 2,
+    "slug": "card-2",
+    "title": "Card 2 – Information Centre",
     "folders": [
       {
         "n": 1,
@@ -954,9 +446,9 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
     ]
   },
   {
-    "n": 6,
-    "slug": "card-6",
-    "title": "Card 6 – Social Media",
+    "n": 3,
+    "slug": "card-3",
+    "title": "Card 3 – Social Media",
     "folders": [
       {
         "n": 1,
@@ -1019,6 +511,301 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
       {
         "kind": "text",
         "text": "Content is reviews, educational and promotional. The goal is to make it easy for people who want to learn or experience the sports to find ESP."
+      }
+    ]
+  },
+  {
+    n: 4,
+    slug: "card-4",
+    title: "Card 4 – Market Sectors",
+    folders: f(["Training", "Corporate", "Tailor-Made", "International"]).map((fo) => ({
+      ...fo,
+      name: CARD_2_BLUEPRINTS[fo.n].name,
+      blueprint: CARD_2_BLUEPRINTS[fo.n].blueprint,
+    })),
+  },
+  {
+    // Card 5 – Club Visits (added as Card 8, Matthew, 26 Dec 2026; moved to Card 5 in the 26 Dec 2026 reorder). Four blank folders, left empty on purpose.
+    // The folders have no names of their own, so each shows only its "Folder 1" to "Folder 4" label.
+    n: 5,
+    slug: "card-5",
+    title: "Card 5 – Club Visits",
+    folders: f(["", "", "", ""]),
+  },
+  {
+    "n": 6,
+    "slug": "card-6",
+    "title": "Card 6 – Media",
+    "folders": [
+      {
+        "n": 1,
+        "name": "Promotions",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Promotions",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Department",
+            "text": "Media",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Lead",
+            "text": "ESP Promoter",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Build ESP’s reputation, audience and club relationships through visits, reviews, promotional content and social media.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Established approach",
+            "text": "Founder initially works as ESP Promoter. Personal club visits. Mobile-phone recording. Genuine written and video reviews. Publish to social, YouTube, Google, Directory, guides, blogs and vlogs.",
+            "tone": "box"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Club Visits & Networking",
+                "text": "Repeatable process for visiting clubs, meeting people and building relationships."
+              },
+              {
+                "title": "Reviews & Recording",
+                "text": "Consistent method for capturing genuine experiences and producing written + video reviews."
+              },
+              {
+                "title": "Social Media & YouTube",
+                "text": "Regular publishing schedule across platforms. Focus on quality and consistency."
+              },
+              {
+                "title": "Website & Search Presence",
+                "text": "Add reviews and supporting content to existing Directory, guides, blogs and Google."
+              },
+              {
+                "title": "Growth & Scalability",
+                "text": "Systems and hand-off so future promoters and reviewers can take over visits and production, without the founder as a permanent bottleneck."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "Recognised promotional agency with growing audience, strong club relationships and a library of genuine extreme-sports content.",
+            "tone": "callout"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "name": "Events",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Events & Productions",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Department",
+            "text": "Media",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Lead",
+            "text": "ESP Promoter",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Organise multi-club events and professional filming that make advertising more affordable while generating promotional content for ESP and participating businesses.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Established model",
+            "text": "ESP organises and coordinates. Clubs participate in shared events (including club-vs-club). Businesses share filming costs. Self-employed videographers paid per event (not employed by ESP). Footage shared. All parties promote through own channels for cross-traffic.",
+            "tone": "box"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Event Development",
+                "text": "Plan and structure multi-club events and challenges."
+              },
+              {
+                "title": "Club Participation",
+                "text": "Recruit and coordinate clubs into shared promotional events."
+              },
+              {
+                "title": "Videographer Management",
+                "text": "Coordinate self-employed videographers on a per-event basis."
+              },
+              {
+                "title": "Content Production & Promotion",
+                "text": "Manage shared footage, usage agreements and distribution across channels."
+              },
+              {
+                "title": "Growth & Scalability",
+                "text": "Repeatable system expandable across sports, locations and countries. Flexible workforce, no unnecessary permanent costs."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "ESP as multi-club event and media organiser making professional advertising accessible while creating shared promotional value and revenue.",
+            "tone": "callout"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "name": "Scripts",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Media Scripts",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Department",
+            "text": "Media",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Create an organised library of original video scripts, concepts and presentation styles for ESP’s promotional, educational, entertainment and event content.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Video styles",
+            "text": "Presenter-led, Documentary, Interviews, Action-led, Educational, Entertainment, Reviews, Short-form social, Long-form YouTube.",
+            "tone": "box"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Reviews & Club Features",
+                "text": "Scripts and formats for genuine club visits and reviews."
+              },
+              {
+                "title": "Educational & How-To Content",
+                "text": "Structured scripts for training, progression and safety topics."
+              },
+              {
+                "title": "Equipment & Product Content",
+                "text": "Scripts for product features, comparisons and partner items."
+              },
+              {
+                "title": "Competitions & Entertainment",
+                "text": "Formats for events, challenges and engaging entertainment pieces."
+              },
+              {
+                "title": "Promotional & Documentary Content",
+                "text": "Scripts for brand, event and longer-form documentary-style pieces."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "Reusable ESP script library supporting consistent, recognisable and scalable media production usable by presenters, videographers, clubs and media personnel.",
+            "tone": "callout"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "name": "Network",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Personnel & Content Network",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Department",
+            "text": "Media",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Build a connected network of coaches, instructors, clubs and professionals, supported by a private searchable CV database and long-term content relationships.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Established model",
+            "text": "Personal meetings during visits and events. Collect contacts and basic CVs. Upload and organise in private HQ. Searchable by speciality and experience. Develop relationships for bookings, filming and collaboration. Create educational content with permission. Build connections across sports and locations.",
+            "tone": "box"
+          },
+          {
+            "kind": "list",
+            "heading": "ESP Network Flywheel",
+            "items": [
+              "Visit clubs and meet people.",
+              "Add contacts and CVs to HQ.",
+              "Develop relationships and content opportunities.",
+              "Create and publish reviews, videos and educational material.",
+              "Encourage sharing by clubs and coaches.",
+              "Generate exposure and website traffic.",
+              "Direct audiences back to Directory and Shop.",
+              "Use growing network for further opportunities and content."
+            ]
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Coach & Personnel Database",
+                "text": "Searchable private CV records by speciality and experience."
+              },
+              {
+                "title": "Relationships & Networking",
+                "text": "Ongoing relationship development from visits and events."
+              },
+              {
+                "title": "Content Collaboration",
+                "text": "Joint content creation with clear permissions."
+              },
+              {
+                "title": "Educational Content",
+                "text": "Co-created educational material with links back to Directory and Shop."
+              },
+              {
+                "title": "Network Growth & Traffic Flywheel",
+                "text": "Systems so future staff can manage contacts, CVs and relationships independently."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "Connected extreme-sports network that continuously creates opportunities, content, exposure, traffic and future business for ESP.",
+            "tone": "callout"
+          }
+        ]
       }
     ]
   },
@@ -1088,12 +875,225 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
     ]
   },
   {
-    // Card 8 – Club Visits (Matthew, 26 Dec 2026). Four blank folders, left empty on purpose.
-    // The folders have no names of their own, so each shows only its "Folder 1" to "Folder 4" label.
-    n: 8,
-    slug: "card-8",
-    title: "Card 8 – Club Visits",
-    folders: f(["", "", "", ""]),
+    "n": 8,
+    "slug": "card-8",
+    "title": "Card 8 – Shop",
+    "folders": [
+      {
+        "n": 1,
+        "name": "Clothing Brand",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Clothing Brand",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Develop and grow the ESP clothing brand using the existing print-on-demand model.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Established",
+            "text": "Print-on-demand already in place, with no stock, warehouse or high overheads. Shop already live on the website.",
+            "tone": "box"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Brand Development",
+                "text": "Strengthen identity as an extension of the extreme-sports brand. Consistent visuals. Relevant collections."
+              },
+              {
+                "title": "Products & Collections",
+                "text": "Incremental releases on existing POD. Core items first. Themed collections tied to sports/guides."
+              },
+              {
+                "title": "Marketing & Sales",
+                "text": "Optimise existing website shop. Use planned social/content. Track sources."
+              },
+              {
+                "title": "Print-on-Demand Operations",
+                "text": "Refine supplier performance. Simple tracking of orders and popular items. Lightweight design process."
+              },
+              {
+                "title": "Scalability",
+                "text": "Clothing Operations role. Capacity triggers based on order volume. Automation for status and reporting."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "Recognisable brand generating revenue without stockholding or traditional retail.",
+            "tone": "callout"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "name": "Affiliate Marketing",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Affiliate Marketing",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Develop a scalable affiliate operation connecting audience with relevant products and services.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Established",
+            "text": "Joined Awin. Applications on hold until 1,000 followers. Audience growth is immediate priority.",
+            "tone": "box"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Affiliate Development",
+                "text": "Complete preparation for launch. Maintain Awin relationship. Document activation process."
+              },
+              {
+                "title": "Product Selection",
+                "text": "Categories aligned with 17 sports. Shortlist merchants ready for when the threshold is met. No stock or fulfilment."
+              },
+              {
+                "title": "Marketing & Promotion",
+                "text": "Natural placement in existing guides and pages. Clear disclosure. Track interest."
+              },
+              {
+                "title": "Sales & Tracking",
+                "text": "Use Awin reporting. Internal log by page and sport. Monthly review."
+              },
+              {
+                "title": "Scalability",
+                "text": "Affiliate Coordinator role. Triggers based on revenue and volume. Expansion only after core is stable."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "A growing affiliate revenue stream across the Sports Directory.",
+            "tone": "callout"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "name": "Platforms",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Sales Platforms",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Build a scalable multi-platform online sales operation for equipment and products relevant to the directory.",
+            "tone": "plain"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Platform Selection",
+                "text": "Compare low-overhead options supporting dropship or platform-fulfilled models. Evaluate fees, fulfilment, website connection."
+              },
+              {
+                "title": "Website Integration",
+                "text": "Connect platforms to the existing website as additional channels. Keep control of the customer journey."
+              },
+              {
+                "title": "Product Listings",
+                "text": "Centralised data for equipment across sports. Suppliers handle fulfilment. Start limited."
+              },
+              {
+                "title": "Sales Management",
+                "text": "Platform-native payments and reporting. Simple internal tracking. Clear rules so issues stay with the supplier or platform."
+              },
+              {
+                "title": "Scalability",
+                "text": "Platforms Coordinator role. Triggers based on volume and number of platforms. Automation for sync and reporting."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "Multi-platform sales without stockholding, warehousing or traditional retail.",
+            "tone": "callout"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "name": "Partnerships",
+        "blocks": [
+          {
+            "kind": "field",
+            "label": "Operation",
+            "text": "ESP Commercial Partnerships",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Objective",
+            "text": "Build a network of commercial partnerships expanding product offering and creating revenue.",
+            "tone": "plain"
+          },
+          {
+            "kind": "field",
+            "label": "Established",
+            "text": "Businesses already listed in the Sports Directory. Existing relationships as opportunities. Potential partners include Go Outdoors and specialist retailers, offering equipment without holding stock.",
+            "tone": "box"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Partner Identification",
+                "text": "Start with directory businesses. Prioritise referral, affiliate and external fulfilment models."
+              },
+              {
+                "title": "Relationship Development",
+                "text": "Use directory listings as the starting point. Outline mutual benefits. Track stages."
+              },
+              {
+                "title": "Partnership Agreements",
+                "text": "Simple referral, affiliate or sales terms. Partner handles fulfilment. Manageable by coordinator."
+              },
+              {
+                "title": "Product Promotion",
+                "text": "Integrate into website, guides and media. Clear disclosure. Track performance."
+              },
+              {
+                "title": "Scalability",
+                "text": "Partnerships Coordinator role. Triggers based on number of partners and revenue. Path to dedicated management when justified."
+              }
+            ]
+          },
+          {
+            "kind": "field",
+            "label": "End goal",
+            "text": "A strong partner network offering products across the directory and generating sustainable revenue.",
+            "tone": "callout"
+          }
+        ]
+      }
+    ]
   },
 ];
 
