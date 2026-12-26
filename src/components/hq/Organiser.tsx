@@ -8,7 +8,7 @@ import { PaymentBadge, StatusBadge, TestBadge, Under18Badge } from "./Badges";
 
 const base = "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold";
 const MATCH_STYLE: Record<MatchStatus, string> = {
-  draft: "border-[#C9A96A] bg-white text-[#0E2141]",
+  draft: "border-[#0E2141] bg-white text-[#0E2141]",
   matched: "border-[#0E2141] bg-[#0E2141] text-white",
   complete: "border-slate-300 bg-slate-200 text-slate-800",
   cancelled: "border-slate-300 bg-white text-slate-600",
@@ -19,13 +19,13 @@ export function MatchStatusBadge({ s }: { s: MatchStatus }) {
 }
 
 const link =
-  "flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]";
+  "flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-center text-sm font-bold text-[#0E2141] hover:border-[#0E2141]";
 
 /** Card 1, Section 3 on the HQ home page: resume paused work, or start a match from an open booking. */
 export default async function Organiser() {
   if (!dbConfigured()) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-base text-amber-900">
+      <div className="rounded-xl border border-slate-300 bg-[#F7F7F7] p-4 text-base text-slate-800">
         <p className="font-bold">The database isn&apos;t connected yet.</p>
       </div>
     );
@@ -43,7 +43,7 @@ export default async function Organiser() {
       </div>
 
       <div>
-        <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#C9A96A]">Resume ({open.length})</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0E2141]">Resume ({open.length})</h3>
         {open.length === 0 ? (
           <p className="mt-2 text-base text-slate-600">No matches in progress.</p>
         ) : (
@@ -52,10 +52,10 @@ export default async function Organiser() {
               <li key={m.id}>
                 <Link
                   href={`/hq/organiser/${m.id}`}
-                  className="block h-full rounded-xl border border-slate-200 border-l-4 border-l-[#C9A96A] bg-white p-4 shadow-sm hover:border-[#C9A96A]"
+                  className="block h-full rounded-xl border border-[#E5E7EB] border-l-4 border-l-[#0E2141] bg-white p-4 shadow-sm hover:border-[#0E2141]"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="min-w-0 break-words text-lg font-extrabold text-[#0E2141]">{m.customer || "Match"}</p>
+                    <p className="min-w-0 break-words text-lg font-semibold text-[#0E2141]">{m.customer || "Match"}</p>
                     <span className="shrink-0 text-xs text-slate-500">{ago(m.updated_at)}</span>
                   </div>
                   <p className="text-sm font-semibold text-slate-700">{m.sport_label || "Sport not chosen"}</p>
@@ -74,16 +74,16 @@ export default async function Organiser() {
       </div>
 
       <div>
-        <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#C9A96A]">Start a match ({toMatch.length})</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0E2141]">Start a match ({toMatch.length})</h3>
         <p className="mt-1 text-sm text-slate-600">Open bookings with no match yet, newest first.</p>
         {toMatch.length === 0 ? (
           <p className="mt-2 text-base text-slate-600">Nothing waiting. New bookings appear here.</p>
         ) : (
           <ul className="mt-2 grid gap-3 lg:grid-cols-2">
             {toMatch.map((b) => (
-              <li key={b.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <li key={b.id} className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-2">
-                  <Link href={`/hq/bookings/${b.id}`} className="min-w-0 break-words text-lg font-extrabold text-[#0E2141] hover:underline">
+                  <Link href={`/hq/bookings/${b.id}`} className="min-w-0 break-words text-lg font-semibold text-[#0E2141] hover:underline">
                     {b.customer_name}
                   </Link>
                   <span className="shrink-0 text-xs text-slate-500">{ago(b.created_at)}</span>
@@ -103,7 +103,7 @@ export default async function Organiser() {
                 </div>
                 <form action={startMatchAction} className="mt-3">
                   <input type="hidden" name="booking" value={b.id} />
-                  <button type="submit" className="min-h-11 w-full rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-[#C9A96A]">
+                  <button type="submit" className="min-h-11 w-full rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-white">
                     Start match
                   </button>
                 </form>

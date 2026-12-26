@@ -29,10 +29,10 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
   );
 }
 
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
-const h2 = "text-base font-extrabold text-[#0E2141]";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
+const h2 = "text-base font-semibold text-[#0E2141]";
 const btn =
-  "flex min-h-12 w-full items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-base font-bold text-[#0E2141] hover:border-[#C9A96A]";
+  "flex min-h-12 w-full items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-base font-bold text-[#0E2141] hover:border-[#0E2141]";
 
 const SAVED: Record<string, string> = {
   added: "Saved to the CV Bank.",
@@ -69,7 +69,7 @@ export default async function CvDetail({
 
       <div className={`${box} ${dnu ? "border-red-200" : ""}`}>
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <h1 className="min-w-0 break-words text-2xl font-extrabold text-[#0E2141]">{r.name}</h1>
+          <h1 className="min-w-0 break-words text-2xl font-semibold text-[#0E2141]">{r.name}</h1>
           <span className="text-sm font-semibold text-slate-500">{KIND_LABEL[r.kind]}</span>
         </div>
         <p className="mt-1 text-base font-semibold text-slate-700">{cvSportLabels(r.sport_ids)}</p>
@@ -88,7 +88,7 @@ export default async function CvDetail({
           <p role="status" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">{SAVED[saved]}</p>
         ) : null}
         {saved === "confirm" ? (
-          <p role="alert" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p role="alert" className="mt-3 rounded-lg border border-slate-300 bg-[#F7F7F7] px-3 py-2 text-sm text-slate-800">
             Tick the box to confirm before deleting.
           </p>
         ) : null}
@@ -186,7 +186,7 @@ export default async function CvDetail({
           </section>
 
           <details className={box}>
-            <summary className="flex min-h-11 cursor-pointer items-center text-base font-extrabold text-[#0E2141]">Show contact</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-semibold text-[#0E2141]">Show contact</summary>
             <dl className="mt-2">
               <Row k="Contact person" v={r.contact_person} />
               <Row k="Email" v={r.email ? <a className="break-all font-semibold text-[#0E2141] underline" href={`mailto:${r.email}`}>{r.email}</a> : ""} />
@@ -231,7 +231,7 @@ export default async function CvDetail({
           </section>
 
           <section id="delete" className={`${box} scroll-mt-4 border-red-200`} aria-labelledby="delete-h">
-            <h2 id="delete-h" className="text-base font-extrabold text-red-900">Delete this entry</h2>
+            <h2 id="delete-h" className="text-base font-semibold text-red-900">Delete this entry</h2>
             <p className="mt-1 text-sm text-slate-600">Removes it, its notes and its CV file for good. This can&apos;t be undone.</p>
             <form action={deleteCvAction} className="mt-3 space-y-3">
               <input type="hidden" name="id" value={r.id} />

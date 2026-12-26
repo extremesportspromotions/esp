@@ -42,12 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await isOwner()) ? { title: "Organiser – ESP HQ" } : {};
 }
 
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
-const h2 = "text-base font-extrabold text-[#0E2141]";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
+const h2 = "text-base font-semibold text-[#0E2141]";
 const field = "min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base";
 const btn =
-  "flex min-h-11 w-full items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]";
-const primary = "flex min-h-12 w-full items-center justify-center rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A]";
+  "flex min-h-11 w-full items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-center text-sm font-bold text-[#0E2141] hover:border-[#0E2141]";
+const primary = "flex min-h-12 w-full items-center justify-center rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white";
 const MILES = [10, 25, 50, 100];
 
 const FLASH: Record<string, { text: string; bad?: boolean }> = {
@@ -175,8 +175,8 @@ export default async function MatchPage({
       </Link>
 
       <div className={box}>
-        <p className="text-sm font-bold uppercase tracking-wide text-[#C9A96A]">Organiser</p>
-        <h1 className="min-w-0 break-words text-2xl font-extrabold text-[#0E2141]">{m.form.customerName || "Match"}</h1>
+        <p className="text-sm font-bold uppercase tracking-wide text-[#0E2141]">Organiser</p>
+        <h1 className="min-w-0 break-words text-2xl font-semibold text-[#0E2141]">{m.form.customerName || "Match"}</h1>
         <p className="mt-1 text-base font-semibold text-slate-700">
           {m.sport_label || "Sport not chosen"} · {BOOKING_KIND_LABEL[m.b_kind]}
           {m.form.groupSize ? `, ${m.form.groupSize} people` : ""}
@@ -187,7 +187,7 @@ export default async function MatchPage({
           {m.form.under18 ? <Under18Badge /> : null}
           {m.is_test ? <TestBadge /> : null}
           {checklist ? (
-            <a href="#todo" className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+            <a href="#todo" className="inline-flex items-center rounded-full border border-slate-300 bg-[#F7F7F7] px-2.5 py-0.5 text-xs font-bold text-slate-800">
               {todoCount ? `${todoCount} ${todoCount === 1 ? "thing" : "things"} to sort` : "All done"}
             </a>
           ) : null}
@@ -208,7 +208,7 @@ export default async function MatchPage({
           Open the booking
         </Link>
         {m.payment_status !== "paid" ? (
-          <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p className="mt-2 rounded-lg border border-slate-300 bg-[#F7F7F7] px-3 py-2 text-sm text-slate-800">
             This booking isn&apos;t marked Paid, so the customer email leaves out the match fee line.
           </p>
         ) : null}
@@ -278,7 +278,7 @@ export default async function MatchPage({
                     Include leads not vetted yet
                   </label>
                 </div>
-                <button type="submit" className="min-h-11 rounded-lg bg-[#C9A96A] px-4 text-base font-bold text-[#0E2141]">
+                <button type="submit" className="min-h-11 rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white">
                   Find
                 </button>
               </form>
@@ -298,9 +298,9 @@ export default async function MatchPage({
               ) : (
                 <ul className="mt-2 space-y-2">
                   {found.rows.map((r) => (
-                    <li key={r.id} className="rounded-lg border border-slate-200 p-3">
+                    <li key={r.id} className="rounded-lg border border-[#E5E7EB] p-3">
                       <div className="flex items-start justify-between gap-2">
-                        <Link href={`/hq/cv-bank/${r.id}`} className="min-w-0 break-words text-base font-extrabold text-[#0E2141] hover:underline">
+                        <Link href={`/hq/cv-bank/${r.id}`} className="min-w-0 break-words text-base font-semibold text-[#0E2141] hover:underline">
                           {r.name}
                         </Link>
                         {r.miles != null ? <span className="shrink-0 text-sm font-semibold text-slate-600">{Math.round(r.miles)} mi</span> : null}
@@ -349,13 +349,13 @@ export default async function MatchPage({
                   return (
                     <li
                       key={s.cv_id}
-                      className={`rounded-lg border p-3 ${chosen ? "border-[#C9A96A] border-l-8" : "border-slate-200"} ${dnu ? "bg-red-50/60" : ""}`}
+                      className={`rounded-lg border p-3 ${chosen ? "border-[#0E2141] border-l-8" : "border-[#E5E7EB]"} ${dnu ? "bg-red-50/60" : ""}`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <Link href={`/hq/cv-bank/${s.cv_id}`} className="min-w-0 break-words text-base font-extrabold text-[#0E2141] hover:underline">
+                        <Link href={`/hq/cv-bank/${s.cv_id}`} className="min-w-0 break-words text-base font-semibold text-[#0E2141] hover:underline">
                           {s.name}
                         </Link>
-                        {chosen ? <span className="shrink-0 rounded-full bg-[#0E2141] px-2.5 py-0.5 text-xs font-bold text-[#C9A96A]">Chosen</span> : null}
+                        {chosen ? <span className="shrink-0 rounded-full bg-[#0E2141] px-2.5 py-0.5 text-xs font-bold text-white">Chosen</span> : null}
                       </div>
                       <p className="text-sm text-slate-700">
                         {KIND_LABEL[s.kind]} · {cvSportLabels(s.sport_ids)}
@@ -389,7 +389,7 @@ export default async function MatchPage({
                               <form action={chooseClubAction}>
                                 {common}
                                 {hidden("cv", s.cv_id)}
-                                <button type="submit" className="min-h-11 w-full rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-[#C9A96A]">
+                                <button type="submit" className="min-h-11 w-full rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-white">
                                   Choose
                                 </button>
                               </form>
@@ -476,7 +476,7 @@ export default async function MatchPage({
               </>
             ) : null}
             {m.status === "draft" || m.status === "matched" ? (
-              <details className="mt-3 rounded-lg border border-slate-200 px-3">
+              <details className="mt-3 rounded-lg border border-[#E5E7EB] px-3">
                 <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-red-800">Cancel this match</summary>
                 <form action={cancelMatchAction} className="space-y-2 pb-3">
                   {common}

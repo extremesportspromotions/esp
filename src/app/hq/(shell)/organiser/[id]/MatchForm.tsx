@@ -48,9 +48,9 @@ function EmailBox({ id, which, title, t }: { id: string; which: "customer" | "cl
   }
   const say = (part: string, idle: string) => (done === `${part}:ok` ? "Copied" : done === `${part}:fail` ? "Couldn't copy" : idle);
   return (
-    <div className="mt-4 rounded-xl border border-[#0E2141]/20 bg-[#EEF1F5]" data-email={which}>
+    <div className="mt-4 rounded-xl border border-[#0E2141]/20 bg-[#F7F7F7]" data-email={which}>
       <div className="px-3 pt-3">
-        <h3 className="text-base font-extrabold text-[#0E2141]">{title}</h3>
+        <h3 className="text-base font-semibold text-[#0E2141]">{title}</h3>
         <p className="mt-1 break-words text-sm text-slate-700">
           To: <span className="font-semibold">{t.to || "no email on file"}</span>
         </p>
@@ -65,7 +65,7 @@ function EmailBox({ id, which, title, t }: { id: string; which: "customer" | "cl
           className="max-h-[60vh] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-[15px] leading-snug"
         />
       </div>
-      <div className="sticky bottom-0 grid grid-cols-3 gap-2 rounded-b-xl border-t border-[#0E2141]/10 bg-[#EEF1F5] p-3" aria-live="polite">
+      <div className="sticky bottom-0 grid grid-cols-3 gap-2 rounded-b-xl border-t border-[#0E2141]/10 bg-[#F7F7F7] p-3" aria-live="polite">
         <button
           type="button"
           onClick={() => copy("to", t.to)}
@@ -81,7 +81,7 @@ function EmailBox({ id, which, title, t }: { id: string; which: "customer" | "cl
         >
           {say("subject", "Copy subject")}
         </button>
-        <button type="button" onClick={() => copy("body", body)} className="min-h-11 rounded-lg bg-[#0E2141] px-2 text-sm font-bold text-[#C9A96A]">
+        <button type="button" onClick={() => copy("body", body)} className="min-h-11 rounded-lg bg-[#0E2141] px-2 text-sm font-bold text-white">
           {say("body", "Copy email")}
         </button>
       </div>
@@ -204,7 +204,7 @@ export default function MatchForm({
       </p>
       <div className="mt-3 grid gap-3">
         <fieldset className="grid gap-3">
-          <legend className="mb-1 text-sm font-extrabold uppercase tracking-wide text-[#C9A96A]">Customer</legend>
+          <legend className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#0E2141]">Customer</legend>
           {text("customerName", "Name")}
           {text("customerEmail", "Email", { type: "email", inputMode: "email" })}
           {text("customerPhone", "Phone", { type: "tel", inputMode: "tel" })}
@@ -227,7 +227,7 @@ export default function MatchForm({
           ) : null}
         </fieldset>
         <fieldset className="grid gap-3">
-          <legend className="mb-1 text-sm font-extrabold uppercase tracking-wide text-[#C9A96A]">Booking</legend>
+          <legend className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#0E2141]">Booking</legend>
           <p className="text-base text-slate-800">
             Chosen: <span className="font-bold">{chosen ?? "not chosen yet"}</span>
           </p>
@@ -264,7 +264,7 @@ export default function MatchForm({
           type="button"
           onClick={() => void make()}
           disabled={!chosen || making}
-          className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#C9A96A] px-4 text-base font-bold text-[#0E2141] disabled:opacity-50"
+          className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white disabled:opacity-50"
         >
           {making ? "Making the emails…" : "Make the introduction emails"}
         </button>
@@ -277,7 +277,7 @@ export default function MatchForm({
         {templates ? (
           <>
             {templates.missing.length ? (
-              <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="alert">
+              <div className="mt-3 rounded-lg border border-slate-300 bg-[#F7F7F7] px-3 py-2 text-sm text-slate-800" role="alert">
                 <p className="font-bold">Fill these gaps before you send:</p>
                 <ul className="mt-1 list-disc pl-5">
                   {templates.missing.map((x) => (

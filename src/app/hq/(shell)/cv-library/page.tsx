@@ -79,8 +79,8 @@ export default async function CvLibraryPage({ searchParams }: { searchParams: Pr
       <Link href="/hq#s2-cv-bank" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
         ← Back to the CV Bank
       </Link>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h1 className="text-xl font-extrabold text-[#0E2141]">CV Library</h1>
+      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-6">
+        <h1 className="text-xl font-semibold text-[#0E2141]">CV Library</h1>
         <p className="mt-1 text-base text-slate-600">
           Every saved CV at a glance. Tap one to open its document. Press Select to tag, review, shortlist or delete several at once.
         </p>

@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await isOwner()) ? { title: "Completion log – ESP HQ" } : {};
 }
 
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
 const field = "min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base";
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -41,7 +41,7 @@ export default async function CompletionLog({ searchParams }: { searchParams: Pr
         ← Back to the Organiser
       </Link>
       <div className={box}>
-        <h1 className="text-xl font-extrabold text-[#0E2141]">Completion log</h1>
+        <h1 className="text-xl font-semibold text-[#0E2141]">Completion log</h1>
         <p className="mt-1 text-base text-slate-700">Who was matched with whom, when, and your follow-up notes.</p>
         <form method="get" action="/hq/organiser/log" className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
           <div className="grid grid-cols-2 gap-2 sm:contents">
@@ -63,7 +63,7 @@ export default async function CompletionLog({ searchParams }: { searchParams: Pr
               ))}
             </select>
           </div>
-          <button type="submit" className="min-h-11 self-end rounded-lg bg-[#C9A96A] px-4 text-base font-bold text-[#0E2141]">
+          <button type="submit" className="min-h-11 self-end rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white">
             Show
           </button>
         </form>
@@ -76,7 +76,7 @@ export default async function CompletionLog({ searchParams }: { searchParams: Pr
       </div>
 
       <section className={box} aria-labelledby="log-h">
-        <h2 id="log-h" className="text-base font-extrabold text-[#0E2141]">
+        <h2 id="log-h" className="text-base font-semibold text-[#0E2141]">
           Matches <span className="font-semibold text-slate-500">({rows.length})</span>
         </h2>
         {rows.length === 0 ? (
@@ -84,9 +84,9 @@ export default async function CompletionLog({ searchParams }: { searchParams: Pr
         ) : (
           <ul className="mt-3 space-y-3">
             {rows.map((r) => (
-              <li key={r.id} className="rounded-lg border border-slate-200 p-3">
+              <li key={r.id} className="rounded-lg border border-[#E5E7EB] p-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <Link href={`/hq/organiser/${r.id}`} className="min-w-0 break-words text-base font-extrabold text-[#0E2141] hover:underline">
+                  <Link href={`/hq/organiser/${r.id}`} className="min-w-0 break-words text-base font-semibold text-[#0E2141] hover:underline">
                     {r.customer || "Customer"} → {r.club ?? "entry since deleted"}
                   </Link>
                   <div className="flex flex-wrap gap-1">

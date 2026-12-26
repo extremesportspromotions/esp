@@ -26,7 +26,7 @@ import {
  * A server component with plain forms: no client code, so it stays light on a phone. Nothing is sent.
  * Each row is one stacked card at 384px, and three columns (student, status, coach) on a laptop.
  */
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
 const input = "min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900";
 const label = "text-sm font-semibold text-slate-700";
 const chip =
@@ -38,14 +38,14 @@ const summaryCls = "flex min-h-11 cursor-pointer items-center text-sm font-bold 
 export const STATUS_STYLE: Record<Status, { box: string; icon: string; bar: string }> = {
   met: { box: "border-emerald-300 bg-emerald-50 text-emerald-900", icon: "✓", bar: "bg-emerald-500" },
   not_met: { box: "border-red-300 bg-red-50 text-red-900", icon: "✕", bar: "bg-red-500" },
-  unknown: { box: "border-amber-300 bg-amber-50 text-amber-900", icon: "?", bar: "bg-amber-400" },
+  unknown: { box: "border-slate-300 bg-[#F7F7F7] text-slate-800", icon: "?", bar: "bg-slate-400" },
   not_needed: { box: "border-slate-300 bg-slate-100 text-slate-700", icon: "–", bar: "bg-slate-300" },
 };
 
 export function StatusChip({ s, hand }: { s: Status; hand?: boolean }) {
   const st = STATUS_STYLE[s];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-extrabold ${st.box}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold ${st.box}`}>
       <span aria-hidden>{st.icon}</span>
       {STATUS_WORD[s]}
       {hand ? <span className="text-xs font-semibold">(by hand)</span> : null}
@@ -57,7 +57,7 @@ export function PairSummary({ r }: { r: PairResult }) {
   const order: Status[] = ["met", "not_met", "unknown", "not_needed"];
   return (
     <div>
-      <p className="text-lg font-extrabold text-[#0E2141]" id="pair-summary">
+      <p className="text-lg font-semibold text-[#0E2141]" id="pair-summary">
         {r.met} of {r.counted} met
       </p>
       <div className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-slate-200" role="img" aria-label={`${r.met} of ${r.counted} met`}>
@@ -370,13 +370,13 @@ function RowBody({
       </div>
       {editable ? (
         <div className="mt-3 space-y-2">
-          <details className="rounded-lg border border-slate-200 px-3">
+          <details className="rounded-lg border border-[#E5E7EB] px-3">
             <summary className={summaryCls}>Edit this row</summary>
             <form action={savePairRowAction} className="space-y-4 pb-3">
               {hidden}
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <p className="text-sm font-extrabold text-[#0E2141]">Student</p>
+                  <p className="text-sm font-semibold text-[#0E2141]">Student</p>
                   {row.id === "medical" ? (
                     <Field id={`${id}-s-text`} text="What the student told us (private)">
                       <textarea id={`${id}-s-text`} name="s_text" rows={3} maxLength={1000} defaultValue={medicalText ?? ""} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base" />
@@ -386,7 +386,7 @@ function RowBody({
                   )}
                 </div>
                 <div className="space-y-2">
-                  <p className="text-sm font-extrabold text-[#0E2141]">Coach or club</p>
+                  <p className="text-sm font-semibold text-[#0E2141]">Coach or club</p>
                   {row.id === "insurance" || cvName ? (
                     <CoachFields row={row.id} id={id} r={r} sens={access} />
                   ) : (
@@ -396,13 +396,13 @@ function RowBody({
               </div>
               <button type="submit" className={primary}>Save for this match</button>
               {canCv ? (
-                <details className="rounded-lg border border-amber-300 bg-amber-50 px-3">
+                <details className="rounded-lg border border-slate-300 bg-[#F7F7F7] px-3">
                   <summary className={summaryCls}>Also update {cvName}&apos;s CV entry…</summary>
                   <div className="space-y-2 pb-3">
                     <p className="text-sm text-slate-800">
                       This saves the coach side above to {cvName}&apos;s CV entry in the CV Bank, so it changes for every match. Student answers are not saved there.
                     </p>
-                    <button type="submit" formAction={savePairRowToCvAction} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-amber-700 px-4 text-sm font-bold text-white">
+                    <button type="submit" formAction={savePairRowToCvAction} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0E2141] px-4 text-sm font-bold text-white">
                       Yes, update the CV entry
                     </button>
                   </div>
@@ -413,7 +413,7 @@ function RowBody({
               <button type="submit" formAction={resetPairRowAction} className={secondary}>Reset this row to the booking and CV entry</button>
             </form>
           </details>
-          <details className="rounded-lg border border-slate-200 px-3">
+          <details className="rounded-lg border border-[#E5E7EB] px-3">
             <summary className={summaryCls}>Set the status by hand</summary>
             <form action={setPairStatusAction} className="space-y-2 pb-3">
               {hidden}
@@ -458,7 +458,7 @@ export default function PairWindow({
   );
   return (
     <section id="pair" className={`${box} scroll-mt-4`} aria-labelledby="pair-h">
-      <h2 id="pair-h" className="text-base font-extrabold text-[#0E2141]">Student and coach, side by side</h2>
+      <h2 id="pair-h" className="text-base font-semibold text-[#0E2141]">Student and coach, side by side</h2>
       <p className="mt-1 text-sm text-slate-600">
         Answers come from the booking and the CV entry. You can edit either side. Prices shown are the club or coach&apos;s own charge. Nothing is sent.
       </p>
@@ -467,13 +467,13 @@ export default function PairWindow({
           {flash.text}
         </p>
       ) : null}
-      <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+      <div className="mt-3 rounded-lg border border-[#E5E7EB] bg-slate-50 p-3">
         <PairSummary r={r} />
       </div>
 
       {r.blockers.length ? (
         <div id="pair-override" className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3">
-          <p className="text-sm font-extrabold text-red-900">Mark as matched is blocked</p>
+          <p className="text-sm font-semibold text-red-900">Mark as matched is blocked</p>
           <p className="mt-1 text-sm text-red-900">
             Not met: {blockedNames.join(", ")}. Fix the row, or record why you&apos;re going ahead anyway.
           </p>
@@ -490,9 +490,9 @@ export default function PairWindow({
           ) : null}
         </div>
       ) : r.overridden && r.override ? (
-        <div id="pair-override" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3">
-          <p className="text-sm font-extrabold text-amber-900">Overridden by Matthew</p>
-          <p className="mt-1 break-words text-sm text-amber-900">
+        <div id="pair-override" className="mt-3 rounded-lg border border-slate-300 bg-[#F7F7F7] p-3">
+          <p className="text-sm font-semibold text-slate-800">Overridden by Matthew</p>
+          <p className="mt-1 break-words text-sm text-slate-800">
             {r.override.rows.map((x) => ROW_TITLE[x]).join(", ")}: &ldquo;{r.override.reason}&rdquo;
           </p>
           {editable ? (
@@ -518,7 +518,7 @@ export default function PairWindow({
             return (
               <li key={row.id} id={`pair-${row.id}`} className="scroll-mt-4 rounded-xl border border-slate-300 bg-white p-3">
                 <details>
-                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-base font-extrabold text-[#0E2141]">
+                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-[#0E2141]">
                     <span>{i + 1}. {row.title} <span className="text-sm font-semibold text-slate-600">(private, tap to show)</span></span>
                   </summary>
                   {body}
@@ -529,7 +529,7 @@ export default function PairWindow({
           return (
             <li key={row.id} id={`pair-${row.id}`} className="scroll-mt-4 rounded-xl border border-slate-300 bg-white p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="min-w-0 text-base font-extrabold text-[#0E2141]">
+                <h3 className="min-w-0 text-base font-semibold text-[#0E2141]">
                   {i + 1}. {row.title}
                   {blockingRow ? <span className="ml-2 text-xs font-bold uppercase tracking-wide text-slate-500">Can block Matched</span> : null}
                 </h3>

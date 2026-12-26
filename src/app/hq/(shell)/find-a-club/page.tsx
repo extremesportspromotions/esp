@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function HqFindAClub() {
   await requireOwner();
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
       <ClubsMapSection />
     </div>
   );

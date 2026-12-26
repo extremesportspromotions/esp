@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await isOwner()) ? { title: "Due for deletion – ESP HQ" } : {};
 }
 
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
 const SAVED: Record<string, string> = { kept: "Kept for 24 more months.", deleted: "Entry deleted for good." };
 
 /**
@@ -35,7 +35,7 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
         ← Back to HQ
       </Link>
       <div className={box}>
-        <h1 className="text-xl font-extrabold text-[#0E2141]">Due for deletion</h1>
+        <h1 className="text-xl font-semibold text-[#0E2141]">Due for deletion</h1>
         <p className="mt-1 text-base text-slate-700">
           Check this list once a month. Nothing is ever deleted automatically: each one waits for your decision.
         </p>
@@ -45,7 +45,7 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
       </div>
 
       <section className={box} aria-labelledby="due-cv">
-        <h2 id="due-cv" className="text-base font-extrabold text-[#0E2141]">
+        <h2 id="due-cv" className="text-base font-semibold text-[#0E2141]">
           CV Bank <span className="font-semibold text-slate-500">({cvs.length})</span>
         </h2>
         <p className="mt-1 text-sm text-slate-600">Clubs and coaches with no contact for 24 months. Keep them for another 24 months, or delete them.</p>
@@ -54,9 +54,9 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
         ) : (
           <ul className="mt-3 space-y-3">
             {cvs.map((r) => (
-              <li key={r.id} className="rounded-lg border border-slate-200 p-3">
+              <li key={r.id} className="rounded-lg border border-[#E5E7EB] p-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <Link href={`/hq/cv-bank/${r.id}`} className="min-w-0 break-words text-base font-extrabold text-[#0E2141] hover:underline">
+                  <Link href={`/hq/cv-bank/${r.id}`} className="min-w-0 break-words text-base font-semibold text-[#0E2141] hover:underline">
                     {r.name}
                   </Link>
                   {r.is_test ? <TestBadge /> : null}
@@ -88,7 +88,7 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
       </section>
 
       <section className={box} aria-labelledby="due-bk">
-        <h2 id="due-bk" className="text-base font-extrabold text-[#0E2141]">
+        <h2 id="due-bk" className="text-base font-semibold text-[#0E2141]">
           Bookings <span className="font-semibold text-slate-500">({bookings.length})</span>
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -100,8 +100,8 @@ export default async function DueList({ searchParams }: { searchParams: Promise<
         ) : (
           <ul className="mt-3 space-y-2">
             {bookings.map((b) => (
-              <li key={b.id} className="rounded-lg border border-slate-200 p-3">
-                <Link href={`/hq/bookings/${b.id}`} className="break-words text-base font-extrabold text-[#0E2141] hover:underline">
+              <li key={b.id} className="rounded-lg border border-[#E5E7EB] p-3">
+                <Link href={`/hq/bookings/${b.id}`} className="break-words text-base font-semibold text-[#0E2141] hover:underline">
                   {b.customer_name}
                 </Link>
                 <p className="text-sm text-slate-600">

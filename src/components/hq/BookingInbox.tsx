@@ -24,7 +24,7 @@ const NOTICE: Record<string, string> = {
 export default async function BookingInbox({ params }: { params: InboxParams }) {
   if (!dbConfigured()) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-base text-amber-900">
+      <div className="rounded-xl border border-slate-300 bg-[#F7F7F7] p-4 text-base text-slate-800">
         <p className="font-bold">The database isn&apos;t connected yet.</p>
         <p className="mt-1">Once it&apos;s added, every new enquiry and Book now booking lands here.</p>
       </div>
@@ -58,7 +58,7 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
         <p className="text-base text-slate-700">
           {counts.unseen > 0 ? (
             <>
-              <span className="mr-1 inline-flex min-w-7 items-center justify-center rounded-full bg-[#C9A96A] px-2 py-0.5 text-sm font-extrabold text-[#0E2141]">
+              <span className="mr-1 inline-flex min-w-7 items-center justify-center rounded-full bg-[#0E2141] px-2 py-0.5 text-sm font-semibold text-white">
                 {counts.unseen}
               </span>
               new, not opened yet
@@ -69,16 +69,16 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
         </p>
         <div className="flex gap-2">
           <form action={refreshPaymentsAction}>
-            <button type="submit" className="min-h-11 rounded-lg border border-[#0E2141]/30 bg-white px-3 text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]">
+            <button type="submit" className="min-h-11 rounded-lg border border-[#0E2141]/30 bg-white px-3 text-sm font-bold text-[#0E2141] hover:border-[#0E2141]">
               Refresh payments
             </button>
           </form>
-          <Link href="/hq/bookings/new" className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-[#C9A96A] hover:bg-[#0E2141]/90">
+          <Link href="/hq/bookings/new" className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-white hover:bg-[#0E2141]/90">
             Add booking
           </Link>
         </div>
       </div>
-      {problem ? <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{problem}</p> : null}
+      {problem ? <p className="rounded-lg border border-slate-300 bg-[#F7F7F7] px-3 py-2 text-sm text-slate-800">{problem}</p> : null}
       {params.paid === "ok" ? (
         <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Payments checked with Stripe.</p>
       ) : null}
@@ -90,7 +90,7 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
             href={keep(x.id)}
             aria-current={filter === x.id ? "page" : undefined}
             className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-bold ${
-              filter === x.id ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-slate-300 bg-white text-[#0E2141] hover:border-[#C9A96A]"
+              filter === x.id ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-slate-300 bg-white text-[#0E2141] hover:border-[#0E2141]"
             }`}
           >
             {x.label}
@@ -119,13 +119,13 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
             </option>
           ))}
         </select>
-        <button type="submit" className="min-h-11 rounded-lg bg-[#C9A96A] px-4 text-base font-bold text-[#0E2141]">
+        <button type="submit" className="min-h-11 rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white">
           Search
         </button>
       </form>
 
       {filter === "due" ? (
-        <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+        <p className="rounded-lg border border-[#E5E7EB] bg-slate-50 px-3 py-2 text-sm text-slate-700">
           Bookings kept longer than 12 months since the last contact. Nothing is ever deleted automatically: tell your builder which
           ones to remove, and they&apos;ll do it only after your OK.{" "}
           <Link href="/hq/due" className="font-bold text-[#0E2141] underline">See the full monthly list</Link> (bookings and CV Bank).
@@ -151,12 +151,12 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
               <li key={b.id}>
                 <Link
                   href={`/hq/bookings/${b.id}`}
-                  className={`block h-full rounded-xl border bg-white p-4 shadow-sm transition hover:border-[#C9A96A] ${
-                    unseen ? "border-[#C9A96A] border-l-8" : "border-slate-200 border-l-4 border-l-slate-200"
+                  className={`block h-full rounded-xl border bg-white p-4 shadow-sm transition hover:border-[#0E2141] ${
+                    unseen ? "border-[#0E2141] border-l-8" : "border-[#E5E7EB] border-l-4 border-l-slate-200"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="min-w-0 break-words text-lg font-extrabold text-[#0E2141]">
+                    <p className="min-w-0 break-words text-lg font-semibold text-[#0E2141]">
                       {unseen ? <span className="sr-only">New: </span> : null}
                       {b.customer_name}
                     </p>
@@ -169,7 +169,7 @@ export default async function BookingInbox({ params }: { params: InboxParams }) 
                     {b.under_18 ? <Under18Badge /> : null}
                     {b.is_test ? <TestBadge /> : null}
                     {b.open_match === "draft" ? (
-                      <span className="inline-flex items-center rounded-full border border-[#C9A96A] bg-white px-2.5 py-0.5 text-xs font-bold text-[#0E2141]">
+                      <span className="inline-flex items-center rounded-full border border-[#0E2141] bg-white px-2.5 py-0.5 text-xs font-bold text-[#0E2141]">
                         Draft match in progress
                       </span>
                     ) : null}

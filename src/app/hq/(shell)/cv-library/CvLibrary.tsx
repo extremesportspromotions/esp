@@ -26,10 +26,10 @@ export type LibTarget = { id: string; label: string };
 
 const chip = (on: boolean) =>
   `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-bold ${
-    on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-slate-300 bg-white text-[#0E2141] hover:border-[#C9A96A]"
+    on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-slate-300 bg-white text-[#0E2141] hover:border-[#0E2141]"
   }`;
 const sheetBtn =
-  "flex min-h-11 w-full items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A] disabled:opacity-50";
+  "flex min-h-11 w-full items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#0E2141] disabled:opacity-50";
 
 type Panel = null | "tag" | "review" | "shortlist" | "delete";
 
@@ -79,7 +79,7 @@ export default function CvLibrary({
       ))}
 
       {flash ? (
-        <p role="status" className={`mt-3 rounded-lg border px-3 py-2 text-sm ${flashBad ? "border-amber-200 bg-amber-50 text-amber-900" : "border-emerald-200 bg-emerald-50 text-emerald-900"}`}>
+        <p role="status" className={`mt-3 rounded-lg border px-3 py-2 text-sm ${flashBad ? "border-slate-300 bg-[#F7F7F7] text-slate-800" : "border-emerald-200 bg-emerald-50 text-emerald-900"}`}>
           {flash}
         </p>
       ) : null}
@@ -104,10 +104,10 @@ export default function CvLibrary({
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => setPicked(new Set(allIds))} className={chip(false)}>Select all shown</button>
             <button type="button" onClick={() => setPicked(new Set())} className={chip(false)}>Clear</button>
-            <button type="button" onClick={leave} className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-4 text-sm font-bold text-[#C9A96A]">Done</button>
+            <button type="button" onClick={leave} className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-4 text-sm font-bold text-white">Done</button>
           </div>
         ) : total > 0 ? (
-          <button type="button" onClick={() => setSelect(true)} className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-4 text-sm font-bold text-[#C9A96A]">
+          <button type="button" onClick={() => setSelect(true)} className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-4 text-sm font-bold text-white">
             Select
           </button>
         ) : null}
@@ -122,7 +122,7 @@ export default function CvLibrary({
         <div className="mt-4 space-y-6">
           {groups.map((g) => (
             <section key={g.id} aria-labelledby={`lib-${g.id}`}>
-              <h2 id={`lib-${g.id}`} className="text-base font-extrabold text-[#0E2141]">
+              <h2 id={`lib-${g.id}`} className="text-base font-semibold text-[#0E2141]">
                 {g.label}, {g.live}
                 {g.dnu ? <span className="text-sm font-semibold text-slate-600"> (+{g.dnu} Do Not Use)</span> : null}
               </h2>
@@ -177,7 +177,7 @@ export default function CvLibrary({
             ) : null}
             {panel === "delete" ? (
               <div role="alertdialog" aria-labelledby="del-h" className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">
-                <p id="del-h" className="text-base font-extrabold text-red-900">Delete {plural(n)} for good?</p>
+                <p id="del-h" className="text-base font-semibold text-red-900">Delete {plural(n)} for good?</p>
                 <p className="text-sm text-red-900">This removes each entry, its private notes and its CV file. It can&apos;t be undone.</p>
                 <input type="hidden" name="count" value={n} />
                 <label className="flex min-h-11 items-center gap-3 text-base text-red-900">
@@ -209,13 +209,13 @@ function Card({ c, select, on, onToggle }: { c: LibCard; select: boolean; on: bo
   const dnu = c.tags.includes("do_not_use");
   return (
     <li
-      className={`relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-white shadow-sm ${on ? "border-[#0E2141] ring-2 ring-[#0E2141]" : dnu ? "border-red-200 opacity-70 grayscale-[40%]" : "border-slate-200"}`}
+      className={`relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-white shadow-sm ${on ? "border-[#0E2141] ring-2 ring-[#0E2141]" : dnu ? "border-red-200 opacity-70 grayscale-[40%]" : "border-[#E5E7EB]"}`}
     >
       {c.fileType !== null ? (
         <CvThumb id={c.id} type={c.fileType} label={`First page of the CV for ${c.name}`} />
       ) : (
         <div className="flex aspect-[3/4] w-full flex-col gap-1.5 overflow-hidden rounded-t-xl bg-slate-50 p-3 text-xs text-slate-700">
-          <p className="text-[0.7rem] font-extrabold uppercase tracking-wide text-slate-500">No document saved</p>
+          <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-slate-500">No document saved</p>
           <p className="font-semibold text-slate-900">{c.sports}</p>
           <p className="line-clamp-4 break-words">{c.quals || "No qualifications given"}</p>
           <p>Insurance: {c.insurance}</p>
@@ -226,18 +226,18 @@ function Card({ c, select, on, onToggle }: { c: LibCard; select: boolean; on: bo
       {select ? (
         <span
           aria-hidden
-          className={`absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-base font-extrabold shadow ${on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-white bg-white/90 text-transparent"}`}
+          className={`absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-base font-semibold shadow ${on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-white bg-white/90 text-transparent"}`}
         >
           ✓
         </span>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-3">
         {select ? (
-          <span className="flex min-h-11 items-center break-words text-sm font-extrabold leading-snug text-[#0E2141]">{c.name}</span>
+          <span className="flex min-h-11 items-center break-words text-sm font-semibold leading-snug text-[#0E2141]">{c.name}</span>
         ) : (
           <Link
             href={`/hq/cv-bank/${c.id}`}
-            className="relative z-10 -mx-1 flex min-h-11 items-center break-words px-1 text-sm font-extrabold leading-snug text-[#0E2141] underline-offset-2 hover:underline"
+            className="relative z-10 -mx-1 flex min-h-11 items-center break-words px-1 text-sm font-semibold leading-snug text-[#0E2141] underline-offset-2 hover:underline"
           >
             {c.name}
           </Link>

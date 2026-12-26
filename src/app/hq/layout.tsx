@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0E2141" };
 
 export default function HqRootLayout({ children }: { children: React.ReactNode }) {
-  return <div className="flex min-h-screen flex-1 flex-col bg-[#EEF1F5] text-slate-900">{children}</div>;
+  return <div className="flex min-h-screen flex-1 flex-col bg-[#F7F7F7] text-slate-900">{children}</div>;
 }

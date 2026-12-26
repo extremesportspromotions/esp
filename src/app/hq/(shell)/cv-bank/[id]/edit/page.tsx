@@ -30,8 +30,8 @@ export default async function EditCv({ params }: { params: Promise<{ id: string 
       <Link href={`/hq/cv-bank/${r.id}`} className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
         ← Back to the CV
       </Link>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h1 className="break-words text-xl font-extrabold text-[#0E2141]">Edit {r.name}</h1>
+      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-6">
+        <h1 className="break-words text-xl font-semibold text-[#0E2141]">Edit {r.name}</h1>
         <div className="mt-4">
           <CvForm
             action={editCvAction}

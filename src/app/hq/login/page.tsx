@@ -16,10 +16,23 @@ export default async function HqLoginPage() {
   if (await isOwner()) redirect("/hq");
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 py-10">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="bg-[#0E2141] px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A96A]/80">Private</p>
-          <h1 className="text-2xl font-extrabold tracking-wide text-[#C9A96A]">ESP HQ</h1>
+      <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
+        <div className="bg-[#0E2141] px-5 py-5">
+          <div className="flex items-center gap-2.5">
+            {/* Official ESP logo: white ESP / EXTREME SPORTS PROMOTIONS wordmark on transparent. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/esp-logo-light.png"
+              alt="Extreme Sports Promotions"
+              width={1307}
+              height={361}
+              className="block h-auto w-[170px]"
+            />
+            <span className="rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/90">
+              HQ
+            </span>
+          </div>
+          <h1 className="mt-3 text-lg font-semibold tracking-tight text-white">ESP HQ</h1>
         </div>
         <div className="p-5">
           <LoginForm />

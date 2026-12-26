@@ -16,11 +16,11 @@ import CopyText from "./CopyText";
  * Only existing columns are shown. Things the forms don't collect yet are named in one quiet line, not as empty rows.
  * Read only. Sends nothing, writes nothing.
  */
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
-const h2 = "text-base font-extrabold text-[#0E2141]";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
+const h2 = "text-base font-semibold text-[#0E2141]";
 const copyBtn =
-  "flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]";
-const summary = "flex min-h-11 cursor-pointer items-center justify-between gap-2 text-base font-extrabold text-[#0E2141]";
+  "flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-3 text-center text-sm font-bold text-[#0E2141] hover:border-[#0E2141]";
+const summary = "flex min-h-11 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-[#0E2141]";
 
 function Row({ k, children }: { k: string; children: ReactNode }) {
   return (
@@ -41,7 +41,7 @@ export function Checklist({ items }: { items: ChecklistItem[] }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="todo-h" className={h2}>Still to fulfil</h2>
         {open.length ? (
-          <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+          <span className="rounded-full border border-slate-300 bg-[#F7F7F7] px-2.5 py-0.5 text-xs font-bold text-slate-800">
             {open.length} {open.length === 1 ? "thing" : "things"} to sort
           </span>
         ) : (
@@ -54,9 +54,9 @@ export function Checklist({ items }: { items: ChecklistItem[] }) {
             <li key={i.id}>
               <a
                 href={i.href ?? "#form"}
-                className="flex min-h-11 items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2 hover:border-[#C9A96A]"
+                className="flex min-h-11 items-start gap-3 rounded-lg border border-slate-300 bg-[#F7F7F7]/60 px-3 py-2 hover:border-[#0E2141]"
               >
-                <span aria-hidden className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-amber-400 bg-white text-xs font-bold text-amber-800">!</span>
+                <span aria-hidden className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#0E2141]/40 bg-white text-xs font-bold text-[#0E2141]">!</span>
                 <span className="min-w-0">
                   <span className="block text-base font-bold text-[#0E2141]">{i.label}</span>
                   {i.detail ? <span className="block text-sm text-slate-700">{i.detail}</span> : null}
@@ -69,7 +69,7 @@ export function Checklist({ items }: { items: ChecklistItem[] }) {
         <p className="mt-3 text-base text-slate-700">Everything on the list is done.</p>
       )}
       {done.length ? (
-        <details className="mt-3 rounded-lg border border-slate-200 px-3">
+        <details className="mt-3 rounded-lg border border-[#E5E7EB] px-3">
           <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-[#0E2141]">Done ({done.length})</summary>
           <ul className="space-y-1 pb-3">
             {done.map((i) => (
@@ -157,7 +157,7 @@ export function StudentPanel({ b, form, isTest }: { b: BookingRow; form: MatchFo
         </Row>
         <Row k="Arrived">{ukWhen(b.created_at)} (UK time)</Row>
       </dl>
-      <details className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3">
+      <details className="mt-3 rounded-lg border border-[#E5E7EB] bg-slate-50 px-3">
         <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-[#0E2141]">Health and access (private)</summary>
         <div className="space-y-2 pb-3 text-sm">
           {health ? (
@@ -208,7 +208,7 @@ export function CoachPanel({ cv, notes, deleted, reply }: { cv: CvRow | null; no
         <span>Club or coach</span>
         <span className="shrink-0 text-xs font-semibold text-slate-500">{KIND_LABEL[cv.kind]}</span>
       </summary>
-      <Link href={`/hq/cv-bank/${cv.id}`} className="block break-words text-lg font-extrabold text-[#0E2141] hover:underline">
+      <Link href={`/hq/cv-bank/${cv.id}`} className="block break-words text-lg font-semibold text-[#0E2141] hover:underline">
         {cv.name}
       </Link>
       <div className="mt-1.5 flex flex-wrap gap-1.5">

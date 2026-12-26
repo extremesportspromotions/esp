@@ -56,7 +56,7 @@ export const EMPTY_CV: CvFormValues = {
 const field = "min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base";
 const area = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base";
 const lab = "mb-1 block text-sm font-bold text-[#0E2141]";
-const legend = "text-base font-extrabold text-[#0E2141]";
+const legend = "text-base font-semibold text-[#0E2141]";
 const MAX = 5 * 1024 * 1024;
 const EXT: Record<string, string> = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png" };
 
@@ -149,7 +149,7 @@ export default function CvForm({
         <legend className={legend}>Sports</legend>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {sports.map((s) => (
-            <label key={s.id} className="flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm has-[:checked]:border-[#C9A96A] has-[:checked]:bg-[#C9A96A]/15">
+            <label key={s.id} className="flex min-h-11 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm has-[:checked]:border-[#0E2141] has-[:checked]:bg-[#0E2141]/5">
               <input type="checkbox" name="sports" value={s.id} defaultChecked={v.sportIds.includes(s.id)} className="h-5 w-5 shrink-0" />
               <span className="min-w-0 break-words">{s.label}</span>
             </label>
@@ -259,7 +259,7 @@ export default function CvForm({
         <legend className={legend}>Tags</legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {tags.map((t) => (
-            <label key={t.id} className="flex min-h-12 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-base has-[:checked]:border-[#0E2141] has-[:checked]:bg-[#0E2141]/5">
+            <label key={t.id} className="flex min-h-12 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3 text-base has-[:checked]:border-[#0E2141] has-[:checked]:bg-[#0E2141]/5">
               <input type="checkbox" name="tags" value={t.id} defaultChecked={v.tags.includes(t.id)} className="h-5 w-5" />
               {t.label}
             </label>
@@ -301,7 +301,7 @@ export default function CvForm({
       {state?.error ? (
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-base text-red-900">{state.error}</p>
       ) : null}
-      <button type="submit" disabled={pending || uploading} className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A] disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={pending || uploading} className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white disabled:opacity-60 sm:w-auto">
         {uploading ? "Uploading…" : pending ? "Saving…" : submitLabel}
       </button>
     </form>
@@ -310,8 +310,8 @@ export default function CvForm({
 
 const chip =
   "flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold has-[:checked]:border-[#0E2141] has-[:checked]:bg-[#0E2141] has-[:checked]:text-white";
-const folder = "rounded-xl border border-slate-200 bg-slate-50/60 px-3 sm:px-4";
-const folderSummary = "flex min-h-12 cursor-pointer items-center justify-between gap-2 text-base font-extrabold text-[#0E2141]";
+const folder = "rounded-xl border border-[#E5E7EB] bg-slate-50/60 px-3 sm:px-4";
+const folderSummary = "flex min-h-12 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-[#0E2141]";
 
 /** Stage 5B: two folded groups. Open by default when something is already filled in. */
 function DetailGroups({ v }: { v: CvFormValues }) {

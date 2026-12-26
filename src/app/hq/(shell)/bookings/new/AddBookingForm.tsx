@@ -13,7 +13,7 @@ export default function AddBookingForm({ sports, fees }: { sports: Opt[]; fees: 
   return (
     <form action={action} className="space-y-4">
       <fieldset className="space-y-3">
-        <legend className="text-base font-extrabold text-[#0E2141]">Customer</legend>
+        <legend className="text-base font-semibold text-[#0E2141]">Customer</legend>
         <div>
           <label className={lab} htmlFor="name">Name</label>
           <input id="name" name="name" required maxLength={100} className={field} autoComplete="off" />
@@ -48,7 +48,7 @@ export default function AddBookingForm({ sports, fees }: { sports: Opt[]; fees: 
       </fieldset>
 
       <fieldset className="space-y-3">
-        <legend className="text-base font-extrabold text-[#0E2141]">Booking</legend>
+        <legend className="text-base font-semibold text-[#0E2141]">Booking</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className={lab} htmlFor="sport">Sport</label>
@@ -120,7 +120,7 @@ export default function AddBookingForm({ sports, fees }: { sports: Opt[]; fees: 
       {state?.error ? (
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-base text-red-900">{state.error}</p>
       ) : null}
-      <button type="submit" disabled={pending} className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A] disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={pending} className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white disabled:opacity-60 sm:w-auto">
         {pending ? "Saving…" : "Save booking"}
       </button>
     </form>

@@ -23,7 +23,7 @@ export default function LoginForm() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            className="min-h-12 w-full min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-[#C9A96A] focus:ring-2 focus:ring-[#C9A96A]/40"
+            className="min-h-12 w-full min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E2141] focus:ring-2 focus:ring-[#0E2141]/25"
           />
           <button
             type="button"
@@ -50,7 +50,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A] hover:bg-[#13305c] disabled:opacity-60"
+        className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white hover:bg-[#13305c] disabled:opacity-60"
       >
         {pending ? "Checking…" : "Sign in"}
       </button>

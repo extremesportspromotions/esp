@@ -48,12 +48,12 @@ const SORTS: { id: CvSort; label: string }[] = [
 
 const field = "min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base";
 const btn =
-  "flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]";
+  "flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/30 bg-white px-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#0E2141]";
 
 export default async function CvBank({ params }: { params: CvParams }) {
   if (!dbConfigured()) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-base text-amber-900">
+      <div className="rounded-xl border border-slate-300 bg-[#F7F7F7] p-4 text-base text-slate-800">
         <p className="font-bold">The database isn&apos;t connected yet.</p>
       </div>
     );
@@ -136,7 +136,7 @@ export default async function CvBank({ params }: { params: CvParams }) {
   const here = href(base());
   const chip = (on: boolean) =>
     `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-bold ${
-      on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-slate-300 bg-white text-[#0E2141] hover:border-[#C9A96A]"
+      on ? "border-[#0E2141] bg-[#0E2141] text-white" : "border-slate-300 bg-white text-[#0E2141] hover:border-[#0E2141]"
     }`;
 
   const card = (r: CvRow, k: string) => {
@@ -146,10 +146,10 @@ export default async function CvBank({ params }: { params: CvParams }) {
     return (
       <li
         key={k}
-        className={`rounded-xl border bg-white p-4 shadow-sm ${dnu ? "border-red-200 opacity-70 grayscale-[40%]" : "border-slate-200"}`}
+        className={`rounded-xl border bg-white p-4 shadow-sm ${dnu ? "border-red-200 opacity-70 grayscale-[40%]" : "border-[#E5E7EB]"}`}
       >
         <div className="flex items-start justify-between gap-2">
-          <Link href={`/hq/cv-bank/${r.id}`} className="min-w-0 break-words text-lg font-extrabold text-[#0E2141] hover:underline">
+          <Link href={`/hq/cv-bank/${r.id}`} className="min-w-0 break-words text-lg font-semibold text-[#0E2141] hover:underline">
             {r.name}
           </Link>
           <span className="shrink-0 text-xs font-semibold text-slate-500">{KIND_LABEL[r.kind]}</span>
@@ -268,7 +268,7 @@ export default async function CvBank({ params }: { params: CvParams }) {
           <Link href="/hq/cv-library" className={`${btn} px-3`}>
             CV Library
           </Link>
-          <Link href="/hq/cv-bank/new" className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-[#C9A96A] hover:bg-[#0E2141]/90">
+          <Link href="/hq/cv-bank/new" className="flex min-h-11 items-center rounded-lg bg-[#0E2141] px-3 text-sm font-bold text-white hover:bg-[#0E2141]/90">
             Add a CV
           </Link>
         </div>
@@ -292,7 +292,7 @@ export default async function CvBank({ params }: { params: CvParams }) {
       {counts.total > 0 ? (
         <section aria-label="Sports" className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-extrabold text-[#0E2141]">By sport</h3>
+            <h3 className="text-sm font-semibold text-[#0E2141]">By sport</h3>
             <Link href={groupHref()} aria-pressed={grouped} className={chip(grouped)}>
               {grouped ? "Grouped by sport" : "Group by sport"}
             </Link>
@@ -339,7 +339,7 @@ export default async function CvBank({ params }: { params: CvParams }) {
             <option key={s.id} value={s.id}>{s.label}</option>
           ))}
         </select>
-        <details className="rounded-lg border border-slate-200 bg-slate-50 px-3 sm:col-span-2" open={moreOpen}>
+        <details className="rounded-lg border border-[#E5E7EB] bg-slate-50 px-3 sm:col-span-2" open={moreOpen}>
           <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-[#0E2141]">
             More filters{moreCount ? ` (${moreCount} on)` : ""}
           </summary>
@@ -388,19 +388,19 @@ export default async function CvBank({ params }: { params: CvParams }) {
           </div>
         </details>
         <div className="grid grid-cols-2 gap-2 sm:col-span-2 sm:flex">
-          <button type="submit" className="min-h-11 rounded-lg bg-[#C9A96A] px-6 text-base font-bold text-[#0E2141]">Search</button>
+          <button type="submit" className="min-h-11 rounded-lg bg-[#0E2141] px-6 text-base font-bold text-white">Search</button>
           <Link href="/hq#s2-cv-bank" className={`${btn} px-6 text-base`}>Clear</Link>
         </div>
       </form>
 
       {nearText && !near ? (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="rounded-lg border border-slate-300 bg-[#F7F7F7] px-3 py-2 text-sm text-slate-800">
           Couldn&apos;t find that postcode or town. Try a full postcode, or use the Town or region box instead.
         </p>
       ) : null}
 
       {f.due ? (
-        <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+        <p className="rounded-lg border border-[#E5E7EB] bg-slate-50 px-3 py-2 text-sm text-slate-700">
           Entries with no contact for 24 months. Nothing is deleted automatically. They&apos;re also on the{" "}
           <Link href="/hq/due" className="font-bold text-[#0E2141] underline">monthly due for deletion list</Link>.
         </p>
@@ -424,7 +424,7 @@ export default async function CvBank({ params }: { params: CvParams }) {
           <div className="space-y-6">
             {groups.map((g) => (
               <section key={g.id} aria-labelledby={`grp-${g.id}`}>
-                <h3 id={`grp-${g.id}`} className="text-base font-extrabold text-[#0E2141]">
+                <h3 id={`grp-${g.id}`} className="text-base font-semibold text-[#0E2141]">
                   {g.label}, {g.live}
                   <span className="text-sm font-semibold text-slate-600">
                     {" "}({[g.vetted ? `${g.vetted} vetted` : "", g.leads ? `${g.leads} ${g.leads === 1 ? "lead" : "leads"}` : "", g.dnu ? `${g.dnu} Do Not Use` : ""].filter(Boolean).join(", ") || "none vetted yet"})

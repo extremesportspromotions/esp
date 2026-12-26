@@ -23,8 +23,8 @@ export default async function NewBooking() {
       <Link href="/hq#s1-inbox" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
         ← Back to the inbox
       </Link>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h1 className="text-xl font-extrabold text-[#0E2141]">Add a booking by hand</h1>
+      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-6">
+        <h1 className="text-xl font-semibold text-[#0E2141]">Add a booking by hand</h1>
         <p className="mt-1 text-base text-slate-600">For phone calls or older enquiries. Nothing is sent to the customer.</p>
         <div className="mt-4">
           <AddBookingForm sports={HQ_SPORTS} fees={fees} />

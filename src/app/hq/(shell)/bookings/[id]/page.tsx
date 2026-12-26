@@ -35,8 +35,8 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
   );
 }
 
-const box = "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
-const h2 = "text-base font-extrabold text-[#0E2141]";
+const box = "rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-5";
+const h2 = "text-base font-semibold text-[#0E2141]";
 
 export default async function BookingDetail({
   params,
@@ -67,7 +67,7 @@ export default async function BookingDetail({
 
       <div className={box}>
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <h1 className="min-w-0 break-words text-2xl font-extrabold text-[#0E2141]">{b.customer_name}</h1>
+          <h1 className="min-w-0 break-words text-2xl font-semibold text-[#0E2141]">{b.customer_name}</h1>
           <span className="text-sm text-slate-500">Arrived {ago(b.created_at)}</span>
         </div>
         <p className="mt-1 text-base font-semibold text-slate-700">{b.sport_label || "Sport not chosen"}</p>
@@ -133,7 +133,7 @@ export default async function BookingDetail({
           </section>
 
           <details className={box}>
-            <summary className="flex min-h-11 cursor-pointer items-center text-base font-extrabold text-[#0E2141]">
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-semibold text-[#0E2141]">
               Everything they sent ({raw.length})
             </summary>
             {raw.length === 0 ? (
@@ -158,7 +158,7 @@ export default async function BookingDetail({
                 </p>
                 <form action={startMatchAction} className="mt-3">
                   <input type="hidden" name="booking" value={b.id} />
-                  <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A]">
+                  <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white">
                     {b.open_match === "draft" ? "Resume match" : "Open match"}
                   </button>
                 </form>
@@ -168,7 +168,7 @@ export default async function BookingDetail({
             ) : (
               <form action={startMatchAction} className="mt-3">
                 <input type="hidden" name="booking" value={b.id} />
-                <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A]">
+                <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white">
                   Start match
                 </button>
               </form>
@@ -192,7 +192,7 @@ export default async function BookingDetail({
                   </option>
                 ))}
               </select>
-              <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-[#C9A96A]">
+              <button type="submit" className="min-h-12 w-full rounded-lg bg-[#0E2141] px-4 text-base font-bold text-white">
                 Save status
               </button>
             </form>

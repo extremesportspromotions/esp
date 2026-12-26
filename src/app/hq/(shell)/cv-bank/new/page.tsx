@@ -24,8 +24,8 @@ export default async function NewCv() {
       <Link href="/hq#s2-cv-bank" className="inline-flex min-h-11 items-center text-sm font-bold text-[#0E2141] hover:underline">
         ← Back to the CV Bank
       </Link>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h1 className="text-xl font-extrabold text-[#0E2141]">Add a club or coach</h1>
+      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-6">
+        <h1 className="text-xl font-semibold text-[#0E2141]">Add a club or coach</h1>
         <p className="mt-1 text-base text-slate-600">Only you can see this. Nothing is sent to them.</p>
         <div className="mt-4">
           <CvForm

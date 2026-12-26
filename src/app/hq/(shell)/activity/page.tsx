@@ -60,9 +60,9 @@ export default async function HqActivity() {
   const rows = await recentActions();
   const note = logStorageNote();
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-      <h1 className="text-xl font-extrabold text-[#0E2141]">Activity</h1>
-      {note ? <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{note}</p> : null}
+    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-6">
+      <h1 className="text-xl font-semibold text-[#0E2141]">Activity</h1>
+      {note ? <p className="mt-2 rounded-lg border border-slate-300 bg-[#F7F7F7] px-3 py-2 text-sm text-slate-800">{note}</p> : null}
       {rows.length === 0 ? (
         <p className="mt-4 text-slate-600">Nothing recorded on this server yet.</p>
       ) : (

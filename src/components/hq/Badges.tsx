@@ -2,13 +2,13 @@ import { PAYMENT_LABEL, STATUS_LABEL, type BookingStatus, type PaymentStatus } f
 
 const PAY_STYLE: Record<PaymentStatus, string> = {
   paid: "bg-emerald-100 text-emerald-900 border-emerald-300",
-  pending: "bg-amber-50 text-amber-900 border-amber-300",
-  awaiting_link: "bg-amber-50 text-amber-900 border-amber-300",
+  pending: "bg-slate-100 text-slate-700 border-slate-300",
+  awaiting_link: "bg-slate-100 text-slate-700 border-slate-300",
   quoted: "bg-sky-50 text-sky-900 border-sky-300",
   refunded: "bg-slate-100 text-slate-700 border-slate-300",
 };
 const STATUS_STYLE: Record<BookingStatus, string> = {
-  new: "bg-[#C9A96A] text-[#0E2141] border-[#C9A96A]",
+  new: "bg-[#0E2141] text-white border-[#0E2141]",
   in_progress: "bg-white text-[#0E2141] border-[#0E2141]/40",
   matched: "bg-[#0E2141] text-white border-[#0E2141]",
   complete: "bg-slate-200 text-slate-800 border-slate-300",
