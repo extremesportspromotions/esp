@@ -1087,6 +1087,14 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
       }
     ]
   },
+  {
+    // Card 8 – Club Visits (Matthew, 26 Dec 2026). Four blank folders, left empty on purpose.
+    // The folders have no names of their own, so each shows only its "Folder 1" to "Folder 4" label.
+    n: 8,
+    slug: "card-8",
+    title: "Card 8 – Club Visits",
+    folders: f(["", "", "", ""]),
+  },
 ];
 
 export const findEmptyCard = (slug: string) => HQ_EMPTY_CARDS.find((c) => c.slug === slug);

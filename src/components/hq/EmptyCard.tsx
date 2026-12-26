@@ -188,7 +188,7 @@ export default function EmptyCard({ card, headingLevel = "h2" }: { card: HqEmpty
             href={`#${card.slug}-folder-${fo.n}`}
             className="flex min-h-11 items-center justify-center rounded-lg border border-[#0E2141]/20 bg-[#EEF1F5] px-2 text-center text-sm font-bold text-[#0E2141] hover:border-[#C9A96A]"
           >
-            {fo.name}
+            {fo.name || `Folder ${fo.n}`}
           </a>
         ))}
       </nav>

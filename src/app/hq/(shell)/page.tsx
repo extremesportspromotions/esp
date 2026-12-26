@@ -191,7 +191,7 @@ export default async function HqHome({
                   </span>
                   <span className="mt-0.5 block text-sm text-slate-600">
                     {c.folders.length} folders ·{" "}
-                    {c.folders.map((x) => x.name).join(", ")}
+                    {c.folders.map((x) => x.name || `Folder ${x.n}`).join(", ")}
                   </span>
                 </span>
                 <span
