@@ -166,7 +166,7 @@ export const HQ_EMPTY_CARDS: HqEmptyCard[] = [
   {
     n: 2,
     slug: "card-2",
-    title: "Card 2 – Bookings",
+    title: "Card 2 – Market Sectors",
     folders: f(["Training", "Corporate", "Tailor-Made", "International"]).map((fo) => ({
       ...fo,
       name: CARD_2_BLUEPRINTS[fo.n].name,
